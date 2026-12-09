@@ -33,8 +33,8 @@ Two doors, one rule: if you type, everything goes in the same box; if you bring 
   question is *not* documentable so you don't get a false-confidence answer.
 - **Example: Pecos** — a ready-made example of a model on a map (a SWAT+ model of the Pecos River
   with a groundwater module). Click the river, or ask in English or Spanish what a release of treated
-  produced water would do; each answer is short and has buttons that show it on the map and in the
-  charts. The numbers are read from finished runs of the model (flow only, a model that is not
+  produced water would do (to the river, or to the water table if it replaces irrigation pumping); each
+  answer is short and has buttons that show it on the map and in the charts. The numbers are read from finished runs of the model (flow only, a model that is not
   calibrated, a developer build), never made up, and a question with no run behind it is declined.
   It is a prototype, not a permit assessment.
 

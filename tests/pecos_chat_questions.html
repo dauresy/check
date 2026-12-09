@@ -27,6 +27,8 @@ and that it offers the map and the charts where it should. Fetching nothing: ope
 <script src="../src/pecos_effects_data.js"></script>
 <script src="../src/pecos_profile.js"></script>
 <script src="../src/pecos_reach.js"></script>
+<script src="../src/pecos_aquifer_data.js"></script>
+<script src="../src/pecos_aquifer.js"></script>
 <script src="../src/pecos_chat.js"></script>
 <script>
 (async function () {
@@ -37,7 +39,7 @@ and that it offers the map and the charts where it should. Fetching nothing: ope
   var api = {
     sites: D.sites, classes: D.classes,
     site: function () { calls.push('site'); }, whole: function () { calls.push('whole'); }, base: function (k) { calls.push('base:' + k); }, annotate: function () { calls.push('annotate'); },
-    paintRiver: function (s) { calls.push(s ? 'paint' : 'unpaint'); }, onPick: function (fn) { api.pick = fn; }, focus: function () { calls.push('focus'); },
+    paintRiver: function (s) { calls.push(s ? 'paint' : 'unpaint'); }, paintCells: function (s) { calls.push(s ? 'cells' : 'uncells'); }, onPick: function (fn) { api.pick = fn; }, focus: function () { calls.push('focus'); },
     subbasinById: function (id) { return D.subbasins.filter(function (s) { return s.id === id; })[0]; },
     subbasinAt: function (lon, lat) { return D.subbasins.filter(function (s) { return lon >= s.bb[0] && lon <= s.bb[2] && lat >= s.bb[1] && lat <= s.bb[3] && s.rings.some(function (r) { return inRing(r, lon, lat); }); })[0]; },
     subbasin: function (id) { calls.push('sub:' + id); }
@@ -82,8 +84,34 @@ and that it offers the map and the charts where it should. Fetching nothing: ope
   rec('A', 'volume needed: releasing it gives 0.3 m3/s back at Girvin', back != null && Math.abs(back - 0.3) < 0.01, mi ? mi[1] + ' MGD gives ' + (back && back.toFixed(3)) : 'no match in: ' + (ri && ri.head));
   rec('A', 'slider of kappa starts above the ceiling of p_max', parseFloat(document.getElementById('peK').min) >= 0.15, 'min ' + document.getElementById('peK').min);
 
+  /* the irrigation route: the data and the numbers of the answers */
+  var AQD = window.PECOS_AQUIFER;
+  ['A', 'B', 'C'].forEach(function (k) {
+    var s = AQD.sites[k];
+    rec('A', 'irrigation route, site ' + k + ': the pumping removed covers the volume', s.shortfall_m3d === 0 && Math.abs(s.removed_m3d - AQD.m3_per_day) < 1, s.removed_m3d + ' vs ' + AQD.m3_per_day);
+    rec('A', 'irrigation route, site ' + k + ': no warm-up rise (2019 to 2021)', s.rise_mean_m.slice(0, 3).every(function (v) { return Math.abs(v) < 0.005; }), s.rise_mean_m.slice(0, 3).join(','));
+    rec('A', 'irrigation route, site ' + k + ': the rise grows each year from 2022', s.rise_mean_m[3] < s.rise_mean_m[4] && s.rise_mean_m[4] < s.rise_mean_m[5] && s.rise_mean_m[5] < s.rise_mean_m[6], s.rise_mean_m.join(','));
+    var a = ask('What happens to the water table if 4.2 MGD replaces pumping near site ' + k + '?'), m = a && /rises ([\d.]+) m on average by 2025 \(up to ([\d.]+) m\).*offsets (\d+) %/.exec(a.head);
+    rec('A', 'answer for site ' + k + ': rise, largest rise and share offset equal the data', m && Math.abs(parseFloat(m[1]) - s.rise_mean_m[6]) < 0.06 && Math.abs(parseFloat(m[2]) - s.rise_max_m[6]) < 0.06 && Math.abs(parseInt(m[3], 10) - s.offset_pct) <= 1, m ? m.slice(1, 4).join(' ') + ' vs ' + s.rise_mean_m[6] + ' ' + s.rise_max_m[6] + ' ' + s.offset_pct : 'no match in: ' + (a && a.head));
+    rec('A', 'site ' + k + ': the river changes by less than 1 % of the volume', s.river_m3s.girvin / (AQD.m3_per_day / 86400) < 0.01, String(s.river_m3s.girvin));
+  });
+  rec('A', 'irrigation route: the layer of the water table is a picture with bounds', /^data:image\/png;base64,/.test(AQD.depth_layer.png) && AQD.depth_layer.bounds_3857.length === 4, '');
+
   /* ---------------- Part B: the questions ---------------- */
   var T = [
+    ['What happens to the water table if 4.2 MGD replaces pumping near site B?', { has: [/site B/, /22 cells/, /offsets \d+ %/], links: ['Show on the map', 'Chart 6', 'Chart 7'], calls: ['cells'], more: true }],
+    ['What happens to the water table if 4.2 MGD replaces pumping?', { has: [/site A/, /site B/, /site C/] }],
+    ['How long until the water table rises, and is it still rising?', { has: [/still rising/], links: ['Chart 7'] }],
+    ['How far does the rise of the water table reach?', { has: [/within 6 km/, /none beyond 10 km/], links: ['Chart 8'] }],
+    ['How much of the decline of the water table does it offset?', { has: [/offsets/] }],
+    ['How much replacement would be needed to stop the water table decline?', { has: [/Only 4\.2 MGD was run/, /not tested/] }],
+    ['Does replacing pumping change the river?', { has: [/barely changes/, /m³\/s/], links: ['Chart 9'] }],
+    ['Discharge to the river or replace pumping: which is better?', { has: [/two routes/, /fills the aquifer/], links: ['Chart 9'] }],
+    ['Which fields would receive the water, and how far are they?', { has: [/cells/, /km/] }],
+    ['How much of the pumping does 4.2 MGD cover?', { has: [/5\.8 Mm/, /4\.6 %/] }],
+    ['How deep is the water table?', { has: [/median/], calls: ['base:wtdepth'] }],
+    ['What if 10 MGD replaces pumping at site A?', { has: [/Only 4\.2 MGD was run/, /no run at 10/] }],
+    ['¿Cuánto sube el nivel freático si el agua tratada reemplaza el bombeo en el sitio B?', { has: [/site B/, /rises/] }],
     ['Release 4.2 MGD at site A', { has: [/Girvin gauge/, /Rio Grande/], links: ['Show on the map', 'Chart 1'], more: true, calls: ['paint'] }],
     ['Release 10 MGD at site B in the dry year', { has: [/site B/, /dry year/] }],
     ['Release 10 MGD at site A in June to September', { has: [/June to September/] }],

@@ -98,7 +98,7 @@
       '<div class="pe-note">The sites are the <b>centres of the model’s channel segments</b>, not the points of any real permit, and which sites to study is not decided. ' +
       'Terrain, land use, slope and soil are the ones the model uses (its own 30 m rasters, shown here at 1 km; land use is the map before the model merges small patches into its HRUs). The results come from runs of the model with a release of treated produced water: the same 14 scenarios for <b>2022–2025</b> (the river today, shown by default) and for 2003–2009. <b>Flow only</b> (no salts yet), a developer build of the model.</div></details></div>' +
       '<div class="pe-split"><div class="pe-left"><div class="pe-sites" id="peSites"></div>' +
-      '<div class="pe-ctl"><span>Background</span>' + [['terrain', 'Terrain'], ['landuse', 'Land use'], ['slope', 'Slope'], ['soil', 'Soil'], ['none', 'None']].map(function (b, i) {
+      '<div class="pe-ctl"><span>Background</span>' + [['terrain', 'Terrain'], ['landuse', 'Land use'], ['slope', 'Slope'], ['soil', 'Soil'], ['wtdepth', 'Water table'], ['none', 'None']].map(function (b, i) {
         return '<label class="pe-tog"><input type="radio" name="peBase" value="' + b[0] + '"' + (i === 0 ? ' checked' : '') + '><span>' + b[1] + '</span></label>'; }).join('') +
       '<span>|</span><label class="pe-tog"><input type="checkbox" id="peSB" checked><span>Subbasin outlines</span></label>' +
       '<label class="pe-tog" title="Asks the USGS server for the pictures of the area you look at"><input type="checkbox" id="peSat"><span>Satellite</span></label></div>' +
@@ -106,14 +106,15 @@
       '<div class="pe-zoom"><button type="button" id="peIn" aria-label="Zoom in">+</button><button type="button" id="peOut" aria-label="Zoom out">−</button></div></div>' +
       '<div class="pe-leg" id="peLeg"></div><div class="pe-info" id="peInfo" aria-live="polite"></div></div>' +
       '<div class="pe-right"><div id="peChat"></div></div></div>' +
-      '<p class="muted" style="margin:10px 2px 0;font-size:12px"><b>Data.</b> River, sites and subbasins (the 309 of the model): the input files of the Pecos SWAT+ model. Sources, as the project lists them on the Model Info page of the TxPWC dashboard: terrain from the USGS 3D Elevation Program (3DEP), resampled to 30 m; land use from the USDA NASS Cropland Data Layer 2018, reclassified by the model; soil from USDA NRCS gSSURGO (FY2026); weather from NOAA NCEI stations, gaps filled with gridMET. The land-use and soil rasters of the model agree with those two files in about 95 % of the cells compared. Flows: USGS gauges 08412500 (Orla), 08437710 (Grandfalls), 08446500 (Girvin), 08447000 (Sheffield) and 08407500 (Pecos River at Red Bluff, the release of the dam). Satellite image, if you switch it on: USGS The National Map. The layers are drawn at 1 km from 30 m rasters; the numbers of a subbasin use a 120 m grid.</p></div>' +
+      '<p class="muted" style="margin:10px 2px 0;font-size:12px"><b>Data.</b> River, sites and subbasins (the 309 of the model): the input files of the Pecos SWAT+ model. Sources, as the project lists them on the Model Info page of the TxPWC dashboard: terrain from the USGS 3D Elevation Program (3DEP), resampled to 30 m; land use from the USDA NASS Cropland Data Layer 2018, reclassified by the model; soil from USDA NRCS gSSURGO (FY2026); weather from NOAA NCEI stations, gaps filled with gridMET. The land-use and soil rasters of the model agree with those two files in about 95 % of the cells compared. Flows: USGS gauges 08412500 (Orla), 08437710 (Grandfalls), 08446500 (Girvin), 08447000 (Sheffield) and 08407500 (Pecos River at Red Bluff, the release of the dam). Satellite image, if you switch it on: USGS The National Map. The layers are drawn at 1 km from 30 m rasters; the numbers of a subbasin use a 120 m grid. The water table and the irrigation route come from runs of the model with groundwater pumping on (the project’s pumping file, 912 Mm³ per year, mostly New Mexico): they are model results, not measurements of wells.</p></div>' +
       '<div class="card" id="peEffects" style="margin-top:14px"></div>' +
+      '<div class="card" id="peAquifer" style="margin-top:14px"></div>' +
       '<div class="card" id="peCutB" style="margin-top:14px"></div>';
 
     S.D = D; S.cv = document.getElementById('peCanvas'); S.ctx = S.cv.getContext('2d');
     S.view = { lon: -102.6, lat: 31.0, z: 6 }; S.sel = null; S.selSub = null; S.tiles = {}; S.pts = {};
     S.imgs = {}; S.base = 'terrain';
-    [['landuse', D.landuse.png], ['terrain', D.layers && D.layers.terrain.png], ['slope', D.layers && D.layers.slope.png], ['soil', D.layers && D.layers.soil.png]].forEach(function (x) {
+    [['landuse', D.landuse.png], ['terrain', D.layers && D.layers.terrain.png], ['slope', D.layers && D.layers.slope.png], ['soil', D.layers && D.layers.soil.png], ['wtdepth', root.PECOS_AQUIFER && root.PECOS_AQUIFER.depth_layer.png]].forEach(function (x) {
       if (!x[1]) return; var im = new Image(); im.onload = function () { draw(); }; im.src = x[1]; S.imgs[x[0]] = im; });
     D.subbasins.forEach(function (s) {
       var x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
@@ -160,6 +161,11 @@
           fit(true, b);
         } else draw();
       },
+      /* paint the cells of the irrigation route: spec = {cells:[{lon,lat,v,out,html}], max, title, box:[lon0,lat0,lon1,lat1]}; paintCells(null) clears them. Clicking a cell shows its html. */
+      paintCells: function (spec) {
+        S.cells = spec || null; S.selCell = null; info();
+        if (spec && spec.box) fit(true, spec.box); else draw();
+      },
       onPick: function (fn) { S.onPick = fn; },
       subbasinById: function (id) { return D.subbasins.filter(function (s) { return s.id === id; })[0]; },
       subbasinAt: function (lon, lat) {
@@ -173,6 +179,7 @@
     };
     if (root.PecosChat) root.PecosChat.mount(document.getElementById('peChat'), S.api);
     if (root.PecosEffects) root.PecosEffects.mount(document.getElementById('peEffects'));
+    if (root.PecosAquiferCard) root.PecosAquiferCard.mount(document.getElementById('peAquifer'));
     if (root.PecosCutB) root.PecosCutB.mount(document.getElementById('peCutB'));
     new (root.ResizeObserver || function () { return { observe: function () {} }; })(function () { size(); if (S.touched) draw(); else fit(false); }).observe(S.cv);
     if (root.MutationObserver) new MutationObserver(function () { draw(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });   // the map follows the page theme
@@ -226,7 +233,7 @@
     ctx.fillStyle = pageLight ? '#e4e9ee' : '#10151a'; ctx.fillRect(0, 0, S.w, S.h);
     var sat = document.getElementById('peSat').checked;
     if (sat) tiles();
-    var bim = S.imgs[S.base], light = !sat && (S.base === 'terrain' || S.base === 'slope' || S.base === 'soil' || (pageLight && S.base === 'none'));
+    var bim = S.imgs[S.base], light = !sat && (S.base === 'terrain' || S.base === 'slope' || S.base === 'soil' || S.base === 'wtdepth' || (pageLight && S.base === 'none'));
     if (bim && bim.complete && bim.naturalWidth) {
       var b = D.landuse.bounds_3857, a = merc(b[0], b[3]), c = merc(b[2], b[1]);
       ctx.globalAlpha = sat ? 0.55 : 0.92; ctx.imageSmoothingEnabled = v.z < 9;
@@ -241,6 +248,7 @@
       ctx.fillStyle = 'rgba(255,212,59,0.22)'; path(S.selSub, true); ctx.fill();
       ctx.lineWidth = 4.5; ctx.strokeStyle = 'rgba(11,12,14,0.85)'; path(S.selSub, false); ctx.stroke(); ctx.lineWidth = 2; ctx.strokeStyle = '#ffd43b'; path(S.selSub, false); ctx.stroke();
     }
+    if (S.cells) drawCells(ctx);
     ctx.lineJoin = 'round'; ctx.lineCap = 'round';                       // the river: blue (it is water), with a dark edge
     for (var pass = 0; pass < 2; pass++) {
       ctx.lineWidth = pass ? 3 : 6; ctx.strokeStyle = pass ? '#2d9cff' : 'rgba(8,20,45,0.85)'; ctx.beginPath();
@@ -270,6 +278,32 @@
     ctx.font = '11px sans-serif'; ctx.textAlign = 'right'; ctx.textBaseline = 'alphabetic'; ctx.fillStyle = pageLight && !sat ? 'rgba(26,26,24,0.9)' : 'rgba(233,235,238,0.85)';
     var cap = sat ? 'Imagery: USGS The National Map  |  positions: Pecos model' : 'Positions: Pecos model (WGS84)';
     ctx.lineWidth = 3; ctx.strokeStyle = pageLight && !sat ? 'rgba(255,255,255,0.85)' : 'rgba(11,12,14,0.85)'; ctx.strokeText(cap, S.w - 8, S.h - 7); ctx.fillText(cap, S.w - 8, S.h - 7);
+  }
+  /* the cells of the irrigation route: 2 km squares coloured by the rise of the water table (one hue, orange, so it does not look like the blue river or the teal depth layer);
+     the cells that stop pumping carry a white outline with a dark edge */
+  var ORG0 = [254, 224, 190], ORG1 = [178, 52, 8];
+  function orange(v) { v = Math.max(0, Math.min(1, v)); return 'rgb(' + [0, 1, 2].map(function (k) { return Math.round(ORG0[k] + (ORG1[k] - ORG0[k]) * v); }).join(',') + ')'; }
+  function cellBox(c) {
+    var dla = 1000 / 111320, dlo = dla / Math.cos(c.lat * Math.PI / 180), a = toScreen(c.lon - dlo, c.lat + dla), b = toScreen(c.lon + dlo, c.lat - dla);
+    return [a[0], a[1], b[0] - a[0], b[1] - a[1]];
+  }
+  function drawCells(ctx) {
+    var C = S.cells, k, c, q;
+    for (k = 0; k < 2; k++) {                                            // the neighbours first, the cells that stop pumping on top
+      C.cells.forEach(function (c) {
+        if ((k === 0) === !!c.out) return;
+        var q = cellBox(c); if (q[0] > S.w || q[1] > S.h || q[0] + q[2] < 0 || q[1] + q[3] < 0) return;
+        ctx.globalAlpha = c.out ? 0.95 : 0.8; ctx.fillStyle = orange(c.v / C.max); ctx.fillRect(q[0], q[1], q[2], q[3]); ctx.globalAlpha = 1;
+        if (c.out) { ctx.lineWidth = 3.5; ctx.strokeStyle = 'rgba(11,12,14,0.85)'; ctx.strokeRect(q[0], q[1], q[2], q[3]); ctx.lineWidth = 1.6; ctx.strokeStyle = '#fff'; ctx.strokeRect(q[0], q[1], q[2], q[3]); }
+      });
+    }
+    if (S.selCell) { q = cellBox(S.selCell); ctx.lineWidth = 4.5; ctx.strokeStyle = 'rgba(11,12,14,0.9)'; ctx.strokeRect(q[0] - 1, q[1] - 1, q[2] + 2, q[3] + 2); ctx.lineWidth = 2.2; ctx.strokeStyle = '#ffd43b'; ctx.strokeRect(q[0] - 1, q[1] - 1, q[2] + 2, q[3] + 2); }
+    ctx.font = '11px sans-serif'; var title = C.title || 'rise of the water table (m)', w2 = Math.max(160, Math.ceil(ctx.measureText(title).width)), x = 12, y = S.h - 74 - (S.paint ? 72 : 0), n;
+    ctx.fillStyle = 'rgba(11,12,14,0.82)'; ctx.fillRect(x - 6, y - 24, w2 + 12, 80);
+    ctx.fillStyle = '#e9ebee'; ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left'; ctx.fillText(title, x, y - 9);
+    for (n = 0; n < w2; n++) { ctx.fillStyle = orange(n / (w2 - 1)); ctx.fillRect(x + n, y + 1, 1, 10); }
+    ctx.fillStyle = '#e9ebee'; ctx.fillText('0', x, y + 30); ctx.textAlign = 'right'; ctx.fillText(C.max.toFixed(1) + ' m', x + w2, y + 30);
+    ctx.textAlign = 'left'; ctx.fillStyle = '#e9ebee'; ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5; ctx.strokeRect(x, y + 38, 9, 9); ctx.fillText('outlined: the cells that stop pumping', x + 15, y + 47);
   }
   /* the river painted by the share of the release still in it: the same blue as the river, deep and thick where all of it is there, pale and thin where little is left. One hue,
      light to dark, so it reads as "water that thins out"; a dark edge keeps the pale end readable on any background. */
@@ -309,6 +343,7 @@
     else if (S.base === 'terrain') html += '<span><i style="background:linear-gradient(90deg,#f0ece0,#80705c)"></i>elevation ' + (L.terrain ? L.terrain.elevation_m[0] + ' to ' + L.terrain.elevation_m[1] + ' m, with relief shading' : '') + '</span>';
     else if (S.base === 'slope' && L.slope) html += L.slope.legend.map(function (c) { return sw(c.color, c.label); }).join('');
     else if (S.base === 'soil' && L.soil) html += L.soil.legend.map(function (c) { return sw(c.color, c.label); }).join('');
+    else if (S.base === 'wtdepth' && root.PECOS_AQUIFER) html += '<span>depth to the water table, 2025 (model, pumping on):</span>' + root.PECOS_AQUIFER.depth_layer.legend.map(function (c) { return sw(c.color, c.label); }).join('');
     box.innerHTML = html;
   }
   function setBase(key) {
@@ -348,7 +383,7 @@
   }
 
   function select(i) {
-    S.touched = 1; S.sel = i; S.selSub = null; S.notes = null; S.paint = null;
+    S.touched = 1; S.sel = i; S.selSub = null; S.notes = null; S.paint = null; S.cells = null; S.selCell = null;
     S.D.sites.forEach(function (s, k) { s.btn.setAttribute('aria-pressed', k === i ? 'true' : 'false'); });
     info(); draw();
   }
@@ -360,7 +395,9 @@
   }
   function info() {
     var box = document.getElementById('peInfo'), D = S.D;
-    if (S.selSub) {
+    if (S.selCell) {
+      box.innerHTML = S.selCell.html;
+    } else if (S.selSub) {
       var rows = D.classes.map(function (c, i) { return [c, S.selSub.pct[i], D.colors[i]]; }).filter(function (r) { return r[1] >= 0.05; }).sort(function (a, b) { return b[1] - a[1]; });
       box.innerHTML = '<b>Subbasin ' + S.selSub.id + '</b> <span class="muted">land use of the model, share of its area</span><table>' +
         rows.map(function (r) { return '<tr><td><span class="pe-tag" style="background:' + r[2] + ';min-width:11px;height:11px"></span>' + r[0] + '</td><td>' + r[1].toFixed(1) + ' %</td></tr>'; }).join('') + '</table>' + terrainHtml(S.selSub);
@@ -412,6 +449,11 @@
       var best = -1, bd = 16;
       S.D.sites.forEach(function (s, i) { var q = S.pts[i], d = Math.hypot(q[0] - p[0], q[1] - p[1]); if (d < bd) { bd = d; best = i; } });
       if (best >= 0) { select(best); return; }
+      if (S.cells) {                                                       // a cell of the irrigation route
+        var hitc = null;
+        S.cells.cells.forEach(function (c) { var q = cellBox(c); if (p[0] >= q[0] && p[0] <= q[0] + q[2] && p[1] >= q[1] && p[1] <= q[1] + q[3] && (!hitc || c.out)) hitc = c; });
+        if (hitc) { S.selCell = hitc; S.selSub = null; info(); draw(); return; }
+      }
       if (S.onPick) { var rc = nearRiver(p); if (rc != null) { S.onPick(rc); return; } }
       var ll = fromScreen(p[0], p[1]), hit = null;
       S.D.subbasins.forEach(function (s) {
@@ -419,7 +461,7 @@
         for (var i = 0; i < s.rings.length; i++) if (inRing(s.rings[i], ll[0], ll[1])) { hit = s; return; }
       });
       S.sel = null; S.D.sites.forEach(function (s) { s.btn.setAttribute('aria-pressed', 'false'); });
-      S.selSub = hit; info(); draw();
+      S.selSub = hit; S.selCell = null; info(); draw();
     }
   }
 
