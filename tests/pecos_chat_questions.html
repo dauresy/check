@@ -197,6 +197,11 @@ and that it offers the map and the charts where it should. Fetching nothing: ope
     if (a.head.length > maxHead) { maxHead = a.head.length; maxQ = t[0]; }
     rec('B', t[0], !why.length, why.join('; '));
   });
+  /* "What can I ask?": every question it lists is answered by something other than the help text, and the new kinds are listed */
+  var helpA = ask('What can I ask?'), listed = (helpA.more.match(/“[^”]+”/g) || []).map(function (x) { return x.slice(1, -1).replace(/ \(.*\)$/, ''); }), notAnswered = [];
+  listed.forEach(function (q) { var r = ask(q); if (!r || /What you can ask/.test(r.head) || /could not|did not understand/i.test(r.head)) notAnswered.push(q); });
+  rec('B', 'every question listed under "What can I ask?" gets its own answer', listed.length > 25 && !notAnswered.length, listed.length + ' listed; not answered: ' + notAnswered.join(' | '));
+  rec('B', '"What can I ask?" lists salts, crops, fish, a volume not run, and says they were not run', /salinity|salinize/.test(helpA.more) && /safe for fish/.test(helpA.more) && /not run/i.test(helpA.head + helpA.more) && /Release 7 MGD at site B/.test(helpA.more), '');
   /* a question that asks for a missing piece, then the piece alone */
   ask('Release 10 MGD'); var fol = ask('B');
   rec('B', 'follow-up: "Release 10 MGD" then "B"', fol && /Release: site B/.test(fol.head), fol ? fol.head.slice(0, 100) : 'no reply');

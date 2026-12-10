@@ -66,3 +66,4 @@ The salt, crop and fish questions now also say what **is** known about the water
 * Limits: pilots of 20 to 800 barrels a day, not all with optimised polishing; averages of detected values; the water released at the sites has not been measured; no draft permits for discharge or land application had been issued. No salt run has been made.
 * Also fixed: "How much salt does 7 MGD at site A add at Girvin?" read Girvin as the release site because "add" was taken as the verb of releasing.
 * Length: replies to the stakeholder questions are 140 to 300 characters; the salt, crop and fish replies about 450 (the test now fails a reply over 560); anything longer is in the folded details.
+* "What can I ask?" now lists the new kinds (agriculture with the water table, crops and soil as not run, salts and fish as not run, a volume that was not run, what has been run). The test opens every question the list quotes and checks that each gets its own answer and not the help text.
