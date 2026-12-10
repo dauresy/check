@@ -29,7 +29,9 @@ and that it offers the map and the charts where it should. Fetching nothing: ope
 <script src="../src/pecos_reach.js"></script>
 <script src="../src/pecos_aquifer_data.js"></script>
 <script src="../src/pecos_aquifer.js"></script>
+<script src="../src/pecos_wq_data.js"></script>
 <script src="../src/pecos_chat.js"></script>
+<script src="../src/pecos_eqtest.js"></script>
 <script>
 (async function () {
   var D = window.PECOS_EXAMPLE, RES = window.PECOS_RESULTS.runs, RC = window.PecosReach, MGD = 0.0438126, results = [], calls = [];
@@ -39,7 +41,7 @@ and that it offers the map and the charts where it should. Fetching nothing: ope
   var api = {
     sites: D.sites, classes: D.classes,
     site: function () { calls.push('site'); }, whole: function () { calls.push('whole'); }, base: function (k) { calls.push('base:' + k); }, annotate: function () { calls.push('annotate'); },
-    paintRiver: function (s) { calls.push(s ? 'paint' : 'unpaint'); }, paintCells: function (s) { calls.push(s ? 'cells' : 'uncells'); }, onPick: function (fn) { api.pick = fn; }, focus: function () { calls.push('focus'); },
+    paintRiver: function (s) { calls.push(s ? 'paint' : 'unpaint'); }, paintCells: function (s) { calls.push(s ? 'cells' : 'uncells'); }, pumping: function (on) { calls.push(on ? 'pumping-on' : 'pumping-off'); }, onPick: function (fn) { api.pick = fn; }, focus: function () { calls.push('focus'); },
     subbasinById: function (id) { return D.subbasins.filter(function (s) { return s.id === id; })[0]; },
     subbasinAt: function (lon, lat) { return D.subbasins.filter(function (s) { return lon >= s.bb[0] && lon <= s.bb[2] && lat >= s.bb[1] && lat <= s.bb[3] && s.rings.some(function (r) { return inRing(r, lon, lat); }); })[0]; },
     subbasin: function (id) { calls.push('sub:' + id); }
@@ -82,7 +84,9 @@ and that it offers the map and the charts where it should. Fetching nothing: ope
   var ri = ask('How much do I need to release at site A to get 0.3 m3/s at Girvin?'), mi = ri && /site A <b>/.test(ri.head) ? null : /site A ([\d.]+) MGD/.exec(ri && ri.head);
   var back = mi ? RC.at(RC.from(80, 'recent').share, 43) * parseFloat(mi[1]) * MGD : null;
   rec('A', 'volume needed: releasing it gives 0.3 m3/s back at Girvin', back != null && Math.abs(back - 0.3) < 0.01, mi ? mi[1] + ' MGD gives ' + (back && back.toFixed(3)) : 'no match in: ' + (ri && ri.head));
-  rec('A', 'slider of kappa starts above the ceiling of p_max', parseFloat(document.getElementById('peK').min) >= 0.15, 'min ' + document.getElementById('peK').min);
+  var CT = window.PecosChat.core, kmin = parseFloat(document.getElementById('peK').min);
+  rec('A', 'slider of kappa starts at or above 1 - (p_max reachable with three matching words)', kmin >= Math.round((1 - CT.ceilP(3)) * 100) / 100 - 1e-9, 'min ' + kmin + ', ceiling ' + CT.ceilP(3).toFixed(4));
+  rec('A', 'E1 sums over the matching words: three words reach a higher p than one', CT.ceilP(3) > CT.ceilP(1) + 0.05, CT.ceilP(1).toFixed(3) + ' vs ' + CT.ceilP(3).toFixed(3));
 
   /* the irrigation route: the data and the numbers of the answers */
   var AQD = window.PECOS_AQUIFER;
@@ -95,6 +99,11 @@ and that it offers the map and the charts where it should. Fetching nothing: ope
     rec('A', 'answer for site ' + k + ': rise, largest rise and share offset equal the data', m && Math.abs(parseFloat(m[1]) - s.rise_mean_m[6]) < 0.06 && Math.abs(parseFloat(m[2]) - s.rise_max_m[6]) < 0.06 && Math.abs(parseInt(m[3], 10) - s.offset_pct) <= 1, m ? m.slice(1, 4).join(' ') + ' vs ' + s.rise_mean_m[6] + ' ' + s.rise_max_m[6] + ' ' + s.offset_pct : 'no match in: ' + (a && a.head));
     rec('A', 'site ' + k + ': the river changes by less than 1 % of the volume', s.river_m3s.girvin / (AQD.m3_per_day / 86400) < 0.01, String(s.river_m3s.girvin));
   });
+  ['A', 'B', 'C'].forEach(function (k) {
+    var f = AQD.fate.sites[k], s = f.arrives + f.seepage + f.evaporation + f.aquifer_net, est = RC.at(RC.from({ A: 80, B: 69, C: 44 }[k], 'recent').share, 1) * 100;
+    rec('A', 'discharge route, site ' + k + ': the budget of the discharged water adds up to 100 %', Math.abs(s - 100) < 0.5, String(s));
+    rec('A', 'discharge route, site ' + k + ': the share that arrives agrees with the river profile of the page', Math.abs(f.arrives - est) < 1.5, f.arrives + ' vs ' + est.toFixed(1));
+  });
   rec('A', 'irrigation route: the layer of the water table is a picture with bounds', /^data:image\/png;base64,/.test(AQD.depth_layer.png) && AQD.depth_layer.bounds_3857.length === 4, '');
 
   /* ---------------- Part B: the questions ---------------- */
@@ -104,6 +113,13 @@ and that it offers the map and the charts where it should. Fetching nothing: ope
     ['How long until the water table rises, and is it still rising?', { has: [/still rising/], links: ['Chart 7'] }],
     ['How far does the rise of the water table reach?', { has: [/within 6 km/, /none beyond 10 km/], links: ['Chart 8'] }],
     ['How much of the decline of the water table does it offset?', { has: [/offsets/] }],
+    ['How much salt does the treated water add to the river at Girvin?', { has: [/Not run: salts/], not: [/How much water\?/] }],
+    ['Will irrigating with produced water salinize the soil?', { has: [/Not run/], hasMore: [/water table/] }],
+    ['Is the water safe for crops?', { has: [/Not run/], not: [/land use of the model/] }],
+    ['What about the fish?', { has: [/Not run: effects on fish/] }],
+    ['¿Cuánta sal llega a Girvin si descargo 4,2 MGD en el sitio A?', { has: [/Not run: salts/] }],
+    ['Release 4.2 MGD at Salt Creek', { has: [/Release: site A/], not: [/Not run/] }],
+    ['Does the bed conductivity matter?', { not: [/Not run/] }],
     ['How much replacement would be needed to stop the water table decline?', { has: [/Only 4\.2 MGD was run/, /not tested/] }],
     ['Does replacing pumping change the river?', { has: [/barely changes/, /m³\/s/], links: ['Chart 9'] }],
     ['Discharge to the river or replace pumping: which is better?', { has: [/two routes/, /fills the aquifer/], links: ['Chart 9'] }],
@@ -112,6 +128,12 @@ and that it offers the map and the charts where it should. Fetching nothing: ope
     ['How deep is the water table?', { has: [/median/], calls: ['base:wtdepth'] }],
     ['What if 10 MGD replaces pumping at site A?', { has: [/Only 4\.2 MGD was run/, /no run at 10/] }],
     ['¿Cuánto sube el nivel freático si el agua tratada reemplaza el bombeo en el sitio B?', { has: [/site B/, /rises/] }],
+    ['Where does the discharged water go?', { has: [/37 \/ 48 \/ 67 %/, /channel-bed seepage/], links: ['Chart 10', 'Show on the map'], more: true, calls: ['paint'] }],
+    ['Where does the discharged water go from site C?', { has: [/site C/, /67 %/, /29 %/] }],
+    ['What happens to the treated water after it enters the river?', { has: [/channel-bed seepage/] }],
+    ['¿A dónde va el agua descargada?', { has: [/channel-bed seepage/] }],
+    ['Where is the water lost?', { hasMore: [/to be confirmed with the model owner/, /1,000 m/] }],
+    ['Which fields would receive the water, and how far are they?', { has: [/cells/], calls: ['cells', 'pumping-on'], hasMore: [/130 Texas cells/] }],
     ['Release 4.2 MGD at site A', { has: [/Girvin gauge/, /Rio Grande/], links: ['Show on the map', 'Chart 1'], more: true, calls: ['paint'] }],
     ['Release 10 MGD at site B in the dry year', { has: [/site B/, /dry year/] }],
     ['Release 10 MGD at site A in June to September', { has: [/June to September/] }],
@@ -150,7 +172,13 @@ and that it offers the map and the charts where it should. Fetching nothing: ope
     ['Qué corridas hay', { has: [/28 runs/] }],
     ['Release at site A', { has: [/How much water|schedule|Which/] }],
     ['Release 10 MGD', { has: [/Which site/] }],
-    ['Release 7 MGD at site A', { has: [/no run at that volume|There is no run/] }],
+    ['Release 7 MGD at site A', { has: [/No run at 7 MGD/, /bracket/, /not a run of its own/] }],
+    ['Release 40 MGD at site A', { has: [/There is no run at that volume/], not: [/bracket/] }],
+    ['How much salt does 7 MGD at site A add at Girvin?', { has: [/Not run: salts/, /317 mg\/L/, /of the river at Girvin/, /own salinity is not on this page/], hasMore: [/No run at 7 MGD/, /131,117/] }],
+    ['What happens to salinity if I release 4.2 MGD at site B?', { has: [/Not run: salts/, /about 7\d %/, /317 mg\/L/], hasMore: [/Pilot|pilot|samples/] }],
+    ['Is it safe for fish?', { has: [/Not run/, /85 of 95/, /75 of 76/] }],
+    ['Will irrigating with produced water salinize the soil?', { has: [/boron/, /5\.3 mg\/L/] }],
+    ['Release 7 MGD at site A in the dry year', { has: [/There is no run at that volume/], not: [/bracket/] }],
     ['asdf qwerty zzz', { has: [/did not find a question/] }]
   ];
   var maxHead = 0, maxQ = '';
@@ -160,11 +188,12 @@ and that it offers the map and the charts where it should. Fetching nothing: ope
     if (/NaN|undefined|\[object|Infinity/.test(a.head + ' ' + a.more)) why.push('bad value in the text');
     (e.has || []).forEach(function (re) { if (!re.test(a.head)) why.push('head lacks ' + re); });
     (e.not || []).forEach(function (re) { if (re.test(a.head)) why.push('head has ' + re); });
+    (e.hasMore || []).forEach(function (re) { if (!re.test(a.more)) why.push('details lack ' + re); });
     (e.links || []).forEach(function (l) { if (!a.links.some(function (x) { return x.indexOf(l) >= 0; })) why.push('no link ' + l); });
     (e.calls || []).forEach(function (c) { if (a.calls.indexOf(c) < 0) why.push('map call ' + c + ' missing (' + a.calls.join(',') + ')'); });
     if (e.more && !a.more) why.push('no folded details');
     if (e.minChips && a.chips.length < e.minChips) why.push('only ' + a.chips.length + ' quick replies');
-    if (a.head.length > 700 && !/What you can ask|How far to trust/.test(a.head)) why.push('head is long (' + a.head.length + ' characters)');
+    if (a.head.length > 560 && !/What you can ask|How far to trust/.test(a.head)) why.push('head is long (' + a.head.length + ' characters)');
     if (a.head.length > maxHead) { maxHead = a.head.length; maxQ = t[0]; }
     rec('B', t[0], !why.length, why.join('; '));
   });
@@ -175,6 +204,24 @@ and that it offers the map and the charts where it should. Fetching nothing: ope
   var again = ask('Release 4.2 MGD at site A'); calls.length = 0;
   var btn = [].filter.call(log.querySelectorAll('.pe-msg.bot:last-child .pe-links button'), function (b) { return /map/.test(b.textContent); })[0]; if (btn) btn.click();
   rec('B', 'button "Show on the map" repeats the paint', btn && calls.indexOf('paint') >= 0 && calls.indexOf('focus') >= 0, 'calls ' + calls.join(','));
+
+  /* ---------------- Part C: do the equations help? (src/pecos_eqtest.js) ---------------- */
+  var SIM = window.PecosEqTest.simulate(), A9 = SIM.arms, w1 = function (id, k) { return A9[id][k || 0.3].withRun; };
+  rec('C', 'the page reads the words of every generated complete request correctly', SIM.parse.ok === SIM.parse.n && SIM.parse.n > 30, SIM.parse.ok + ' of ' + SIM.parse.n);
+  rec('C', 'form (asks for every missing word) ends with the right run every time', w1('form').hit === 1 && w1('form').wrong === 0, 'hit ' + w1('form').hit);
+  rec('C', 'closest run (no questions) gives a wrong figure in more than one reply of five', w1('closest').wrong > 0.2 && w1('closest').q === 0, 'wrong ' + w1('closest').wrong.toFixed(3));
+  rec('C', 'E1-E4 asks fewer questions than the form, with no more wrong figures', w1('reg').q < 0.7 * w1('form').q && w1('reg').wrong <= w1('form').wrong + 0.01, w1('reg').q.toFixed(2) + ' vs ' + w1('form').q.toFixed(2) + '; wrong ' + w1('reg').wrong);
+  rec('C', 'without E4 (decline instead of asking) most requests are declined', w1('e13').declined > 0.4, 'declined ' + w1('e13').declined.toFixed(3));
+  rec('C', 'with one verdict per run (the page of 2026-12-09) a kappa of 0.1 declines almost everything; with the sum over words it does not', w1('reg1', '0.1').declined > 0.8 && w1('reg', '0.1').declined < 0.1, w1('reg1', '0.1').declined.toFixed(2) + ' vs ' + w1('reg', '0.1').declined.toFixed(2));
+  rec('C', 'the loss in the figures decides like the registered rule on these requests', ['0.1', '0.2', '0.3', '0.5'].every(function (k) { return Math.abs(w1('ans', k).q - w1('reg', k).q) < 1e-9 && Math.abs(w1('ans', k).wrong - w1('reg', k).wrong) < 1e-9; }), 'recorded as a result, not a goal');
+  rec('C', 'a combination that was never run is reported as such, not given a run', A9.reg['0.3'].noRun.hit === 1, 'noRun hit ' + A9.reg['0.3'].noRun.hit);
+  rec('C', 'the registered rule (loss 0/1) gives the same decision as 1 - p_max <= kappa', (function () { var C = window.PecosChat.core, ok = true; ['Release 10 MGD at site A', 'Release 10 MGD', 'Release at site A', 'Release 7 MGD at site B'].forEach(function (t) { var p = window.PecosChat.parse(t), c = C.decide(p, 0.3, 'run'); if ((c.risk0 <= 0.3 + 1e-9) !== (c.action === 'answer' || c.action === 'none' || c.action === 'assume')) ok = false; if (Math.abs(c.risk0 - (1 - c.m.pmax)) > 1e-9) ok = false; }); return ok; })(), '');
+  rec('C', 'what changes the reply: the site matters a lot, the schedule less than the site', (function () { var r = window.PecosEqTest.sensitivity(); return r[0].l >= 0.99 && r[2].l < r[0].l; })(), '');
+
+  var SC = window.PecosEqTest.scopeTest();
+  rec('C', 'every question about salts, crops or fish of the bank is recognised as not run', SC.flagged === SC.n, SC.flagged + ' of ' + SC.n + (SC.missed.length ? '; missed: ' + SC.missed.join(' | ') : ''));
+  rec('C', 'no question the page can answer is flagged as not run', SC.false === 0, SC.falseList.join(' | '));
+  rec('C', 'the ledger says which quantities were run and which were not', window.PecosChat.core.ledger.filter(function (l) { return l.state === 'run'; }).length === 3 && window.PecosChat.core.ledger.some(function (l) { return l.k === 'salts' && l.state === 'not run'; }), '');
 
   var bad = results.filter(function (r) { return !r.ok; });
   document.getElementById('status').innerHTML = (bad.length ? '<span class="bad">FAIL ' + bad.length + '</span>' : '<span class="ok">PASS</span>') + ' &mdash; ' + (results.length - bad.length) + ' of ' + results.length +

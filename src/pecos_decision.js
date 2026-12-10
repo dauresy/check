@@ -39,6 +39,7 @@
       f = Math.max(0, s - s0) / (1 - s0);
       u = (r + P.alpha) / (n + P.alpha + P.beta);
       z = P.w * f * u;
+      if (variant === 'corrected' && v === 'visible' && state.items && state.items[h] > 1) z *= state.items[h];   // optional (Pecos page): one evidence item per matching word, E1 sums over the items
       ex = Math.exp(z / T);
       rows.push({ h: h, v: v, kept: true, s: s, f: f, u: u, z: z, ex: ex });
       kept.push([h, ex]); tot += ex;

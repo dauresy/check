@@ -97,32 +97,72 @@
     box.insertAdjacentHTML('beforeend', '<div class="aq-k muted"><span>&#9632;</span> without (the base run, pumping on) &nbsp; <span style="color:var(--accent)">&#9632;</span> with 4.2 MGD replacing the pumping of these ' + f.n + ' cells. Mean of the cells; 2019 to 2021 are warm-up with the same pumping.</div>' +
       '<details><summary>Show the numbers</summary><table><tr><th>year</th><th>without, m</th><th>with, m</th><th>rise, m</th></tr>' + rows + '</table></details>');
   }
-  function barsYear(box) {
-    var D = AQ(), f = facts(SITE), W = 700, H = 240, L = 52, Rr = 20, T = 14, B = 36, ys = [2022, 2023, 2024, 2025], idx = ys.map(function (y) { return D.years.indexOf(y); });
-    var ymax = Math.max.apply(null, idx.map(function (i) { return f.maxYears[i]; })) * 1.15, Y = function (v) { return T + (1 - v / ymax) * (H - T - B); }, bw = (W - L - Rr) / ys.length;
-    var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': 'Rise of the water table each year' });
+  var SCOL = { A: 'var(--accent)', B: 'var(--amber)', C: 'var(--green)' };
+  function barsYear(box) {                                                          // 7: the mean rise each year, the three sites together; the chosen site also shows its largest cell
+    var D = AQ(), W = 700, H = 250, L = 52, Rr = 60, T = 14, B = 36, ys = [2022, 2023, 2024, 2025], idx = ys.map(function (y) { return D.years.indexOf(y); }), F = { A: facts('A'), B: facts('B'), C: facts('C') };
+    var ymax = Math.max.apply(null, idx.map(function (i) { return F[SITE].maxYears[i]; }).concat(['A', 'B', 'C'].map(function (k) { return F[k].rise; }))) * 1.12;
+    var X = function (y) { return L + (y - 2022) / 3 * (W - L - Rr); }, Y = function (v) { return T + (1 - v / ymax) * (H - T - B); };
+    var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': 'Mean rise of the water table each year, sites A, B and C' });
     ticks(ymax, 4).forEach(function (v) { el('line', { x1: L, x2: W - Rr, y1: Y(v), y2: Y(v), 'class': 'aq-grid' }, svg); txt(svg, L - 6, Y(v) + 4, nf(v, 1), 'aq-t', 'end'); });
     el('line', { x1: L, x2: W - Rr, y1: Y(0), y2: Y(0), 'class': 'aq-ax' }, svg);
-    ys.forEach(function (y, j) {
-      var v = f.riseYears[idx[j]], m = f.maxYears[idx[j]], x = L + j * bw + bw * 0.22, w = bw * 0.56, r = el('rect', { x: x, y: Y(v), width: w, height: Math.max(Y(0) - Y(v), 0.5), 'class': 'aq-bar' }, svg);
-      el('title', {}, r).textContent = y + ': mean rise ' + nf(v) + ' m, largest cell ' + nf(m) + ' m'; el('circle', { cx: x + w / 2, cy: Y(m), r: 5, 'class': 'aq-max' }, svg);
-      txt(svg, x + w / 2, Y(v) - 7 > T + 8 ? Y(v) + 14 : Y(v) - 6, nf(v), 'aq-tx'); txt(svg, x + w / 2, H - 12, String(y), 'aq-t');
+    ys.forEach(function (y) { txt(svg, X(y), H - B + 16, String(y), 'aq-t'); });
+    var labels = [];
+    ['A', 'B', 'C'].forEach(function (k) {
+      var f = F[k], pts = idx.map(function (i, j) { return [X(ys[j]), Y(f.riseYears[i])]; });
+      el('path', { d: pts.map(function (q, i) { return (i ? 'L' : 'M') + q[0] + ' ' + q[1]; }).join(' '), fill: 'none', style: 'stroke:' + SCOL[k] + ';stroke-width:' + (k === SITE ? 3.5 : 2) + 'px' }, svg);
+      pts.forEach(function (q, j) { var c = el('circle', { cx: q[0], cy: q[1], r: k === SITE ? 4.5 : 3.5, style: 'fill:' + SCOL[k] + ';stroke:var(--surface);stroke-width:2px' }, svg); el('title', {}, c).textContent = 'site ' + k + ', ' + ys[j] + ': mean rise ' + nf(f.riseYears[idx[j]]) + ' m'; });
+      labels.push({ k: k, x: pts[pts.length - 1][0] + 9, y: pts[pts.length - 1][1] + 4 });
     });
+    labels.sort(function (p, q) { return p.y - q.y; }); labels.forEach(function (l, i) { if (i && l.y - labels[i - 1].y < 13) l.y = labels[i - 1].y + 13; });   // the labels of two lines that end together do not overlap
+    labels.forEach(function (l) { txt(svg, l.x, l.y, 'site ' + l.k, 'aq-tx', 'start').setAttribute('style', 'fill:' + SCOL[l.k] + ';font-weight:700'); });
+    F[SITE].maxYears && idx.forEach(function (i, j) { var c = el('circle', { cx: X(ys[j]), cy: Y(F[SITE].maxYears[i]), r: 5, 'class': 'aq-max', style: 'stroke:' + SCOL[SITE] }, svg); el('title', {}, c).textContent = 'site ' + SITE + ', ' + ys[j] + ': the cell that rises most, ' + nf(F[SITE].maxYears[i]) + ' m'; });
     txt(svg, L + 4, T + 8, 'm', 'aq-t', 'start'); box.appendChild(svg);
-    box.insertAdjacentHTML('beforeend', '<div class="aq-k muted"><span style="color:var(--accent)">&#9632;</span> mean rise in the ' + f.n + ' cells &nbsp; <span style="color:var(--accent)">&#9675;</span> the cell that rises most. The rise is still growing in 2025 (+' + nf(f.lastGain) + ' m in the last year): where it levels off is not known.</div>');
+    box.insertAdjacentHTML('beforeend', '<div class="aq-k muted">Mean rise in the cells that stop pumping, sites A, B and C. &#9675; the cell that rises most at the chosen site (' + SITE + '). The rise is still growing in 2025 (+' + nf(F[SITE].lastGain) + ' m in the last year at ' + SITE + '): where it levels off is not known.</div>');
   }
-  function barsDist(box) {
-    var D = AQ(), f = facts(SITE), W = 700, H = 240, L = 52, Rr = 20, T = 14, B = 44, vals = [['cells that stop pumping', f.rise], ['within 6 km of them', f.rings['within 6 km']], ['6–10 km', f.rings['6–10 km']], ['10–20 km', f.rings['10–20 km']]];
-    var ymax = f.rise * 1.15, Y = function (v) { return T + (1 - v / ymax) * (H - T - B); }, bw = (W - L - Rr) / vals.length;
-    var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': 'Rise of the water table by distance from the cells that stop pumping' });
+  function barsDist(box) {                                                          // 8: the rise by distance from the cells that stop pumping, the three sites together
+    var D = AQ(), W = 700, H = 250, L = 52, Rr = 20, T = 14, B = 46, F = { A: facts('A'), B: facts('B'), C: facts('C') };
+    var groups = [['cells that stop pumping', function (f) { return f.rise; }], ['within 6 km of them', function (f) { return f.rings['within 6 km']; }], ['6–10 km', function (f) { return f.rings['6–10 km']; }], ['10–20 km', function (f) { return f.rings['10–20 km']; }]];
+    var ymax = Math.max(F.A.rise, F.B.rise, F.C.rise) * 1.14, Y = function (v) { return T + (1 - v / ymax) * (H - T - B); }, gw = (W - L - Rr) / groups.length;
+    var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': 'Rise of the water table by distance from the cells that stop pumping, sites A, B and C' });
     ticks(ymax, 4).forEach(function (v) { el('line', { x1: L, x2: W - Rr, y1: Y(v), y2: Y(v), 'class': 'aq-grid' }, svg); txt(svg, L - 6, Y(v) + 4, nf(v, 1), 'aq-t', 'end'); });
     el('line', { x1: L, x2: W - Rr, y1: Y(0), y2: Y(0), 'class': 'aq-ax' }, svg);
-    vals.forEach(function (q, j) {
-      var x = L + j * bw + bw * 0.22, w = bw * 0.56, r = el('rect', { x: x, y: Y(q[1]), width: w, height: Math.max(Y(0) - Y(q[1]), 0.5), 'class': 'aq-bar' }, svg); el('title', {}, r).textContent = q[0] + ': ' + nf(q[1], 3) + ' m';
-      txt(svg, x + w / 2, Y(q[1]) - 6, nf(q[1], q[1] < 0.1 ? 3 : 2), 'aq-tx'); txt(svg, x + w / 2, H - 22, q[0], 'aq-t');
+    groups.forEach(function (g, j) {
+      var bw = gw * 0.22;
+      ['A', 'B', 'C'].forEach(function (k, i) {
+        var v = g[1](F[k]), x = L + j * gw + gw * 0.14 + i * (bw + 3), r = el('rect', { x: x, y: Y(v), width: bw, height: Math.max(Y(0) - Y(v), 0.5), style: 'fill:' + SCOL[k] }, svg);
+        el('title', {}, r).textContent = 'site ' + k + ', ' + g[0] + ': ' + nf(v, 3) + ' m'; txt(svg, x + bw / 2, Y(v) - 4, nf(v, v < 0.1 ? 2 : 1), 'aq-t');
+      });
+      txt(svg, L + j * gw + gw * 0.5, H - 24, g[0], 'aq-t');
     });
+    ['A', 'B', 'C'].forEach(function (k, i) { var x = W - Rr - 130 + i * 44; el('rect', { x: x, y: T + 2, width: 10, height: 10, style: 'fill:' + SCOL[k] }, svg); txt(svg, x + 14, T + 11, k, 'aq-t', 'start'); });
     txt(svg, L + 4, T + 8, 'm, 2025', 'aq-t', 'start'); box.appendChild(svg);
-    box.insertAdjacentHTML('beforeend', '<div class="aq-k muted">Mean rise of the cells at each distance (centre to centre, cells of 2 km). The effect fades within 10 km.</div>');
+    box.insertAdjacentHTML('beforeend', '<div class="aq-k muted">Mean rise of the cells at each distance (centre to centre; the cells are 2 km wide). The effect fades within 10 km at the three sites.</div>');
+  }
+  function fateChart(box) {                                                         // 10: where 4.2 MGD discharged into the river goes (the other route)
+    var D = AQ(), fa = D.fate.sites, W = 700, H = 230, L = 70, Rr = 20, T = 14, B = 44, rows = ['A', 'B', 'C'], bh = 34, gap = 18;
+    var segs = [['arrives', 'arrives at the mouth', 'var(--accent)'], ['aquifer_net', 'net to the aquifer', 'var(--green)'], ['evaporation', 'evaporates', 'var(--amber)'], ['seepage', 'channel-bed seepage', 'var(--faint)']];
+    var X = function (p) { return L + p / 100 * (W - L - Rr); };
+    var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': 'Where the discharged water goes, sites A, B and C' });
+    [0, 25, 50, 75, 100].forEach(function (p) { el('line', { x1: X(p), x2: X(p), y1: T, y2: H - B, 'class': 'aq-grid' }, svg); txt(svg, X(p), H - B + 16, p + ' %', 'aq-t'); });
+    rows.forEach(function (k, j) {
+      var y = T + 6 + j * (bh + gap), left = 0; txt(svg, L - 8, y + bh / 2 + 4, 'site ' + k, 'aq-tx', 'end');
+      segs.forEach(function (s) {
+        var v = fa[k][s[0]], r = el('rect', { x: X(left), y: y, width: Math.max(X(left + v) - X(left), 0.5), height: bh, style: 'fill:' + s[2] }, svg);
+        el('title', {}, r).textContent = 'site ' + k + ', ' + s[1] + ': ' + nf(v, 1) + ' %';
+        if (v >= 6) txt(svg, (X(left) + X(left + v)) / 2, y + bh / 2 + 4, nf(v, 0) + ' %', 'aq-tx').setAttribute('style', 'fill:' + (s[0] === 'seepage' ? 'var(--text)' : '#fff') + ';font-weight:700');
+        left += v;
+      });
+    });
+    txt(svg, L, H - 6, '% of the water discharged, 2022–2025', 'aq-t', 'start'); box.appendChild(svg);
+    var key = segs.map(function (s) { return '<span style="color:' + s[2] + '">&#9632;</span> ' + s[1]; }).join(' &nbsp; ');
+    var loop = rows.map(function (k) { var x = fa[k]; return '<tr><td>site ' + k + '</td><td>' + nf(x.river_to_aquifer, 1) + ' %</td><td>' + nf(x.returns_to_channel, 1) + ' %</td><td>' + nf(x.plants_and_soil, 1) + ' %</td><td>' + nf(x.river_to_aquifer - x.returns_to_channel - x.plants_and_soil, 1) + ' %</td></tr>'; }).join('');
+    var yr = rows.map(function (k) { var b = fa[k].by_year; return '<tr><td>site ' + k + '</td>' + ['2022', '2023', '2024', '2025'].map(function (y) { return '<td>' + nf(b[y].arrives, 0) + ' %</td>'; }).join('') + '</tr>'; }).join('');
+    var T0 = D.fate.test_no_bed;
+    box.insertAdjacentHTML('beforeend', '<div class="aq-k muted">' + key + '</div>' +
+      '<details><summary>The aquifer loop, the years and the test without bed seepage</summary>' +
+      '<table><tr><th>of the water discharged</th><th>river seeps into the aquifer</th><th>returns to the channel</th><th>plants and soil (ET)</th><th>stays in the aquifer</th></tr>' + loop + '</table>' +
+      '<table><tr><th>arrives at the mouth, by year</th><th>2022</th><th>2023</th><th>2024</th><th>2025</th></tr>' + yr + '</table>' +
+      '<p class="muted">Channel-bed seepage is the remainder of the budget: the model does not report it when the groundwater module is on, and it falls in a few channels about 1,000 m wide. A test with the bed conductivity set to zero in all channels (site ' + T0.site + ', a test and not a result) lets ' + T0.bed_zero.girvin + ' % reach Girvin instead of ' + T0.as_is.girvin + ' %, but the evaporation then takes about ' + T0.evaporation_pct_without_bed + ' % in the same channels. To be confirmed with the model owner. ' + esc(D.fate.source) + '</p></details>');
   }
   function routesTable(box) {
     var R = routes(), rows = ['A', 'B', 'C'].map(function (k) {
@@ -136,24 +176,25 @@
   function build(host) {
     var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
     var D = AQ();
-    host.innerHTML = '<h2>Water table: replacing pumping with treated water</h2>' +
+    host.innerHTML = '<h2>Groundwater: replacing pumping with treated water, and where the discharged water goes</h2>' +
       '<p class="muted">What happens to the water table if <b>4.2 MGD of treated water replaces groundwater pumping</b> in the Texas cropland cells nearest to site A, B or C (the wells stop pumping, one for one; the water is not applied to a crop). ' +
-      'Each view is a run with the replacement minus the same run without it, both with groundwater pumping on (912 Mm³ per year, mostly New Mexico). Only 4.2 MGD was run, for 2022–2025. Flow only (no salts). <b>This page shows runs that were already made; it does not run the model.</b></p>' +
-      '<div class="aq-row"><label>Site <select id="aqSite"><option value="A">A · Orla / Salt Creek</option><option value="B">B · Pecos / Barstow</option><option value="C">C · Girvin</option></select></label></div>' +
+      'Each view is a run with the replacement minus the same run without it, both with groundwater pumping on (912 Mm³ per year, mostly New Mexico). Only 4.2 MGD was run, for 2022–2025. Flow only (no salts). View 10 is the other route: where the same volume goes if it is discharged into the river. <b>This page shows runs that were already made; it does not run the model.</b></p>' +
+      '<div class="aq-row"><label>Site (view 6, and the largest cell in view 7) <select id="aqSite"><option value="A">A · Orla / Salt Creek</option><option value="B">B · Pecos / Barstow</option><option value="C">C · Girvin</option></select></label></div>' +
       '<div class="aq-two">' +
       '<section class="aq-sec" id="aqS6"><div class="aq-h">6. Depth of the water table in the cells that stop pumping<button type="button" class="aq-up">↑ map and chat</button></div><div id="aq6"></div></section>' +
       '<section class="aq-sec" id="aqS7"><div class="aq-h">7. Rise of the water table each year<button type="button" class="aq-up">↑ map and chat</button></div><div id="aq7"></div></section>' +
       '<section class="aq-sec" id="aqS8"><div class="aq-h">8. How far the rise reaches<button type="button" class="aq-up">↑ map and chat</button></div><div id="aq8"></div></section>' +
-      '<section class="aq-sec" id="aqS9"><div class="aq-h">9. The two routes, side by side<button type="button" class="aq-up">↑ map and chat</button></div><div id="aq9"></div></section></div>';
+      '<section class="aq-sec" id="aqS9"><div class="aq-h">9. The two routes, side by side<button type="button" class="aq-up">↑ map and chat</button></div><div id="aq9"></div></section>' +
+      '<section class="aq-sec" id="aqS10"><div class="aq-h">10. Where 4.2 MGD discharged into the river goes<button type="button" class="aq-up">↑ map and chat</button></div><div id="aq10"></div></section></div>';
     var $ = function (id) { return document.getElementById(id); };
-    function render() { ['aq6', 'aq7', 'aq8', 'aq9'].forEach(function (i) { $(i).innerHTML = ''; }); lineDepth($('aq6')); barsYear($('aq7')); barsDist($('aq8')); routesTable($('aq9')); }
+    function render() { ['aq6', 'aq7', 'aq8', 'aq9', 'aq10'].forEach(function (i) { $(i).innerHTML = ''; }); lineDepth($('aq6')); barsYear($('aq7')); barsDist($('aq8')); routesTable($('aq9')); fateChart($('aq10')); }
     $('aqSite').onchange = function () { SITE = this.value; render(); };
     Array.prototype.forEach.call(host.querySelectorAll('.aq-up'), function (b) { b.onclick = function () { var t = document.getElementById('peTop'); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }; });
     render(); built = true;
   }
 
   root.PecosAquiferCard = {
-    facts: facts, spec: spec, routes: routes,
+    facts: facts, spec: spec, routes: routes, fate: function (k) { return AQ().fate.sites[k]; },
     mount: function (host) { if (!AQ() || !host) return; build(host); },
     focus: function (n, o) {
       if (!built) return; o = o || {};

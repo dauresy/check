@@ -96,11 +96,12 @@
       '<div class="card" id="peTop"><div class="pe-title"><h2>Example: the Pecos model</h2>' +
       '<details class="pe-proto"><summary><b>Prototype.</b> Flow only; the sites are channel centres, not permit points; the model is not calibrated. <u>Read more</u></summary>' +
       '<div class="pe-note">The sites are the <b>centres of the model’s channel segments</b>, not the points of any real permit, and which sites to study is not decided. ' +
-      'Terrain, land use, slope and soil are the ones the model uses (its own 30 m rasters, shown here at 1 km; land use is the map before the model merges small patches into its HRUs). The results come from runs of the model with a release of treated produced water: the same 14 scenarios for <b>2022–2025</b> (the river today, shown by default) and for 2003–2009. <b>Flow only</b> (no salts yet), a developer build of the model.</div></details></div>' +
+      'Terrain, land use, slope and soil are the ones the model uses (its own 30 m rasters, shown here at 1 km; land use is the map before the model merges small patches into its HRUs). The results come from runs of the model with a release of treated produced water: the same 14 scenarios for <b>2022–2025</b> (the river today, shown by default) and for 2003–2009. <b>Flow only</b> (no salts yet), a developer build of the model. <b>Groundwater pumping:</b> all the runs of 2022–2025 have groundwater pumping on (the project’s file, 912 Mm³ per year, mostly New Mexico); the earlier runs of 2003–2009 have it off, as the model was inherited. Without pumping the shares that arrive change by less than 0.5 points of percent.</div></details></div>' +
       '<div class="pe-split"><div class="pe-left"><div class="pe-sites" id="peSites"></div>' +
       '<div class="pe-ctl"><span>Background</span>' + [['terrain', 'Terrain'], ['landuse', 'Land use'], ['slope', 'Slope'], ['soil', 'Soil'], ['wtdepth', 'Water table'], ['none', 'None']].map(function (b, i) {
         return '<label class="pe-tog"><input type="radio" name="peBase" value="' + b[0] + '"' + (i === 0 ? ' checked' : '') + '><span>' + b[1] + '</span></label>'; }).join('') +
       '<span>|</span><label class="pe-tog"><input type="checkbox" id="peSB" checked><span>Subbasin outlines</span></label>' +
+      '<label class="pe-tog" title="Texas cells with groundwater pumping in the model (green: cropland 20 % or more of the cell)"><input type="checkbox" id="pePump"><span>Pumping cells</span></label>' +
       '<label class="pe-tog" title="Asks the USGS server for the pictures of the area you look at"><input type="checkbox" id="peSat"><span>Satellite</span></label></div>' +
       '<div class="pe-wrap"><canvas id="peCanvas" tabindex="0" role="application" aria-label="Map of the Pecos model. Arrow keys move the map, plus and minus zoom."></canvas>' +
       '<div class="pe-zoom"><button type="button" id="peIn" aria-label="Zoom in">+</button><button type="button" id="peOut" aria-label="Zoom out">−</button></div></div>' +
@@ -109,12 +110,13 @@
       '<p class="muted" style="margin:10px 2px 0;font-size:12px"><b>Data.</b> River, sites and subbasins (the 309 of the model): the input files of the Pecos SWAT+ model. Sources, as the project lists them on the Model Info page of the TxPWC dashboard: terrain from the USGS 3D Elevation Program (3DEP), resampled to 30 m; land use from the USDA NASS Cropland Data Layer 2018, reclassified by the model; soil from USDA NRCS gSSURGO (FY2026); weather from NOAA NCEI stations, gaps filled with gridMET. The land-use and soil rasters of the model agree with those two files in about 95 % of the cells compared. Flows: USGS gauges 08412500 (Orla), 08437710 (Grandfalls), 08446500 (Girvin), 08447000 (Sheffield) and 08407500 (Pecos River at Red Bluff, the release of the dam). Satellite image, if you switch it on: USGS The National Map. The layers are drawn at 1 km from 30 m rasters; the numbers of a subbasin use a 120 m grid. The water table and the irrigation route come from runs of the model with groundwater pumping on (the project’s pumping file, 912 Mm³ per year, mostly New Mexico): they are model results, not measurements of wells.</p></div>' +
       '<div class="card" id="peEffects" style="margin-top:14px"></div>' +
       '<div class="card" id="peAquifer" style="margin-top:14px"></div>' +
+      '<div class="card" id="peEq" style="margin-top:14px"></div>' +
       '<div class="card" id="peCutB" style="margin-top:14px"></div>';
 
     S.D = D; S.cv = document.getElementById('peCanvas'); S.ctx = S.cv.getContext('2d');
     S.view = { lon: -102.6, lat: 31.0, z: 6 }; S.sel = null; S.selSub = null; S.tiles = {}; S.pts = {};
     S.imgs = {}; S.base = 'terrain';
-    [['landuse', D.landuse.png], ['terrain', D.layers && D.layers.terrain.png], ['slope', D.layers && D.layers.slope.png], ['soil', D.layers && D.layers.soil.png], ['wtdepth', root.PECOS_AQUIFER && root.PECOS_AQUIFER.depth_layer.png]].forEach(function (x) {
+    [['landuse', D.landuse.png], ['terrain', D.layers && D.layers.terrain.png], ['slope', D.layers && D.layers.slope.png], ['soil', D.layers && D.layers.soil.png], ['wtdepth', root.PECOS_AQUIFER && root.PECOS_AQUIFER.depth_layer.png], ['pump', root.PECOS_AQUIFER && root.PECOS_AQUIFER.pumping_layer.png]].forEach(function (x) {
       if (!x[1]) return; var im = new Image(); im.onload = function () { draw(); }; im.src = x[1]; S.imgs[x[0]] = im; });
     D.subbasins.forEach(function (s) {
       var x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
@@ -135,6 +137,7 @@
     });
     legend();
     ['peSB', 'peSat'].forEach(function (id) { document.getElementById(id).onchange = draw; });
+    document.getElementById('pePump').onchange = function () { legend(); draw(); };
     Array.prototype.forEach.call(document.querySelectorAll('input[name=peBase]'), function (rd) { rd.onchange = function () { setBase(rd.value); }; });
     document.getElementById('peIn').onclick = function () { fly(S.view.lon, S.view.lat, S.view.z + 1); };
     document.getElementById('peOut').onclick = function () { fly(S.view.lon, S.view.lat, S.view.z - 1); };
@@ -166,6 +169,7 @@
         S.cells = spec || null; S.selCell = null; info();
         if (spec && spec.box) fit(true, spec.box); else draw();
       },
+      pumping: function (on) { var cb = document.getElementById('pePump'); if (cb) { cb.checked = !!on; legend(); draw(); } },        // show or hide the Texas cells with pumping
       onPick: function (fn) { S.onPick = fn; },
       subbasinById: function (id) { return D.subbasins.filter(function (s) { return s.id === id; })[0]; },
       subbasinAt: function (lon, lat) {
@@ -180,6 +184,7 @@
     if (root.PecosChat) root.PecosChat.mount(document.getElementById('peChat'), S.api);
     if (root.PecosEffects) root.PecosEffects.mount(document.getElementById('peEffects'));
     if (root.PecosAquiferCard) root.PecosAquiferCard.mount(document.getElementById('peAquifer'));
+    if (root.PecosEqTest) root.PecosEqTest.mount(document.getElementById('peEq'));
     if (root.PecosCutB) root.PecosCutB.mount(document.getElementById('peCutB'));
     new (root.ResizeObserver || function () { return { observe: function () {} }; })(function () { size(); if (S.touched) draw(); else fit(false); }).observe(S.cv);
     if (root.MutationObserver) new MutationObserver(function () { draw(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });   // the map follows the page theme
@@ -238,6 +243,11 @@
       var b = D.landuse.bounds_3857, a = merc(b[0], b[3]), c = merc(b[2], b[1]);
       ctx.globalAlpha = sat ? 0.55 : 0.92; ctx.imageSmoothingEnabled = v.z < 9;
       ctx.drawImage(bim, a[0], a[1], c[0] - a[0], c[1] - a[1]); ctx.globalAlpha = 1; ctx.imageSmoothingEnabled = true;
+    }
+    var pim = S.imgs.pump;
+    if (pim && pim.complete && pim.naturalWidth && document.getElementById('pePump').checked) {                  // the Texas cells with pumping (green: cropland 20 % or more)
+      var pb = D.landuse.bounds_3857, pa = merc(pb[0], pb[3]), pc = merc(pb[2], pb[1]);
+      ctx.imageSmoothingEnabled = v.z < 9; ctx.drawImage(pim, pa[0], pa[1], pc[0] - pa[0], pc[1] - pa[1]); ctx.imageSmoothingEnabled = true;
     }
     if (document.getElementById('peSB').checked) {
       ctx.lineWidth = 0.8; ctx.strokeStyle = light ? 'rgba(30,40,50,0.30)' : (sat ? 'rgba(255,255,255,0.55)' : 'rgba(255,255,255,0.28)');
@@ -344,6 +354,7 @@
     else if (S.base === 'slope' && L.slope) html += L.slope.legend.map(function (c) { return sw(c.color, c.label); }).join('');
     else if (S.base === 'soil' && L.soil) html += L.soil.legend.map(function (c) { return sw(c.color, c.label); }).join('');
     else if (S.base === 'wtdepth' && root.PECOS_AQUIFER) html += '<span>depth to the water table, 2025 (model, pumping on):</span>' + root.PECOS_AQUIFER.depth_layer.legend.map(function (c) { return sw(c.color, c.label); }).join('');
+    if (document.getElementById('pePump') && document.getElementById('pePump').checked && root.PECOS_AQUIFER) html += root.PECOS_AQUIFER.pumping_layer.legend.map(function (c) { return sw(c.color, c.label); }).join('');
     box.innerHTML = html;
   }
   function setBase(key) {

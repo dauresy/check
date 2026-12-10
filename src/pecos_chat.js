@@ -47,7 +47,7 @@
   var ES_LET = { a: 'A', b: 'B', be: 'B', ve: 'B', c: 'C', ce: 'C', se: 'C' };
   function unaccent(s) { return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
   function looksSpanish(s) {
-    return /[¿¡ñ]/.test(String(s)) || /\b(sitios?|pendientes?|suelos?|elevacion|altitud|bombe\w+|riego|freatico|subterranea|acuiferos?|pozos|regantes|agricultores|sustitu\w+|reempla\w+|liber\w+|descarg\w+|vierto|verter|vertido|millones|galones|compara|comparar|comparacion|comparamos|que pasa|que ocurre|que sucede|cuanto|cuanta|rio abajo|aguas abajo|verano|ano seco|sequia|caudal|corridas|escenarios|subcuenca|uso del suelo|uso de suelo|desembocadura|presa|donde esta|todos los anos|ochenta|permisos?|solicitud(?:es)?|barriles|dias secos|sin caudal|que meses|por mes|mensual(?:es)?|confiable|limitaciones|incertidumbre|ayuda|ejemplos|antes y ahora|ambos periodos)\b/.test(unaccent(s));
+    return /[¿¡ñ]/.test(String(s)) || /\b(sitios?|pendientes?|suelos?|elevacion|altitud|bombe\w+|riego|freatico|subterranea|acuiferos?|pozos|regantes|agricultores|sustitu\w+|reempla\w+|liber\w+|descarg\w+|vierto|verter|vertido|millones|galones|compara|comparar|comparacion|comparamos|salinidad|salinizacion|salinizar|cloruros?|contaminacion|contaminantes?|calidad del agua|rendimiento|peces|fauna|salud|potable|cuanta sal|que pasa|que ocurre|que sucede|cuanto|cuanta|rio abajo|aguas abajo|verano|ano seco|sequia|caudal|corridas|escenarios|subcuenca|uso del suelo|uso de suelo|desembocadura|presa|donde esta|todos los anos|ochenta|permisos?|solicitud(?:es)?|barriles|dias secos|sin caudal|que meses|por mes|mensual(?:es)?|confiable|limitaciones|incertidumbre|ayuda|ejemplos|antes y ahora|ambos periodos)\b/.test(unaccent(s));
   }
   function esToEn(s) {
     var t = ' ' + unaccent(s).replace(/[¿?¡!;:()"]/g, ' ').replace(/(\d),(\d)/g, '$1.$2').replace(/\s+/g, ' ') + ' ';
@@ -66,13 +66,13 @@
     t = t.replace(/\bhasta donde (?:llega|va|alcanza)\w*\b|\bque tan lejos (?:llega|va|alcanza)\w*\b|\bhasta que punto (?:llega|va|alcanza)\w*\b/g, 'how far').replace(/\bdonde se (?:pierde|pierden|infiltra|infiltran|va)\w*\b/g, 'where is it lost').replace(/\bkilometro\s*(\d+)/g, 'km $1').replace(/\bcanal\s*(\d+)/g, 'channel $1')
          .replace(/\bcuanto (?:debo|necesito|tengo que|hay que|se debe|puedo)(?: liberar| soltar| descargar| echar)?\b/g, 'how much do i need to release').replace(/\bpara (?:tener|llegar a|lograr|obtener|conseguir)\b/g, 'to get')
          .replace(/\ba lo sumo\b|\bcomo maximo\b|\bno mas de\b/g, 'at most');
-    t = t.replace(/\bnivel freatico\b|\bnivel del agua subterranea\b|\btabla de agua\b/g, 'water table').replace(/\bagua subterranea\b/g, 'groundwater').replace(/\bacuiferos?\b/g, 'aquifer')
+    t = t.replace(/\ba donde va (?:todo )?el agua(?: descargada| liberada| tratada)?\b/g, 'where does the discharged water go').replace(/\bnivel freatico\b|\bnivel del agua subterranea\b|\btabla de agua\b/g, 'water table').replace(/\bagua subterranea\b/g, 'groundwater').replace(/\bacuiferos?\b/g, 'aquifer')
          .replace(/\bbombe\w+\b/g, 'pumping').replace(/\bpozos?\b/g, 'wells').replace(/\b(?:riego|regar|regadio|regadios)\b/g, 'irrigation').replace(/\bagricultur\w+\b|\bagricol\w+\b/g, 'agriculture')
          .replace(/\bregantes\b|\bagricultores\b/g, 'farmers').replace(/\bcampos\b|\bparcelas\b/g, 'fields').replace(/\bsustitu\w+|\breempla\w+/g, 'replace')
          .replace(/\bcuanto (?:sube|subiria|subira|aumenta)\b/g, 'how much does it rise').replace(/\bcuanto (?:tarda|demora)\b/g, 'how long').replace(/\bdescenso\b|\bcaida\b/g, 'decline')
          .replace(/\b(?:la )?ruta\b|\bopcion\b/g, 'route');
     t = t.replace(/\bque corridas\b|\bcuales corridas\b|\bque escenarios\b|\bcuales escenarios\b|\bcuales son las corridas\b|\bque simulaciones\b/g, 'which runs')
-         .replace(/\buso (?:del|de) suelo\b|\bcobertura\b/g, 'land use').replace(/\bpendientes?\b/g, 'slope').replace(/\bsuelos?\b/g, 'soil').replace(/\b(?:elevacion|altitud)\b/g, 'elevation').replace(/\b(slope|soil|elevation|terrain) y\b/g, '$1 and').replace(/\b(?:en|cerca de|de) (girvin|orla|sheffield|grandfalls|barstow)\b/g, 'at $1').replace(/\bsub ?cuencas?\s+(\d+)/g, 'subbasin $1')
+         .replace(/\buso (?:del|de) suelo\b|\bcobertura\b/g, 'land use').replace(/\bpendientes?\b/g, 'slope').replace(/\bsuelos?\b/g, 'soil').replace(/\bsalinidad\b|\bsalinizacion\b/g, 'salinity').replace(/\bsalinizar\w*|\bsalinice\w*/g, 'salinize').replace(/\bsales\b|\bsal\b/g, 'salts').replace(/\bcloruros?\b/g, 'chloride').replace(/\bcalidad del agua\b/g, 'water quality').replace(/\bcontaminacion\b|\bcontaminantes?\b/g, 'contaminant').replace(/\brendimiento\b/g, 'crop yield').replace(/\bdano\w*/g, 'damage').replace(/\bpeces\b|\bpez\b/g, 'fish').replace(/\bfauna\b/g, 'wildlife').replace(/\bsalud\b/g, 'health').replace(/\bpotable\b/g, 'drinking').replace(/\b(?:elevacion|altitud)\b/g, 'elevation').replace(/\b(slope|soil|elevation|terrain) y\b/g, '$1 and').replace(/\b(?:en|cerca de|de) (girvin|orla|sheffield|grandfalls|barstow)\b/g, 'at $1').replace(/\bsub ?cuencas?\s+(\d+)/g, 'subbasin $1')
          .replace(/\bque (?:pasa|ocurre|sucede|pasaria|efecto)\b/g, 'what happens').replace(/\bcuant[oa] (?:agua )?llega\w*\b|\bcuanto de la descarga llega\b/g, 'how much reaches').replace(/\bllega\w*\b/g, 'reaches')
          .replace(/\brio abajo\b|\baguas abajo\b/g, 'downstream').replace(/\bcaudal\b/g, 'flow').replace(/\bcual sitio\b|\bque sitio es mejor\b|\bmejor sitio\b/g, 'which site').replace(/\bcompar\w+/g, 'compare')
          .replace(/\bdonde (?:esta|queda)\b|\bmuestra\w*\b|\bmapa\b/g, 'where is').replace(/\b(?:la )?presa\b|\bel embalse\b/g, 'red bluff').replace(/\b(?:la )?desembocadura\b/g, 'mouth')
@@ -94,6 +94,7 @@
     if (looksSpanish(text)) text = esToEn(text);
     var raw = String(text || '').slice(0, 300).replace(/(\d),(\d{3})\b/g, '$1$2').replace(/\b(\d+(?:\.\d+)?)\s*k\b/gi, function (m, n) { return n * 1000; }).replace(/\b(?:sites?\s+)?([ABC])\b(?![.'\u2019-])/g, 'site $1'), t = norm(raw), out = { intent: 'help', site: null, sites: [], reads: [], volume_mgd: null, volume_note: '', period: null, subbasin: null, missing: [], assumed: [], units: null };
     var ms = mentions(t), vol = number(t, true);
+    out.scope = scopeOf(t);
     /* a point of the river: "km 100", "channel 60", or a gauge named as the place of the release; several volumes at several places ("5 MGD at A and 8 MGD at B") */
     var kmM = /\bkm\s*(\d{1,3})\b|\b(\d{1,3})\s*km\b|\bkilomet\w*\s*(\d{1,3})\b/.exec(t), chM = /\bchannel\s*(\d{1,2})\b|\bch\s*(\d{1,2})\b/.exec(t), gaugeAt = /\b(?:at|from|near|in)\s+(grandfalls|sheffield)\b/.exec(t);
     out.at = null;
@@ -125,7 +126,9 @@
     else if (/\bjune\b.*\bsep|\bjun\b.*\bsep|\bsummer\b/.test(t)) out.period = 'summer';
     else if (/\ball years\b|\bwhole record\b|\bevery year\b|\bfull record\b|\bentire\b/.test(t)) out.period = 'all';
 
-    var verb = /\b(release|discharg|inject|put|add|place|dump)\w*/.exec(t), vAt = verb ? verb.index : -1;
+    var verb = /\b(release|discharg|inject|put|add|place|dump)\w*/.exec(t);
+    if (verb && /^add/.test(verb[0]) && /\b(does|do|would|will|did|could|can)\b[^?.]{0,60}\badd/.test(t)) verb = /\b(release|discharg|inject|put|place|dump)\w*/.exec(t);   // "how much salt does 7 MGD at site A add at Girvin": add is what is measured, not the verb of releasing
+    var vAt = verb ? verb.index : -1;
     var tags = ms.map(function (m) { return m.tag; });
     if (ms.length) {
       var rel = null;
@@ -146,6 +149,7 @@
     else if (/\b(convert|how much is|in m3\/s|in mgd|equals?|equivalent)\b/.test(t) && vol) out.intent = 'units';
     else if (/\b(trust|reliab\w*|accura\w*|limitations?|limits|caveats?|uncertain\w*|validat\w*|calibrat\w*|how good|believe|assumptions?)\b/.test(t)) out.intent = 'limits';
     else if (/\b(permits?|applications?|applied|real (volumes?|requests?|cases?))\b/.test(t) && !vol) out.intent = 'permits';
+    else if (fateWords(t)) out.intent = 'fate';
     else if (aqKind(t)) { out.intent = 'aquifer'; out.aq = aqKind(t); }
     else if ((earlyY && recentY) || /\bthen and now\b|\bboth (periods|sets|eras)\b|\bover the years\b|\bearlier (vs|versus|and|than|compared)\b|\b(change|changes|changed|differ\w*) (over|between|across) (the )?(years|periods|time)\b/.test(t)) out.intent = 'eras';
     else if (/\b(dry days?|days? (of )?(no|zero) flow|no[- ]flow|zero flow|dr(y|ies) up|goes? dry|stops? flowing|how many days)\b/.test(t)) out.intent = 'drydays';
@@ -168,12 +172,12 @@
       out.site = isite ? (isite[1] ? isite[1].toUpperCase() : isite[2] === 'orla' ? 'A' : 'B') : null; out.sites = out.site ? [out.site] : [];
       if (out.units && out.units[1] !== 'mgd') out.volume_mgd = null;
     }
-    if (out.intent === 'aquifer') {                                                       // the site of the irrigation route is the one named (a gauge such as Girvin is not a site here)
+    if (out.intent === 'aquifer' || out.intent === 'fate') {                              // the site of the irrigation route is the one named (a gauge such as Girvin is not a site here)
       var asm = /\bsite\s*([abc])\b/.exec(t); out.site = asm ? asm[1].toUpperCase() : (/\b(orla|salt creek)\b/.test(t) ? 'A' : /\bbarstow\b/.test(t) ? 'B' : null);
       out.sites = out.site ? [out.site] : []; out.reads = [];
     }
     var needsRun = out.intent === 'drydays' || out.intent === 'months';
-    if (needsRun && !out.site) { var sm = /\bsite\s*([abc])\b/.exec(t); if (sm) { out.site = sm[1].toUpperCase(); out.sites = [out.site]; out.reads = out.reads.filter(function (g) { return g !== out.site; }); } }   // "4.2 MGD at site A ... at Girvin": the site named as a site is the release
+    if ((needsRun || out.intent === 'release') && !out.site) { var sm = /\bsite\s*([abc])\b/.exec(t); if (sm) { out.site = sm[1].toUpperCase(); out.sites = [out.site]; out.reads = out.reads.filter(function (g) { return g !== out.site; }); } }   // "4.2 MGD at site A ... at Girvin": the site named as a site is the release
     if (needsRun) {
       if (!out.site || out.sites.some(function (g) { return ['A', 'B', 'C'].indexOf(g) < 0; })) out.missing.push('site');
       if (out.volume_mgd == null) out.missing.push('volume');
@@ -256,7 +260,7 @@
         if (gn[g.site_no]) short = true;
         return '<tr><td>' + esc(g.name) + '</td>' + (nr ? '<td colspan="4" class="muted">no gauge record in 2003 (it starts in mid-2007)</td>' : '<td>' + NF(g.arrives_m3s) + ' m³/s</td><td>' + NF(g.obs_median_m3s) + ' m³/s</td><td>' + NF(g.share_all_pct, 1) + ' %</td><td>' + NF(g.share_low10_pct, 1) + ' %</td>') + '</tr>'; }).join('') + '</table>';
       if (short && !(run.era === 'early' && run.schedule === 'dry')) notes.push('Grandfalls and Sheffield have gauge records only from mid-2007, so their shares rest on about 900 days.');
-      if (run.schedule !== 'all') notes.push('The shares average every day of ' + ew + ', including days with no release, so they are lower than during the release. While the water is released, ' + NF(gv.arrives_pct_on, 0) + ' % of it reaches ' + esc(gv.name) + '.');
+      if (run.schedule !== 'all') notes.push(gv.on_days ? 'The gauge figures (flow that arrives, shares of the river) are over the ' + gv.days + ' days on which the water is released, not over the whole period.' : 'The shares average every day of ' + ew + ', including days with no release, so they are lower than during the release. While the water is released, ' + NF(gv.arrives_pct_on, 0) + ' % of it reaches ' + esc(gv.name) + '.');
       more += observedTable(run);
       if (run.era === 'recent') {
         var bo = (eraInfo('recent').base_vs_usgs || []).filter(function (b) { return /Orla/.test(b.gauge); })[0];
@@ -313,28 +317,62 @@
     var ks = Object.keys(run.mgd).sort();
     return slot === 'site' ? ks.join('+') : slot === 'volume' ? ks.map(function (k) { return run.mgd[k]; }).join('+') : run.schedule;
   }
-  function readRun(run, p) {
+  function readRun(run, p, box) {                                                    // box (optional) receives k = the number of your words that the run matches
     var explicitP = !p.assumed.some(function (a) { return /schedule/.test(a); }), hits = 0;
     if (p.era && p.era !== run.era) return 'absent';                                   // the years named (or assumed: the recent set) rule out the other set of runs
     if (p.era && p.era_said) hits++;
     if (p.sites.length && p.missing.indexOf('site') < 0) { if (p.sites.slice().sort().join('') !== runKey(run)) return 'absent'; hits++; }
     if (p.volume_mgd != null) { if (!Object.keys(run.mgd).every(function (k) { return Math.abs(run.mgd[k] - p.volume_mgd) < 0.005; })) return 'absent'; hits++; }
     if (explicitP) { if (p.period !== run.schedule) return 'absent'; hits++; }
+    if (box) box.k = Math.max(1, hits);
     if (!hits) return 'cannot tell';
     if (!explicitP && run.schedule !== 'all') return 'cannot tell';                  // no schedule words: a release every day is the default reading
     return 'visible';
   }
-  function evoiSlot(pi, cand, slot) {                                                // expected value of asking for one slot (partition question)
-    var val = {}, outs = [];
+  /* The loss behind E3 and E4. The registered form counts a wrong RUN as 1 and the right one as 0, so the expected loss of the best reply is 1 - p_max and E3 answers when
+   * 1 - p_max <= kappa. The answer-relevant form (added 2026-12-10) counts a wrong NUMBER: two runs that give nearly the same numbers (the same site at 4.2 and at 10 MGD:
+   * the share that arrives is the same) cost almost nothing to confuse, two that give different numbers cost a lot. With 0/1 loss it is exactly the registered rule.
+   * What counts as a wrong number is ASSUMED: a figure of the reply (share at the Girvin gauge, share of the river on the lowest-flow days, share that reaches the Rio Grande)
+   * off by LOSS.pp points of the release, or the flow at Girvin off by a factor LOSS.ratio, counts as one wrong answer; smaller differences count in proportion. */
+  var LOSS = { pp: 20, ratio: 1.5 };
+  var RULE = { v: 'run' };                                                          // 'run' (default, registered) or 'answer'. On the 348 simulated requests of src/pecos_eqtest.js the two decide the same
+  var HL = {};
+  function headline(run) {
+    if (HL[run.id]) return HL[run.id];
+    var gv = run.gauges.filter(function (g) { return g.site_no === '08446500'; })[0] || run.gauges[run.gauges.length - 1] || {}, w = runWindow(run), mo = run.points && run.points.mouth, rel = run.total_mgd * MGD * onFraction(run);
+    return (HL[run.id] = { g: gv.arrives_pct_on, low: gv.share_low10_pct, flow: gv.arrives_m3s, mo: (mo && rel > 0 && mo.change_m3s[w[0]] != null) ? mo.change_m3s[w[0]] / rel * 100 : null });
+  }
+  function lossNum(a, b) {
+    if (a.id === b.id) return 0;
+    var x = headline(a), y = headline(b), d = 0;
+    ['g', 'low', 'mo'].forEach(function (k) { if (x[k] != null && y[k] != null) d = Math.max(d, Math.abs(x[k] - y[k]) / LOSS.pp); });
+    if (x.flow > 0 && y.flow > 0) d = Math.max(d, Math.abs(Math.log(x.flow / y.flow)) / Math.log(LOSS.ratio));
+    return Math.min(1, d);
+  }
+  function lossFor(rule) { return rule === 'run' ? function (a, b) { return a.id === b.id ? 0 : 1; } : lossNum; }
+  function probs(pi) { var P = {}; pi.forEach(function (x) { P[x[0]] = x[1]; }); return P; }
+  function bestOption(pi, cand, L) {                                                // the reply with the smallest expected loss: the numbers of one run, or "no run matches"
+    var P = probs(pi), pn = P.none || 0, best = { kind: 'none', run: null, risk: 1 - pn };
+    cand.forEach(function (a) {
+      var rk = pn;
+      cand.forEach(function (r) { rk += (P[r.id] || 0) * L(a, r); });
+      if (rk < best.risk - 1e-12 || (Math.abs(rk - best.risk) <= 1e-12 && best.kind === 'run' && (P[a.id] || 0) > (P[best.run.id] || 0))) best = { kind: 'run', run: a, risk: rk };
+    });
+    return best;
+  }
+  function evoiSlot(pi, cand, slot, L, R0) {                                         // expected value of asking for one slot: loss of the best reply now minus the expected loss after the person answers
+    var val = {}, outs = [], P = probs(pi);
     cand.forEach(function (r) { val[r.id] = slotOf(r, slot); if (outs.indexOf(val[r.id]) < 0) outs.push(val[r.id]); });
-    var n = outs.length; if (n < 2) return { evoi: 0, outs: outs };
+    var n = outs.length; if (n < 2) return { evoi: 0, outs: outs, after: R0 };
     var tot = 0;
     outs.forEach(function (o) {
-      var m = 0;
-      pi.forEach(function (x) { var l = x[0] === 'none' ? 1 / n : (val[x[0]] === o ? DP.acc : (1 - DP.acc) / (n - 1)); m = Math.max(m, x[1] * l); });
-      tot += m;
+      var w = {}, sw = 0, wn = (P.none || 0) / n, bestRisk;
+      cand.forEach(function (r) { w[r.id] = (P[r.id] || 0) * (val[r.id] === o ? DP.acc : (1 - DP.acc) / (n - 1)); sw += w[r.id]; });
+      bestRisk = sw;                                                               // reply "no run matches"
+      cand.forEach(function (a) { var rk = wn; cand.forEach(function (r) { rk += w[r.id] * L(a, r); }); if (rk < bestRisk) bestRisk = rk; });
+      tot += bestRisk;
     });
-    return { evoi: tot - Math.max.apply(null, pi.map(function (x) { return x[1]; })), outs: outs };
+    return { evoi: R0 - tot, outs: outs, after: tot };
   }
   function understood(p, api) {
     var nm = function (g) { var x = siteBy(api, g); return x ? esc(x.name.replace(/^[A-C]\. /, '').replace(/ \(.*$/, '')) : g; }, bits = [];
@@ -345,58 +383,106 @@
     if (p.reads.length) bits.push('reading at ' + p.reads.map(nm).join(' and '));
     return '<b>Release: ' + bits.join(', ') + '.</b>';
   }
-  function ceilP() {                                                               // highest p_max the constants allow: one run that matches exactly, nothing else
+  function ceilP(k) {                                                              // highest p_max the constants allow: one run that matches on k words, nothing else
     var PD = root.PecosDecision; if (!PD) return 1;
-    var r = PD.e1({ causes: ['x'] }, { verdicts: { x: 'visible' } }, DP, DP.s0, DP.T, DP.gamma, 'corrected');
+    var r = PD.e1({ causes: ['x'] }, { verdicts: { x: 'visible' }, items: { x: k || 1 } }, DP, DP.s0, DP.T, DP.gamma, 'corrected');
     return r.pi.filter(function (x) { return x[0] === 'x'; })[0][1];
   }
-  function whyHtml(runs, calc, pi, m, kappa, thr, nets, verdicts, outcome) {
-    var P = {}, rowsHtml = '', ruled = 0;
-    pi.forEach(function (x) { P[x[0]] = x[1]; });
-    calc.rows.forEach(function (r) { if (!r.kept) ruled++; });
-    calc.rows.filter(function (r) { return r.kept; }).sort(function (a, b) { return P[b.h] - P[a.h]; }).forEach(function (r) {
-      rowsHtml += '<tr><td>' + esc(dispId(r.h)) + '</td><td>' + r.v + '</td><td>' + r.z.toFixed(2) + '</td><td>' + (P[r.h] * 100).toFixed(1) + ' %</td></tr>';
+  function ruleNow() { var e = document.getElementById('peRule'); return e ? e.value : RULE.v; }
+  /* E1 to E4 for one request, no text: what the page does and why. The page and the test of "do the equations help" (src/pecos_eqtest.js) both call it. */
+  function decideCore(p, kappa, rule, opts) {
+    var runs = RUNS(), PD = root.PecosDecision, L = lossFor(rule || RULE.v), verdicts = {}, items = {}, box;
+    runs.forEach(function (r) { box = {}; verdicts[r.id] = readRun(r, p, box); items[r.id] = opts && opts.oneWord ? 1 : (box.k || 1); });
+    var calc = PD.e1({ causes: runs.map(function (r) { return r.id; }) }, { verdicts: verdicts, items: items }, DP, DP.s0, DP.T, DP.gamma, 'corrected');
+    var pi = calc.pi.filter(function (x) { return x[1] > 0; }), m = PD.e2(pi, []), cand = runs.filter(function (r) { return verdicts[r.id] !== 'absent'; }), bo = bestOption(pi, cand, L), thr = 1 - kappa;
+    var core = { runs: runs, verdicts: verdicts, items: items, calc: calc, pi: pi, m: m, cand: cand, best: bo, risk0: bo.risk, kappa: kappa, thr: thr, rule: rule || RULE.v, nets: null, L: L };
+    if (bo.risk <= kappa + 1e-9) {
+      core.run = bo.run; core.action = bo.kind === 'none' ? 'none' : ((m.top === bo.run.id && m.pmax >= thr - 1e-9) ? 'answer' : 'assume');
+      return core;
+    }
+    core.nets = ['site', 'volume', 'schedule'].map(function (slot) { var e = evoiSlot(pi, cand, slot, L, bo.risk); return { slot: slot, evoi: e.evoi, outs: e.outs, after: e.after }; }).sort(function (a, b) { return b.evoi - a.evoi; });
+    if (core.nets[0].evoi - kappa > 1e-9) { core.action = 'ask'; core.slot = core.nets[0].slot; } else core.action = 'decline';
+    return core;
+  }
+  function slotSpread(cand) {                                                         // how far the figures of the reply move over the runs still possible: min and max of each
+    var g = [], mo = [], fl = [];
+    cand.forEach(function (r) { var h = headline(r); if (h.g != null) g.push(h.g); if (h.mo != null) mo.push(h.mo); if (h.flow > 0) fl.push(h.flow); });
+    var rg = function (a) { return a.length ? [Math.min.apply(null, a), Math.max.apply(null, a)] : null; };
+    return { g: rg(g), mo: rg(mo), flow: rg(fl) };
+  }
+  function whyAsk(cand, I) {                                                          // the reason for the question: what moves in the reply
+    var sp = slotSpread(cand), bits = [];
+    if (sp.g && (sp.g[1] - sp.g[0] >= 5 || (sp.mo && sp.mo[1] - sp.mo[0] >= 5))) bits.push(NF(sp.g[0], 0) + ' to ' + NF(sp.g[1], 0) + ' % of the release at the Girvin gauge' + (sp.mo ? ' and ' + NF(sp.mo[0], 0) + ' to ' + NF(sp.mo[1], 0) + ' % at the Rio Grande' : ''));
+    if (sp.flow && sp.flow[1] / sp.flow[0] >= LOSS.ratio) bits.push('a flow at Girvin from ' + NF(sp.flow[0], 2) + ' to ' + NF(sp.flow[1], 2) + ' m³/s');
+    return bits.length ? ' ' + I('Why ask: the runs that still fit your words give ' + bits.join(', and ') + '.') : '';
+  }
+  function whyHtml(c, outcome) {
+    var P = probs(c.pi), rowsHtml = '', ruled = 0, kappa = c.kappa, thr = c.thr, m = c.m, answerRule = c.rule === 'answer';
+    c.calc.rows.forEach(function (r) { if (!r.kept) ruled++; });
+    c.calc.rows.filter(function (r) { return r.kept; }).sort(function (a, b) { return P[b.h] - P[a.h]; }).forEach(function (r) {
+      rowsHtml += '<tr><td>' + esc(dispId(r.h)) + '</td><td>' + r.v + (c.items[r.h] > 1 && r.v === 'visible' ? ' (' + c.items[r.h] + ' words)' : '') + '</td><td>' + r.z.toFixed(2) + '</td><td>' + (P[r.h] * 100).toFixed(1) + ' %</td></tr>';
     });
     rowsHtml += '<tr><td>no run matches</td><td></td><td></td><td>' + ((P.none || 0) * 100).toFixed(1) + ' %</td></tr>';
     var h = '<details class="pe-why"><summary>Why this reply? (equations E1 to E4)</summary>' +
-      '<p><b>E1</b>: each run gets a score z from what you wrote and becomes a probability. ' + ruled + ' runs are ruled out because their site, volume, schedule or years differ from your words (when you name no years, the recent runs 2022–2025 are the default reading).</p>' +
+      '<p><b>E1</b>: each run gets a score z that grows with the number of your words it matches (site, volume, schedule, years), and becomes a probability. ' + ruled + ' runs are ruled out because their site, volume, schedule or years differ from your words (when you name no years, the recent runs 2022–2025 are the default reading).</p>' +
       '<table><tr class="muted"><td>run</td><td>what your words say</td><td>score z</td><td>probability</td></tr>' + rowsHtml + '</table>' +
-      '<p><b>E2</b>: the largest probability is p_max = ' + (m.pmax * 100).toFixed(1) + ' % (' + esc(m.top === 'none' ? 'no run matches' : dispId(m.top)) + '). <b>E3</b>: with κ = ' + kappa.toFixed(2) + ' the tool answers when p_max ≥ 1 − κ = ' + (thr * 100).toFixed(0) + ' %. ' + outcome + '</p>';
-    if (nets) h += '<p><b>E4</b>: net value of each question = value of the information − κ:</p><table>' + nets.map(function (n) { return '<tr><td>ask for the ' + n.slot + '</td><td>value ' + n.evoi.toFixed(3) + '</td><td>net ' + (n.evoi - kappa >= 0 ? '+' : '') + (n.evoi - kappa).toFixed(3) + '</td></tr>'; }).join('') + '</table>';
-    return h + '<p class="muted">Same equations and code as the Pecos case of the paper (parameters w 4, T 1, γ 0.5). Here the “causes” are the runs you might mean, not defects of the model: a proposed use, not a registered result. The reading of your words and the accuracy of your reply (95 %) are assumed.</p><p><b>What p means.</b> It is the probability that this is the run you meant. It says nothing about how reliable the hydrology is: for that, see “How reliable are these results?”. Highest p reachable with these constants: ' + (ceilP() * 100).toFixed(0) + ' % (a single exact match), because “no run matches” keeps a fixed weight.</p></details>';
+      '<p><b>E2</b>: the largest probability is p_max = ' + (m.pmax * 100).toFixed(1) + ' % (' + esc(m.top === 'none' ? 'no run matches' : dispId(m.top)) + ').</p>' +
+      '<p><b>E3</b>: ' + (answerRule
+        ? 'the tool answers when the expected loss of its best reply is at most κ = ' + kappa.toFixed(2) + '. A reply counts as wrong when a figure it shows is off by ' + LOSS.pp + ' points of the release, or the flow by a factor ' + LOSS.ratio + ' (smaller gaps count in proportion), so runs that give the same figures are not told apart. Expected loss of the best reply now: <b>' + c.risk0.toFixed(3) + '</b> (the registered rule, which counts only the wrong run, would use 1 − p_max = ' + (1 - m.pmax).toFixed(3) + ').'
+        : 'with κ = ' + kappa.toFixed(2) + ' the tool answers when p_max ≥ 1 − κ = ' + (thr * 100).toFixed(0) + ' % (the registered rule: only the right run counts).') + ' ' + outcome + '</p>';
+    if (c.nets) h += '<p><b>E4</b>: value of asking = loss of the best reply now minus the expected loss after your reply; net value = value − κ:</p><table><tr class="muted"><td>ask for the</td><td>loss after asking</td><td>value</td><td>net</td></tr>' + c.nets.map(function (n) { return '<tr><td>' + n.slot + '</td><td>' + n.after.toFixed(3) + '</td><td>' + n.evoi.toFixed(3) + '</td><td>' + (n.evoi - kappa >= 0 ? '+' : '') + (n.evoi - kappa).toFixed(3) + '</td></tr>'; }).join('') + '</table>';
+    return h + '<p class="muted">Same equations and code as the Pecos case of the paper (parameters w 4, T 1, γ 0.5). Here the “causes” are the runs you might mean, not defects of the model: a proposed use, not a registered result. The reading of your words, the accuracy of your reply (95 %) and what counts as a wrong number are assumed.</p><p><b>What p means.</b> It is the probability that this is the run you meant. It says nothing about how reliable the hydrology is: for that, see “How reliable are these results?”. Highest p reachable with these constants: ' + (ceilP(1) * 100).toFixed(0) + ' % when one word matches, ' + (ceilP(3) * 100).toFixed(1) + ' % when three do, because “no run matches” keeps a fixed weight.</p></details>';
+  }
+  function spreadNote(c, run, I) {                                                   // answered on an assumption: what the other runs that fit the words would have said
+    var P = probs(c.pi), others = c.cand.filter(function (r) { return r.id !== run.id && (P[r.id] || 0) >= 0.01; });
+    if (!others.length) return '';
+    var h0 = headline(run), dg = 0, dm = 0, df = 1;
+    others.forEach(function (r) { var h = headline(r); if (h.g != null && h0.g != null) dg = Math.max(dg, Math.abs(h.g - h0.g)); if (h.mo != null && h0.mo != null) dm = Math.max(dm, Math.abs(h.mo - h0.mo)); if (h.flow > 0 && h0.flow > 0) df = Math.max(df, h.flow / h0.flow, h0.flow / h.flow); });
+    return I('Your words also fit ' + others.length + ' other run' + (others.length > 1 ? 's' : '') + ' (' + others.slice(0, 4).map(function (r) { return esc(dispId(r.id)); }).join(', ') + (others.length > 4 ? ', …' : '') + '). Their figures differ from these by at most ' + NF(dg, 0) + ' points of the release at Girvin and ' + NF(dm, 0) + ' at the Rio Grande' + (df > 1.05 ? ', and their flow by a factor ' + NF(df, 1) : '') + ', so I did not ask.') + '<br>';
+  }
+  /* A volume that was never run, between two volumes that were: the figures of the two neighbours bracket it. The shares are almost the same at every volume (the river treats a
+   * small release like a large one), and the flow grows in proportion to the volume, so the flow is scaled from each neighbour. A range from runs, not a run; outside the volumes run, no range. */
+  function bracketFor(p) {
+    if (p.sites.length !== 1 || p.volume_mgd == null) return null;
+    var era = p.era || 'recent', key = p.sites[0], v = p.volume_mgd, same = RUNS().filter(function (r) { return r.era === era && runKey(r) === key && r.schedule === p.period; }).map(function (r) { return { run: r, v: r.mgd[key] }; }).sort(function (a, b) { return a.v - b.v; }), lo = null, hi = null;
+    same.forEach(function (x) { if (x.v < v - 0.005) lo = x; if (x.v > v + 0.005 && !hi) hi = x; });
+    if (!lo || !hi) return null;
+    var hl = headline(lo.run), hh = headline(hi.run), rg = function (a, b) { return (a == null || b == null) ? null : [Math.min(a, b), Math.max(a, b)]; };
+    return { lo: lo, hi: hi, v: v, g: rg(hl.g, hh.g), mo: rg(hl.mo, hh.mo), low: rg(hl.low, hh.low), flow: rg(hl.flow * v / lo.v, hh.flow * v / hi.v) };
+  }
+  function bracketHtml(b, p, I) {
+    var rng = function (a, d, u) { if (!a) return ''; return Math.abs(a[1] - a[0]) < (d === 0 ? 1 : 0.01) ? 'about ' + NF((a[0] + a[1]) / 2, d) + u : NF(a[0], d) + ' to ' + NF(a[1], d) + u; };
+    return '<b>No run at ' + fmtVol(b.v) + ' for site ' + p.sites[0] + '</b>, but the runs at ' + b.lo.v + ' and ' + b.hi.v + ' MGD bracket it. At the Girvin gauge ' + rng(b.flow, 2, ' m³/s') + ' would arrive (' + rng(b.g, 0, ' %') + ' of the release)' + (b.low ? ', ' + rng(b.low, 0, ' %') + ' of the river on the lowest-flow days' : '') + (b.mo ? '; ' + rng(b.mo, 0, ' %') + ' reaches the Rio Grande' : '') + '. ' +
+      I('A range from the two neighbouring runs, with the flow scaled to the volume: not a run of its own.');
   }
   function decideRelease(p, api, I) {
     var runs = RUNS(), PD = root.PecosDecision;
     if (!runs.length || !PD) return { html: 'No run results are loaded in this page.' };
-    var kappa = kappaNow(), thr = 1 - kappa, verdicts = {};
-    runs.forEach(function (r) { verdicts[r.id] = readRun(r, p); });
-    var calc = PD.e1({ causes: runs.map(function (r) { return r.id; }) }, { verdicts: verdicts }, DP, DP.s0, DP.T, DP.gamma, 'corrected');
-    var pi = calc.pi.filter(function (x) { return x[1] > 0; }), m = PD.e2(pi, []);
-    var cand = runs.filter(function (r) { return verdicts[r.id] !== 'absent'; });
-    var said = understood(p, api);
-    if (m.pmax >= thr && m.top !== 'none') {
-      var run = runs.filter(function (r) { return r.id === m.top; })[0];
-      if (p.missing.length) {                                                         // the words named no site or volume, but only one run fits: say so
+    var kappa = kappaNow(), c = decideCore(p, kappa, ruleNow()), thr = c.thr, m = c.m, said = understood(p, api);
+    if (c.action === 'answer' || c.action === 'assume') {
+      var run = c.run, note = '';
+      if (p.missing.length) {                                                         // the words named no site or volume, but one reply is good enough: say so
         p.sites = Object.keys(run.mgd); p.site = p.sites[0]; p.volume_mgd = run.mgd[p.site]; p.missing = [];
-        p.assumed.push('site and volume taken from the run that fits your words'); said = understood(p, api);
+        p.assumed.push(c.action === 'answer' ? 'site and volume taken from the run that fits your words' : 'site and volume taken from the most likely run (' + dispId(run.id) + ')'); said = understood(p, api);
       }
+      if (c.action === 'assume') note = spreadNote(c, run, I);
       api.whole();
       var rt = releaseTables(run, p, api, I);
-      return { html: said + '<br>' + rt.head, more: (p.assumed.length ? I('Assumed: ' + p.assumed.join('; ') + '.') + '<br>' : '') + rt.more + whyHtml(runs, calc, pi, m, kappa, thr, null, verdicts, 'It answers.'), links: rt.links, map: rt.map };
+      return { html: said + '<br>' + rt.head, more: (p.assumed.length ? I('Assumed: ' + p.assumed.join('; ') + '.') + '<br>' : '') + note + rt.more + whyHtml(c, c.action === 'answer' ? 'It answers.' : 'p_max is ' + (m.pmax * 100).toFixed(0) + ' %, but the runs that fit give about the same figures, so asking would not change the reply: it answers and says what it assumed.'), links: rt.links, map: rt.map };
     }
     api.whole();
-    if (m.pmax >= thr) {                                                              // E3: "none of the known causes" is itself the answer
-      var rs = p.sites, vols = rs.length ? volumesFor(rs, p.period, p.era) : [], dryTxt = 'the dry year ' + DRY_YEAR[p.era || 'recent'];
+    if (c.action === 'none') {                                                        // E3: "none of the known causes" is itself the answer
+      var rs = p.sites, vols = rs.length ? volumesFor(rs, p.period, p.era) : [], dryTxt = 'the dry year ' + DRY_YEAR[p.era || 'recent'], br = bracketFor(p);
+      if (br) return { html: said + '<br>' + bracketHtml(br, p, I) + whyHtml(c, 'No run matches, but the runs at the two neighbouring volumes bracket the request, so it gives the range and says that it is not a run.'), ask: vols.map(function (x) { return x + ' MGD'; }), keep: true, links: [mapLink(), chartLink(3, { vol: br.lo.v, run: br.lo.run.id })], map: function () { api.whole(); } };
       var msg = rs.length && vols.length ? 'There is no run at that volume. For ' + (rs.length > 1 ? 'these sites together' : 'site ' + rs[0]) + (p.period === 'all' ? '' : ' with this schedule') + ', runs exist for ' + vols.join(', ') + ' MGD.'
         : (rs.length && p.period !== 'all' ? 'A release ' + { dry: 'only in ' + dryTxt, summer: 'only from June to September' }[p.period] + ' was run only for site A at 10 MGD.' : 'No run matches that combination of site, volume and schedule.');
       var chipsN = rs.length && vols.length ? vols.map(function (x) { return x + ' MGD'; }) : (p.period !== 'all' ? ['Release 10 MGD at site A in June to September', 'Release 10 MGD at site A in ' + dryTxt] : ['Which runs are there?']);
-      return { html: said + '<br>' + msg + ' ' + I('I will not make up a number for a run that does not exist.') + whyHtml(runs, calc, pi, m, kappa, thr, null, verdicts, 'The most likely reading is that no run matches, so it says so.'),
+      return { html: said + '<br>' + msg + ' ' + I('I will not make up a number for a run that does not exist.') + whyHtml(c, 'The most likely reading is that no run matches, so it says so.'),
                ask: chipsN, keep: rs.length > 0 && vols.length > 0 };
     }
-    var nets = ['site', 'volume', 'schedule'].map(function (slot) { var e = evoiSlot(pi, cand, slot); return { slot: slot, evoi: e.evoi, outs: e.outs }; }).sort(function (a, b) { return b.evoi - a.evoi; });
-    var best = nets[0];
-    if (best.evoi - kappa > 0) {
-      var q, chipsQ;
+    var cand = c.cand, best = c.nets && c.nets[0];
+    if (c.action === 'ask') {
+      var q, chipsQ, why = whyAsk(cand, I);
       if (best.slot === 'site') {
         q = 'Which site? A (Orla), B (Pecos / Barstow) or C (Girvin).';
         chipsQ = best.outs.map(function (o) { var ks = o.split('+'); if (ks.length === 1) return 'Site ' + o; var r0 = cand.filter(function (r) { return slotOf(r, 'site') === o; })[0]; return 'Release ' + r0.mgd[Object.keys(r0.mgd)[0]] + ' MGD at ' + ks.join(', '); });
@@ -408,13 +494,13 @@
         q = 'Which schedule: every day of the year, only the dry year ' + DRY_YEAR[p.era || 'recent'] + ', or only June to September?';
         chipsQ = best.outs.map(function (o) { return { all: 'All years', dry: 'The dry year ' + DRY_YEAR[p.era || 'recent'], summer: 'June to September' }[o]; });
       }
-      return { html: said + '<br>' + q + whyHtml(runs, calc, pi, m, kappa, thr, nets, verdicts, 'p_max is below the threshold, so it asks (E4 picked the question: ' + best.slot + ').'), ask: chipsQ, keep: true };
+      return { html: said + '<br>' + q + why + whyHtml(c, 'The expected loss of the best reply (' + c.risk0.toFixed(2) + ') is above κ, so it asks (E4 picked the question: ' + best.slot + ').'), ask: chipsQ, keep: true };
     }
     var guess = m.top !== 'none' ? runs.filter(function (r) { return r.id === m.top; })[0] : null, gks = guess ? Object.keys(guess.mgd) : [];
     var gtxt = guess ? 'release at ' + (gks.length > 1 ? 'sites ' + gks.join(', ') : 'site ' + gks[0]) + ' ' + guess.mgd[gks[0]] + ' mgd ' + { all: 'all years', dry: 'dry year', summer: 'june to september' }[guess.schedule] : '';
     return { html: said + '<br>I decline to pick a run: ' + (guess ? 'my best guess is ' + esc(dispId(guess.id)) + ' (' + (m.pmax * 100).toFixed(0) + ' %), below the ' + (thr * 100).toFixed(0) + ' % needed at this κ' : 'no run is likely enough') + ', and asking would not pay. ' +
       I('A small κ is demanding: some probability always stays on “no run matches”, so even a complete request may be declined. Raise κ, or say the site, the volume and the schedule.') +
-      whyHtml(runs, calc, pi, m, kappa, thr, nets, verdicts, 'p_max is below the threshold and no question has a positive net value, so it declines.'), ask: (guess ? [gtxt.replace(/^release/, 'Release')] : []).concat(['Which runs are there?']) };
+      whyHtml(c, 'The expected loss of the best reply is above κ and no question has a positive net value, so it declines.'), ask: (guess ? [gtxt.replace(/^release/, 'Release')] : []).concat(['Which runs are there?']) };
   }
 
   /* ---- MORE QUESTIONS, for the people who would read these results: a permit reviewer, someone who lives or farms downstream, a water planner, an operator.
@@ -469,7 +555,7 @@
     }, ca = cell(a), cb = cell(b), lab = ['reaches the Girvin gauge (share of the release)', 'reaches the Rio Grande (share of the release)', 'observed median flow at Girvin', 'median flow at Girvin with the release added', 'release as share of the river at Girvin: all days / lowest 10 %'];
     var rows = lab.map(function (l, i) { return '<tr><td>' + l + '</td><td>' + ca[i] + '</td><td>' + cb[i] + '</td></tr>'; }).join('');
     return { html: '<b>The same release in both sets of years</b> (' + (rs.length > 1 ? 'sites ' + rs.join(', ') + ' (each)' : 'site ' + rs[0]) + ', ' + fmtVol(vol) + '): reaches Girvin <b>' + ca[0] + '</b> in 2022–2025 and <b>' + cb[0] + '</b> in 2003–2009; reaches the Rio Grande ' + ca[1] + ' and ' + cb[1] + '. The recent river is far lower, so the same water is a much bigger part of it.',
-      more: '<table><tr class="muted"><td></td><td>2022–2025</td><td>2003–2009</td></tr>' + rows + '</table><span class="muted">What reaches Girvin is the same; the stretch below Girvin loses more in 2022–2025.</span>',
+      more: '<table><tr class="muted"><td></td><td>2022–2025</td><td>2003–2009</td></tr>' + rows + '</table><span class="muted">What reaches Girvin is the same; the stretch below Girvin loses more in 2022–2025. The two sets also differ in groundwater pumping (on in 2022–2025, off in 2003–2009); where both exist the difference in the share that arrives is below 0.5 points.</span>',
       links: [chartLink(1, { run: a.id }), chartLink(1, { run: b.id })].map(function (l, i) { l.t = i ? '2003–2009' : '2022–2025'; return l; }) };
   }
 
@@ -518,6 +604,7 @@
       '<li><b>The same release gives the same share.</b> The share that reaches Girvin does not depend on the volume (0.84 to 25 MGD) or on the years, which makes it a stable result of the model, but it is still the model’s.</li>' +
       '<li><b>Points between the sites and mixes are estimates.</b> Only A, B and C were run. For any other point the share is the one the nearest run upstream keeps down each stretch, and a mix is the sum of single-site results.</li>' +
       '<li><b>The irrigation route is one volume and four years.</b> Only 4.2 MGD was run, replacing the pumping of the nearest Texas cropland cells (one for one, no crop simulated), with groundwater pumping on in both runs; the water table was still rising in 2025, and the model as inherited had pumping off.</li>' +
+      '<li><b>Groundwater pumping.</b> All the runs of 2022–2025 have groundwater pumping on (912 Mm³ per year, mostly New Mexico), as the project now runs the model; the model as inherited, and the earlier runs of 2003–2009, have it off. On the 8 runs that exist both ways, the share of a release that arrives at Girvin or at the mouth differs by less than 0.5 points of percent, and the base river drops about 1 %.</li>' +
       '<li><b>Developer build.</b> The runs use SWAT+ 62.0.1 with a patch that lets GWFLOW’s river exchange reach the streamflow; they have not yet been repeated with the corrected SWAT+ binary.</li>' +
       '<li><b>Warm-up.</b> ' + (wu ? 'Starting three years earlier changes the 2022–2025 base flow at Girvin by ' + NF(wu.diff_pct, 1) + ' %; ' : '') + 'whether it changes the share that arrives was not tested.</li>' +
       '<li><b>Scenarios, not permits.</b> The sites are channel centres and the volumes 10 and 25 MGD are illustrative; the page is not a permit assessment. Not included: climate change, other sources of water, effluent quality.</li></ul>', ask: ['What can I ask?', 'Which runs are there?'] };
@@ -533,14 +620,14 @@
       G('Operating a treatment plant', ['Release 100,000 barrels per day at site A', 'How much is 4.2 MGD in barrels per day?', 'Release 12,000 acre-feet per year at site A']) +
       G('Landowners, ranchers', ['Slope and soil at Girvin', 'What is the elevation of subbasin 95?']) +
       G('Irrigation and the water table', ['What happens to the water table if 4.2 MGD replaces pumping near site B?', 'Does replacing pumping change the river?', 'How far does the rise of the water table reach?', 'Discharge to the river or replace pumping: which is better?']) +
-      G('Looking along the river', ['How far does the water go from site A?', 'Where is the water lost?', 'Release 10 MGD at km 100 (or click the river)']) +
+      G('Looking along the river', ['How far does the water go from site A?', 'Where is the water lost?', 'Where does the discharged water go?', 'Release 10 MGD at km 100 (or click the river)']) +
       G('Sizing a release', ['How much do I need to release at site A to get 0.3 m³/s at Girvin?', 'Release 5 MGD at A and 8 MGD at B']) +
       G('Comparing then and now', ['Compare 2003–2009 and 2022–2025 for 10 MGD at site A']) + '</ul>', ask: ['How far does the water go from site A?', 'Release 10 MGD at km 100', 'Release 5 MGD at A and 8 MGD at B', 'How much do I need to release at site A to get 0.3 m³/s at Girvin?', 'What do the permit applications add?', 'How many dry days would 4.2 MGD at site A leave at Girvin?', 'Slope and soil at Girvin', 'How reliable are these results?'] };
   }
 
   /* ---- where the water goes along the river (PecosReach, the profile of the 81 channels): how far it goes, a release at any point, mixes of releases, the volume needed ---- */
   var SITE_CH = { A: 80, B: 69, C: 44 };
-  var CHART_LABEL = { 1: 'Chart 1: how much stays in the river', 2: 'Chart 2: flow curve', 3: 'Chart 3: which site raises the flow', 4: 'Chart 4: month by month', 5: 'Chart 5: observed river with the release', 6: 'Chart 6: water table by year', 7: 'Chart 7: rise by year', 8: 'Chart 8: how far the rise reaches', 9: 'Chart 9: the two routes' };
+  var CHART_LABEL = { 1: 'Chart 1: how much stays in the river', 2: 'Chart 2: flow curve', 3: 'Chart 3: which site raises the flow', 4: 'Chart 4: month by month', 5: 'Chart 5: observed river with the release', 6: 'Chart 6: water table by year', 7: 'Chart 7: rise by year', 8: 'Chart 8: how far the rise reaches', 9: 'Chart 9: the two routes', 10: 'Chart 10: where the discharged water goes' };
   function RC() { return root.PecosReach; }
   function reachReady() { return RC() && RC().ready(); }
   function pointName(ch) { return { 80: 'site A (Orla / Salt Creek)', 69: 'site B (Pecos / Barstow)', 44: 'site C (Girvin)' }[ch] || ('km ' + NF(RC().chInfo(ch).km, 0) + ' (channel ' + ch + ')'); }
@@ -564,7 +651,7 @@
     if (!L.length) return '<br>' + I('The model loses no water below this point.');
     return '<br><b>Where the model loses water</b> (net loss: the model does not say how much is seepage to the aquifer and how much evaporation):<ul class="pe-ul">' + L.map(function (l) {
       return '<li>' + (l.ch0 === l.ch1 ? 'channel ' + l.ch0 : 'channels ' + l.ch0 + '–' + l.ch1) + ', km ' + NF(l.km0, 0) + '–' + NF(l.km1, 0) + (l.ch1 === 1 ? ' (the last channel, which ends at the Rio Grande)' : '') + ': <b>' + NF(l.rel * 100, 0) + ' %</b> of the water that arrives there is lost</li>';
-    }).join('') + '</ul>' + I('Everywhere else the model passes the water on unchanged, so the loss falls in few places rather than building up gradually. Why it falls there has not been checked yet; take it as how the model behaves, not as a measurement.');
+    }).join('') + '</ul>' + I('Everywhere else the model passes the water on unchanged, so the loss falls in few places rather than building up gradually. The project\u2019s runs point to channel-bed seepage in channels about 1,000 m wide (a test with the bed conductivity set to zero lets 67 % reach Girvin instead of 56 %, but then the evaporation takes about 26 % there); to be confirmed with the model owner. Take it as how the model behaves, not as a measurement.');
   }
   function placeRows(share, k, mgd) {
     return RC().places(k).map(function (pl) {
@@ -674,6 +761,30 @@
       links: [mapLink()], map: show, ask: ['Release 10 MGD at site A', 'How far does the water go from site B?'] };
   }
 
+  /* ---- where the discharged water goes (the discharge route: 4.2 MGD at A, B or C): arrives, channel-bed seepage, evaporation, net to the aquifer. From the figures of the project (PECOS_AQUIFER.fate). ---- */
+  function fateWords(t) {
+    return /\bwhere (?:does|do|will|would|did) (?:the |all |most of the |the rest of the |most of it |it )*(?:discharged |released |treated |injected |produced )?(?:water|discharge|release|rest|it|all of it)\b[^?]*\b(?:go|goes|end up|ends up|finish)\b|\bwhat happens to the (?:discharged|released|treated|injected|produced) water\b|\bfate of\b|\bwater budget\b|\bbed seepage\b|\bchannel[- ]bed\b|\bwhere does the rest (?:go|end up)\b|\bwhy (?:is|does) (?:so much |the )?(?:water )?(?:lost|disappear\w*)\b/.test(t);
+  }
+  function fateAnswer(p, api, I) {
+    var C = root.PecosAquiferCard, D = root.PECOS_AQUIFER;
+    if (!C || !D || !D.fate) return { html: 'The data on where the discharged water goes are not loaded in this page.' };
+    var k = p.site && D.fate.sites[p.site] ? p.site : null, sites = k ? [k] : ['A', 'B', 'C'], fa = {}, one = sites.length === 1;
+    sites.forEach(function (s) { fa[s] = C.fate(s); });
+    var abc = function (key, d) { return sites.map(function (s) { return NF(fa[s][key], d); }).join(' / '); };
+    var vol = p.volume_mgd != null && Math.abs(p.volume_mgd - D.volume_mgd) > 0.05 ? 'This was computed for 4.2 MGD. The share that arrives does not depend on the volume (0.84 to 25 MGD), but the split of the rest was not checked at other volumes. ' : '';
+    var T0 = D.fate.test_no_bed;
+    var head = one
+      ? '<b>Of 4.2 MGD discharged at site ' + sites[0] + '</b> (2022–2025): <b>' + NF(fa[sites[0]].arrives, 0) + ' %</b> reaches the Rio Grande, <b>' + NF(fa[sites[0]].seepage, 0) + ' %</b> is lost to channel-bed seepage in a few very wide channels, ' + NF(fa[sites[0]].evaporation, 1) + ' % evaporates and ' + NF(fa[sites[0]].aquifer_net, 1) + ' % ends up in the aquifer.'
+      : '<b>Of 4.2 MGD discharged</b> (site A / B / C, 2022–2025): <b>' + abc('arrives', 0) + ' %</b> reaches the Rio Grande, <b>' + abc('seepage', 0) + ' %</b> is lost to channel-bed seepage in a few very wide channels, ' + abc('evaporation', 1) + ' % evaporates and ' + abc('aquifer_net', 1) + ' % ends up in the aquifer.';
+    var rows = sites.map(function (s) { var x = fa[s]; return '<tr><td>site ' + s + '</td><td>' + NF(x.arrives, 1) + ' %</td><td>' + NF(x.seepage, 1) + ' %</td><td>' + NF(x.evaporation, 1) + ' %</td><td>' + NF(x.aquifer_net, 1) + ' %</td><td>' + NF(x.river_to_aquifer, 1) + ' %</td><td>' + NF(x.returns_to_channel, 1) + ' %</td></tr>'; }).join('');
+    var more = '<table><tr class="muted"><td>of the water discharged</td><td>arrives at the mouth</td><td>channel-bed seepage</td><td>evaporates</td><td>net to the aquifer</td><td>river seeps into the aquifer</td><td>returns to the channel</td></tr>' + rows + '</table>' +
+      I('Channel-bed seepage is the remainder of the budget: the model does not report it when the groundwater module is on, and it falls in a few channels about 1,000 m wide. Most of the water that seeps from the river into the aquifer comes back to the channel, so the aquifer keeps only about 1 to 2 % of the discharge. ' +
+        'A test with the bed conductivity set to zero in all channels (site ' + T0.site + ', a test and not a result) lets ' + T0.bed_zero.girvin + ' % reach Girvin instead of ' + T0.as_is.girvin + ' %, but the evaporation then takes about ' + T0.evaporation_pct_without_bed + ' % in the same channels. To be confirmed with the model owner. ' + D.fate.source) + '<br>' + I('Flow only; a developer build; not a permit assessment.');
+    var RC_ = RC(), k0 = one ? sites[0] : 'A', ch0 = SITE_CH[k0], show = function () { api.whole(); if (RC_ && RC_.ready()) { var sh = RC_.from(ch0, 'recent').share; api.paintRiver({ share: sh, origin: ch0, originText: 'release at ' + pointShort(ch0), title: 'share of the release still in the river' }); api.annotate(shareNotes(sh, ch0)); } };
+    show();
+    return { html: vol + head, more: more, links: [mapLink(), chartLink(10, {}), chartLink(1, { run: runIdFor(k0, 'recent', 4.2) })], map: show, ask: ['Where is the water lost?', 'What happens to the water table if 4.2 MGD replaces pumping?'] };
+  }
+
   /* ---- the irrigation route: 4.2 MGD of treated water replaces groundwater pumping near site A, B or C (PecosAquiferCard; runs with pumping on). One volume, four years. ---- */
   function aqKind(t) {
     if (!/\bwater ?table\b|\bgroundwater\b|\bground water\b|\baquifers?\b|\bpump\w*\b|\bwells?\b|\bdrawdown\b|\birrigat\w*\b|\bagricultur\w*\b|\bfarm\w*\b|\bfields\b/.test(t)) return null;
@@ -700,7 +811,7 @@
     var table = '<table><tr class="muted"><td></td><td>cells (ha)</td><td>from the site, km</td><td>from the river, km</td><td>rise 2025, mean / largest</td><td>fall without it, 2021–25</td><td>offset</td></tr>' + each(function (x, s) {
       return '<tr><td>site ' + s + '</td><td>' + x.n + ' (' + x.ha.toLocaleString('en-US') + ')</td><td>' + NF(x.dSite[0], 0) + '–' + NF(x.dSite[1], 0) + '</td><td>' + NF(x.dRiver[0], 0) + '–' + NF(x.dRiver[2], 0) + '</td><td>' + NF(x.rise, 2) + ' / ' + NF(x.riseMax, 2) + ' m</td><td>' + NF(x.fall, 2) + ' m</td><td>' + NF(x.offset, 0) + ' %</td></tr>'; }, '') + '</table>';
     spec = C.spec(sites);
-    show = function () { api.whole(); api.base('wtdepth'); api.paintCells(spec); };
+    show = function () { api.whole(); api.base('wtdepth'); api.paintCells(spec); if (api.pumping && (kind === 'cells' || kind === 'cover')) api.pumping(true); };
     if (kind === 'depth') {
       spec = k ? C.spec(sites) : null;
       show = function () { api.whole(); api.base('wtdepth'); if (spec) api.paintCells(spec); };
@@ -738,7 +849,7 @@
     } else if (kind === 'cells') {
       head = vol + (one ? 'For ' + who + ', the nearest Texas cells with irrigation pumping and at least 20 % cropland stop pumping until 4.2 MGD is covered: <b>' + S1.n + ' cells</b> (about ' + S1.ha.toLocaleString('en-US') + ' ha), <b>' + NF(S1.dSite[0], 0) + '–' + NF(S1.dSite[1], 0) + ' km</b> from the site and ' + NF(S1.dRiver[0], 0) + '–' + NF(S1.dRiver[2], 0) + ' km from the river (straight lines).'
         : 'The nearest Texas cells with irrigation pumping stop pumping until 4.2 MGD is covered: <b>' + abc(function (x) { return x.n; }) + ' cells</b> (site A / B / C), <b>' + abc(function (x) { return NF(x.dSite[0], 0) + '–' + NF(x.dSite[1], 0); }) + ' km</b> from the site and ' + abc(function (x) { return NF(x.dRiver[0], 0) + '–' + NF(x.dRiver[2], 0); }) + ' km from the river (straight lines).');
-      more = table + I('The cells are chosen by distance from the site, nearest first, not by who would receive the water. Site A has no irrigated cells near it, so its cells are far (55–64 km): how the water would get there is not part of the model.') + '<br>' + foot;
+      more = table + I('Green on the map: the ' + D.pumping_layer.cropland_cells + ' Texas cells with pumping and at least 20 % cropland that can be chosen (tan: the other ' + (D.pumping_layer.cells - D.pumping_layer.cropland_cells).toLocaleString('en-US') + ' Texas cells with pumping). The cells are chosen by distance from the site, nearest first, not by who would receive the water. Site A has no irrigated cells near it, so its cells are far (55–64 km): how the water would get there is not part of the model.') + '<br>' + foot;
       links = [mapLink(), chartLink(9, {})]; ask = ['How far does the rise of the water table reach?', 'How much of the pumping does 4.2 MGD cover?'];
     } else if (kind === 'river') {
       head = vol + 'The river barely changes: at the Girvin gauge <b>+' + abc(function (x) { return NF(x.river.girvin, 4); }) + ' m³/s</b>' + (one ? '' : ' (site ' + sites.join(' / ') + ')') + ', ' + abc(function (x, s) { return NF(R[s].irrigationPct, 1); }) + ' % of the 4.2 MGD, against +' + abc(function (x, s) { return NF(R[s].discharge, 2); }) + ' m³/s if the same volume were discharged into the river. The saved water stays in the aquifer, within about 10 km of the cells.';
@@ -754,13 +865,78 @@
   }
 
   /* the answer: {html, ask:[quick replies]} ; may move the map through api */
+  /* ---- WHAT HAS BEEN RUN, AND WHAT A QUESTION IS ABOUT (E5 as a ledger, E1 and E3 on the quantity asked). The equations above choose a RUN; before that the page has to know that the
+   * QUANTITY asked about is one that a run holds. A question about salts, crops or fish names a quantity no run has: the reading "no run holds it" wins, and the reply says so
+   * instead of showing a flow as if it were that. A proposed use, not a registered result; the reading of the words is by phrases, and the ledger is written by hand. */
+  var LEDGER = [
+    { k: 'flow', label: 'Flow of the river, and the share of a release that arrives at a point', state: 'run', where: '28 runs: sites A, B, C and the three together, 0.84 to 25 MGD, 2003–2009 and 2022–2025' },
+    { k: 'wtd', label: 'Water table, when treated water replaces pumping', state: 'run', where: '4.2 MGD only, 2022–2025, sites A, B and C' },
+    { k: 'fate', label: 'Where a discharge goes (arrives, bed seepage, evaporation, aquifer)', state: 'run', where: '4.2 MGD, 2022–2025, sites A, B and C; the bed seepage is the rest of the budget' },
+    { k: 'salts', label: 'Salts and water chemistry (river, soil, groundwater)', state: 'not run', where: 'No run with salts has been made' },
+    { k: 'crops', label: 'Effect on crops and soils', state: 'not run', where: 'The irrigation route removes pumping; the water is not applied to a crop' },
+    { k: 'eco', label: 'Fish, wildlife, health, drinking water', state: 'not modelled', where: 'Not something this model computes' }
+  ];
+  var SCOPE_SAY = { salts: 'salts and water chemistry', crops: 'effects on crops and soils', eco: 'effects on fish, wildlife, health or drinking water' };
+  function scopeOf(t) {                                                              // which quantities that no run holds do the words name?
+    var u = String(t).replace(/salt creek/g, ' '), hits = [];
+    if (/\b(salin\w*|salts?|tds|dissolved solids|chlorid\w*|sodium|brine\w*|sulfates?|sulphates?|boron|sodicity|electrical conductiv\w*|specific conductance|water quality|contaminant\w*|pollut\w*|pfas|metals?|toxic\w*|hydrocarbon\w*|chemic\w*|mg\/l|ppm|ppb)\b/.test(u)) hits.push('salts');
+    if (/\bcrop yields?\b|\byields? of (?:the )?crops?\b|\bdamag\w*|\bharm\w*|\bsalinize\w*|\bsafe for (?:the )?(?:crops?|irrigation|plants?)\b|\bsafe to irrigate\b|\bagronom\w*/.test(u)) hits.push('crops');
+    if (/\b(fish|wildlife|habitat|species|ecolog\w*|endangered|birds?|health|drinking|potable|livestock|cattle)\b/.test(u) || (/\b(safe|safety)\b/.test(u) && hits.indexOf('crops') < 0)) hits.push('eco');   // "safe for crops" is about crops only
+    return hits;
+  }
+  function ledgerHtml() {
+    return '<table><tr class="muted"><td>quantity</td><td>state</td><td>what exists</td></tr>' + LEDGER.map(function (l) { return '<tr><td>' + esc(l.label) + '</td><td><b>' + l.state + '</b></td><td>' + esc(l.where) + '</td></tr>'; }).join('') + '</table>';
+  }
+  /* What is KNOWN about the treated water, from the pilot-plant report in src/pecos_wq_data.js (measured, not modelled). One short line per kind of question; the full numbers are in the details. */
+  function wqLines(hits, p, I) {
+    var W = root.PECOS_WQ; if (!W) return { line: '', more: '' };
+    var fm = function (v) { return v > 100 ? Math.round(v).toLocaleString('en-US') : NF(v, 1); }, a = W.analytes, n0 = function (x) { return Math.round(x).toLocaleString('en-US'); }, out = [], low = '';
+    if (hits.indexOf('salts') >= 0) {
+      out.push('<b>Measured in pilot plants, not in the runs:</b> desalinated water averaged <b>' + n0(a.tds.DPW) + ' mg/L</b> of dissolved salts (raw: ' + n0(a.tds.PW) + '), chloride ' + n0(a.chloride.DPW) + ' to ' + n0(a.chloride.PDPW) + ', boron about ' + NF(a.boron.PDPW, 1) + ' mg/L.');
+      var rr = (p.sites.length && p.volume_mgd != null) ? findRun(p.sites, p.volume_mgd, p.period, p.era) : null, br = rr ? null : bracketFor(p), sh = rr ? headline(rr).low : null, sh2 = sh;
+      if (br && br.low) { sh = br.low[0]; sh2 = br.low[1]; }
+      if (sh != null) out.push('On the lowest-flow days <b>' + (Math.abs(sh2 - sh) < 1 ? 'about ' + n0(sh) : n0(sh) + ' to ' + n0(sh2)) + ' %</b> of the river at Girvin would be this water, so the salinity there is share × treated + (1 − share) × the river’s own. ' + I('The river’s own salinity is not on this page.'));
+      else if (hits.indexOf('crops') < 0) out.push(I('How salty the river becomes also needs the river’s own salinity, which is not on this page.'));
+    }
+    if (hits.indexOf('crops') >= 0) out.push('The report itself says <b>boron</b> has to be removed before crop irrigation' + (hits.indexOf('salts') >= 0 ? '.' : '; polished water averaged <b>' + NF(a.boron.PDPW, 1) + ' mg/L</b>.'));
+    if (hits.indexOf('eco') >= 0) out.push('Pilot toxicity tests: <b>' + W.wet.pdpw_ok + ' of ' + W.wet.pdpw_total + '</b> endpoints showed no toxicity in undiluted polished water (desalinated only: ' + W.wet.dpw_ok + ' of ' + W.wet.dpw_total + '); ' + W.drinking.met + ' of ' + W.drinking.compared + ' comparable drinking-water limits met.');
+    var more = '<p><b>The treated water, as measured</b> (' + esc(W.source) + '; ' + W.samples.total + ' samples from ' + W.samples.pilots + ' pilots, ' + esc(W.samples.months) + ')</p><table><tr class="muted"><td>mg/L</td><td>raw</td><td>pre-treated</td><td>desalinated</td><td>polished</td></tr>' +
+      ['tds', 'chloride', 'sodium', 'boron', 'ammonia'].map(function (k) { var x = a[k]; return '<tr><td>' + x.label + '</td><td>' + fm(x.PW) + '</td><td>' + fm(x.TPW) + '</td><td>' + fm(x.DPW) + '</td><td>' + fm(x.PDPW) + '</td></tr>'; }).join('') + '</table>' +
+      '<p class="muted">' + esc(W.caveat) + ' Ammonia ' + esc(W.ammonia_robust_polishing) + ' where polishing was robust. These are averages of detected values from the report’s Table 5; the water released at the sites has not been measured.</p>';
+    return { line: out.join('<br>'), more: more };
+  }
+  function scopeAnswer(p, api, state, I) {
+    var hits = p.scope, say = hits.map(function (k) { return SCOPE_SAY[k]; }), reasons = [];
+    if (hits.indexOf('salts') >= 0) reasons.push('No run holds salts: every run is flow only.');
+    if (hits.indexOf('crops') >= 0) reasons.push('No run applies water to a crop: on the irrigation route the wells just pump less.');
+    if (hits.indexOf('eco') >= 0) reasons.push('The model does not compute this.');
+    var head = '<b>Not run: ' + say.join('; ') + '.</b> ' + reasons.join(' ') + ' ' + I('No flow figure stands in for it.');
+    var ALLOW = ['aquifer', 'fate', 'reach', 'anywhere', 'mix', 'compare', 'drydays', 'months', 'eras'], inner = null;
+    if (ALLOW.indexOf(p.intent) >= 0 || (p.intent === 'release' && p.sites.length && p.volume_mgd != null && !p.missing.length)) {
+      var p2 = {}; Object.keys(p).forEach(function (k) { p2[k] = p[k]; }); p2.scope = [];
+      inner = answer(p2, api, state);
+    }
+    var why = '<details class="pe-why"><summary>Why this reply? (equations E1, E3, E5)</summary><p><b>E5</b>: what has been run, and what has not.</p>' + ledgerHtml() +
+      '<p><b>E1</b>: your words name ' + esc(say.join(' and ')) + '. No run holds that quantity, so “none of the known” takes the probability and no run is chosen. <b>E3</b>: saying that it was not run costs less than a wrong figure that looks like an answer, so the page says it and shows what the runs do say about the water.</p>' +
+      '<p class="muted">The reading of the words is by phrases, and the table is written by hand: a proposed use, not a registered result.</p></details>';
+    var wq = wqLines(hits, p, I), tail = wq.line;
+    var chips = (inner && inner.ask) || ['Release 4.2 MGD at site A', 'What if 4.2 MGD replaces pumping at site A?', 'What can I ask?'];
+    if (inner) {
+      var long = !!tail || head.length + inner.html.length > 520;
+      return { html: head + (long ? '' : '<br>' + inner.html) + (tail ? '<br>' + tail : ''), more: (long ? inner.html + '<br>' : '') + (inner.more || '') + wq.more + why, links: inner.links, map: inner.map, ask: chips };
+    }
+    return { html: head + (tail ? '<br>' + tail : '') + '<br>' + I('What the runs do hold: flow, the water table on the irrigation route, and where a discharge goes.'), more: wq.more + why, ask: chips };
+  }
+
   function answer(p, api, state) {
     var I = function (s) { return '<span class="muted">' + s + '</span>'; };
+    if (p.scope && p.scope.length && ['units', 'ask', 'limits', 'permits', 'runs'].indexOf(p.intent) < 0) return scopeAnswer(p, api, state, I);
     if (p.intent === 'units') return unitsAnswer(p.units[0], p.units[1]);
     if (p.intent === 'ask') return askAnswer();
     if (p.intent === 'limits') return limitsAnswer();
     if (p.intent === 'permits') return permitsAnswer(p);
     if (p.intent === 'aquifer') return aquiferAnswer(p, api, I);
+    if (p.intent === 'fate') return fateAnswer(p, api, I);
     if (p.intent === 'eras') return erasAnswer(p, api);
     if (p.intent === 'drydays') return dryDaysAnswer(p, api, I);
     if (p.intent === 'months') return monthsAnswer(p, api, I);
@@ -878,9 +1054,9 @@
       return s;
     }
     (function () {                                                                  // κ below 1 - (highest reachable p) would decline every request: the slider starts above it
-      var kmin = Math.ceil((1 - ceilP()) * 20 - 1e-9) / 20, s = document.getElementById('peK');
+      var kmin = Math.ceil((1 - ceilP(3)) * 20 - 1e-9) / 20, s = document.getElementById('peK');
       if (kmin > parseFloat(s.min)) { s.min = String(kmin); if (parseFloat(s.value) < kmin) s.value = String(kmin); }
-      s.parentNode.insertAdjacentHTML('afterend', '<p class="muted" style="margin:0 0 6px;font-size:12px">The slider starts at ' + kmin.toFixed(2) + ': with these constants a single exact match reaches p = ' + (ceilP() * 100).toFixed(0) + ' %, so a smaller κ would decline every request.</p>');
+      s.parentNode.insertAdjacentHTML('afterend', '<label class="pe-kap" style="margin-top:6px">What counts as a wrong reply (E3, E4) <select id="peRule" aria-label="What counts as wrong"><option value="run" selected>A different run (as registered)</option><option value="answer">A different number</option></select></label><p class="muted" style="margin:0 0 6px;font-size:12px">“A different number” does not tell apart runs that give the same figures; on the test below (“Do the equations help?”) it decides exactly as the registered rule. The slider starts at ' + kmin.toFixed(2) + (kmin > 0.05 ? ': with these constants three matching words reach p = ' + (ceilP(3) * 100).toFixed(1) + ' %' : '') + '.</p>');
     })();
     document.getElementById('peK').oninput = function () { document.getElementById('peKo').textContent = parseFloat(this.value).toFixed(2); };
     document.getElementById('peForm').onsubmit = function (e) { e.preventDefault(); go(q.value); };
@@ -1043,5 +1219,5 @@
     add('bot', 'Hi. Tell me where to release the treated water and how much. The answer is short; the map shows where the water goes and a button takes you to the chart. Try a question below, or click the river.');
   }
 
-  root.PecosChat = { parse: parse, mount: mount, fixSpeech: fixSpeech, esToEn: esToEn, looksSpanish: looksSpanish, MGD: MGD };
+  root.PecosChat = { core: { ledger: LEDGER, scopeOf: scopeOf,  decide: decideCore, headline: headline, loss: lossFor, slotOf: slotOf, DP: DP, LOSS: LOSS, RULE: RULE, ceilP: ceilP }, parse: parse, mount: mount, fixSpeech: fixSpeech, esToEn: esToEn, looksSpanish: looksSpanish, MGD: MGD };
 })(typeof window !== 'undefined' ? window : this);

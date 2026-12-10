@@ -158,7 +158,7 @@
   function eraNote(era) {
     if (era === 'recent') return '<div class="pe-note"><b>Years 2022–2025: a very low river.</b> The release starts on 1 January 2022 (the model ran from 2019 to settle). The gauges recorded little flow in these years (median flow, m³/s — ' + esc(observedNote('recent')) + '), ' +
       'and the model’s own flows are far above them, so <b>read the changes in m³/s, not the model’s flows</b>. View 5 does not use the model’s flows: it adds the run’s change to the observed river day by day. ' +
-      'The release of Red Bluff dam is the flow of the USGS gauge 08407500 (Pecos River at Red Bluff), the same one the model uses up to 2020, extended to 2025.</div>';
+      'The release of Red Bluff dam is the flow of the USGS gauge 08407500 (Pecos River at Red Bluff), the same one the model uses up to 2020, extended to 2025. All the runs of these years have groundwater pumping on (912 Mm³ per year, mostly New Mexico), as the project now runs the model.</div>';
     return '<div class="pe-note"><b>Read changes in m³/s, not in percent.</b> The model’s own flows are higher than the gauges’ in these years (median flow, m³/s — ' + esc(observedNote('early')) + '; Grandfalls and Sheffield gauges: 2007–2009 only). ' +
       'A percentage of the model’s flow would understate the effect on the real river; the shares of the observed river are in the chat answers.</div>';
   }
