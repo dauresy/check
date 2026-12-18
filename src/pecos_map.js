@@ -96,18 +96,19 @@
       '<div class="card" id="peTop"><div class="pe-title"><h2>Example: the Pecos model</h2>' +
       '<details class="pe-proto"><summary><b>Prototype.</b> Flow only; the sites are channel centres, not permit points; the model is not calibrated. <u>Read more</u></summary>' +
       '<div class="pe-note">The sites are the <b>centres of the model’s channel segments</b>, not the points of any real permit, and which sites to study is not decided. ' +
-      'Terrain, land use, slope and soil are the ones the model uses (its own 30 m rasters, shown here at 1 km; land use is the map before the model merges small patches into its HRUs). The results come from runs of the model with a release of treated produced water: the same 14 scenarios for <b>2022–2025</b> (the river today, shown by default) and for 2003–2009. <b>Flow only</b> (no salts yet), a developer build of the model. <b>Groundwater pumping:</b> all the runs of 2022–2025 have groundwater pumping on (the project’s file, 912 Mm³ per year, mostly New Mexico); the earlier runs of 2003–2009 have it off, as the model was inherited. Without pumping the shares that arrive change by less than 0.5 points of percent.</div></details></div>' +
+      'Terrain, land use, slope and soil are the ones the model uses (its own 30 m rasters, shown here at 1 km; land use is the map before the model merges small patches into its HRUs). The results come from runs of the model with a release of PDPW (polished desalinated produced water): the same 14 scenarios for <b>2022–2025</b> (the river today, shown by default) and for 2003–2009. <b>Flow only</b> (no salts yet), a developer build of the model. <b>Groundwater pumping:</b> all the runs of 2022–2025 have groundwater pumping on (the project’s file, 912 Mm³ per year, mostly New Mexico); the earlier runs of 2003–2009 have it off, as the model was inherited. Without pumping the shares that arrive change by less than 0.5 points of percent.</div></details></div>' +
       '<div class="pe-split"><div class="pe-left"><div class="pe-sites" id="peSites"></div>' +
       '<div class="pe-ctl"><span>Background</span>' + [['terrain', 'Terrain'], ['landuse', 'Land use'], ['slope', 'Slope'], ['soil', 'Soil'], ['wtdepth', 'Water table'], ['none', 'None']].map(function (b, i) {
         return '<label class="pe-tog"><input type="radio" name="peBase" value="' + b[0] + '"' + (i === 0 ? ' checked' : '') + '><span>' + b[1] + '</span></label>'; }).join('') +
       '<span>|</span><label class="pe-tog"><input type="checkbox" id="peSB" checked><span>Subbasin outlines</span></label>' +
       '<label class="pe-tog" title="Texas cells with groundwater pumping in the model (green: cropland 20 % or more of the cell)"><input type="checkbox" id="pePump"><span>Pumping cells</span></label>' +
+      '<label class="pe-tog" title="The cells whose wells stop pumping in the stop-pumping and irrigation runs of the project deck: Reeves Co. (purple), Pecos Co. (green), Roswell NM (red) and the Barstow variant (grey, dashed). The discharge sites are the diamonds"><input type="checkbox" id="peZones"><span>Stop-pumping zones</span></label>' +
       '<label class="pe-tog" title="Asks the USGS server for the pictures of the area you look at"><input type="checkbox" id="peSat"><span>Satellite</span></label></div>' +
       '<div class="pe-wrap"><canvas id="peCanvas" tabindex="0" role="application" aria-label="Map of the Pecos model. Arrow keys move the map, plus and minus zoom."></canvas>' +
       '<div class="pe-zoom"><button type="button" id="peIn" aria-label="Zoom in">+</button><button type="button" id="peOut" aria-label="Zoom out">−</button></div></div>' +
       '<div class="pe-leg" id="peLeg"></div><div class="pe-info" id="peInfo" aria-live="polite"></div></div>' +
       '<div class="pe-right"><div id="peChat"></div></div></div>' +
-      '<p class="muted" style="margin:10px 2px 0;font-size:12px"><b>Data.</b> River, sites and subbasins (the 309 of the model): the input files of the Pecos SWAT+ model. Sources, as the project lists them on the Model Info page of the TxPWC dashboard: terrain from the USGS 3D Elevation Program (3DEP), resampled to 30 m; land use from the USDA NASS Cropland Data Layer 2018, reclassified by the model; soil from USDA NRCS gSSURGO (FY2026); weather from NOAA NCEI stations, gaps filled with gridMET. The land-use and soil rasters of the model agree with those two files in about 95 % of the cells compared. Flows: USGS gauges 08412500 (Orla), 08437710 (Grandfalls), 08446500 (Girvin), 08447000 (Sheffield) and 08407500 (Pecos River at Red Bluff, the release of the dam). Satellite image, if you switch it on: USGS The National Map. The layers are drawn at 1 km from 30 m rasters; the numbers of a subbasin use a 120 m grid. The water table and the irrigation route come from runs of the model with groundwater pumping on (the project’s pumping file, 912 Mm³ per year, mostly New Mexico): they are model results, not measurements of wells.</p></div>' +
+      '<p class="muted" style="margin:10px 2px 0;font-size:12px"><b>Data.</b> River, sites and subbasins (the 309 of the model): the input files of the Pecos SWAT+ model. Sources, as the project lists them on the Model Info page of the TxPWC dashboard: terrain from the USGS 3D Elevation Program (3DEP), resampled to 30 m; land use from the USDA NASS Cropland Data Layer 2018, reclassified by the model; soil from USDA NRCS gSSURGO (FY2026); weather from NOAA NCEI stations, gaps filled with gridMET. The land-use and soil rasters of the model agree with those two files in about 95 % of the cells compared. Flows: USGS gauges 08412500 (Orla), 08437710 (Grandfalls), 08446500 (Girvin), 08447000 (Sheffield) and 08407500 (Pecos River at Red Bluff, the release of the dam). Satellite image, if you switch it on: USGS The National Map. The layers are drawn at 1 km from 30 m rasters; the numbers of a subbasin use a 120 m grid. The water table, stop-pumping and irrigation results come from runs of the model with groundwater pumping on (the project’s pumping file, 912 Mm³ per year, mostly New Mexico; the Roswell runs use a file with new pumping in New Mexico, 638 Mm³ per year): they are model results, not measurements of wells.</p></div>' +
       '<div class="card" id="peEffects" style="margin-top:14px"></div>' +
       '<div class="card" id="peAquifer" style="margin-top:14px"></div>' +
       '<div class="card" id="peEq" style="margin-top:14px"></div>' +
@@ -126,11 +127,12 @@
     S.bb = D.subbasins.reduce(function (a, s) { return [Math.min(a[0], s.bb[0]), Math.min(a[1], s.bb[1]), Math.max(a[2], s.bb[2]), Math.max(a[3], s.bb[3])]; }, [1e9, 1e9, -1e9, -1e9]);
 
     var col = { dam: '#e3b04b', site: '#f395b8', ref: '#9ca2aa', gauge: '#7ee0a0' };
+    function siteColor(s, c) { var z = root.PECOS_ZONES; return (s.kind === 'site' && z && z.sites[s.tag]) ? z.sites[s.tag].color : c[s.kind]; }
     var list = document.getElementById('peSites');
     var whole = el('button', { type: 'button', 'class': 'pe-site' }, 'Whole watershed'); whole.onclick = function () { select(null); fit(true); }; list.appendChild(whole);
     D.sites.forEach(function (s, i) {
       var b = el('button', { type: 'button', 'class': 'pe-site', 'aria-pressed': 'false' },
-        '<span class="pe-tag" style="background:' + col[s.kind] + '">' + (s.tag || '') + '</span>' + s.name.replace(/^[A-C]\. /, '').replace(/^USGS \d+ /, '').replace(/ \(gauge\)$/, ' gauge').replace(/ \(.*\)$/, '').replace('Mouth at the Rio Grande', 'Rio Grande mouth'));
+        '<span class="pe-tag" style="background:' + siteColor(s, col) + ';color:' + (s.kind === 'site' && s.tag === 'C' ? '#0b0c0e' : (s.kind === 'site' ? '#fff' : '#0b0c0e')) + '">' + (s.tag || '') + '</span>' + s.name.replace(/^[A-C]\. /, '').replace(/^USGS \d+ /, '').replace(/ \(gauge\)$/, ' gauge').replace(/ \(.*\)$/, '').replace('Mouth at the Rio Grande', 'Rio Grande mouth'));
       b.title = s.name + ' (channel ' + s.channel + ')';
       b.onclick = function () { select(i); fly(s.lon, s.lat, 12); };
       s.btn = b; list.appendChild(b);
@@ -138,6 +140,7 @@
     legend();
     ['peSB', 'peSat'].forEach(function (id) { document.getElementById(id).onchange = draw; });
     document.getElementById('pePump').onchange = function () { legend(); draw(); };
+    document.getElementById('peZones').onchange = function () { legend(); draw(); };
     Array.prototype.forEach.call(document.querySelectorAll('input[name=peBase]'), function (rd) { rd.onchange = function () { setBase(rd.value); }; });
     document.getElementById('peIn').onclick = function () { fly(S.view.lon, S.view.lat, S.view.z + 1); };
     document.getElementById('peOut').onclick = function () { fly(S.view.lon, S.view.lat, S.view.z - 1); };
@@ -164,11 +167,12 @@
           fit(true, b);
         } else draw();
       },
-      /* paint the cells of the irrigation route: spec = {cells:[{lon,lat,v,out,html}], max, title, box:[lon0,lat0,lon1,lat1]}; paintCells(null) clears them. Clicking a cell shows its html. */
+      /* paint the cells of the stop-pumping route: spec = {cells:[{lon,lat,v,out,html}], max, title, box:[lon0,lat0,lon1,lat1]}; paintCells(null) clears them. Clicking a cell shows its html. */
       paintCells: function (spec) {
         S.cells = spec || null; S.selCell = null; info();
         if (spec && spec.box) fit(true, spec.box); else draw();
       },
+      zones: function (on) { var cb = document.getElementById('peZones'); if (cb) { cb.checked = !!on; legend(); draw(); } },        // show or hide the stop-pumping zones of the deck
       pumping: function (on) { var cb = document.getElementById('pePump'); if (cb) { cb.checked = !!on; legend(); draw(); } },        // show or hide the Texas cells with pumping
       onPick: function (fn) { S.onPick = fn; },
       subbasinById: function (id) { return D.subbasins.filter(function (s) { return s.id === id; })[0]; },
@@ -258,6 +262,7 @@
       ctx.fillStyle = 'rgba(255,212,59,0.22)'; path(S.selSub, true); ctx.fill();
       ctx.lineWidth = 4.5; ctx.strokeStyle = 'rgba(11,12,14,0.85)'; path(S.selSub, false); ctx.stroke(); ctx.lineWidth = 2; ctx.strokeStyle = '#ffd43b'; path(S.selSub, false); ctx.stroke();
     }
+    if (zonesOn()) drawZones(ctx);
     if (S.cells) drawCells(ctx);
     ctx.lineJoin = 'round'; ctx.lineCap = 'round';                       // the river: blue (it is water), with a dark edge
     for (var pass = 0; pass < 2; pass++) {
@@ -267,13 +272,17 @@
     }
     ctx.lineJoin = 'miter'; ctx.lineCap = 'butt';
     if (S.paint) paintRiver(ctx);
-    var col = { dam: '#e3b04b', site: '#f395b8', ref: '#9ca2aa', gauge: '#7ee0a0' };
-    D.sites.forEach(function (s, i) {
-      var q = toScreen(s.lon, s.lat), r = s.kind === 'site' ? 11 : (s.kind === 'gauge' ? 5 : 6);
+    var col = { dam: '#e3b04b', site: '#f395b8', ref: '#9ca2aa', gauge: '#7ee0a0' }, ZS = root.PECOS_ZONES && root.PECOS_ZONES.sites;
+    D.sites.forEach(function (s, i) {                                    // release sites: diamonds in the colours of the project deck (A navy, B orange, C light blue), with a white ring so that they read on any background
+      var q = toScreen(s.lon, s.lat), isSite = s.kind === 'site', r = isSite ? 13 : (s.kind === 'gauge' ? 5 : 6), fill = (isSite && ZS && ZS[s.tag]) ? ZS[s.tag].color : col[s.kind];
       S.pts[i] = q;
-      if (S.sel === i) { ctx.beginPath(); ctx.arc(q[0], q[1], r + 6, 0, 7); ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke(); }
-      ctx.beginPath(); ctx.arc(q[0], q[1], r, 0, 7); ctx.fillStyle = col[s.kind]; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = '#0b0c0e'; ctx.stroke();
-      if (s.tag) { ctx.fillStyle = '#0b0c0e'; ctx.font = '700 13px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(s.tag, q[0], q[1] + 0.5); }
+      if (S.sel === i) { ctx.beginPath(); ctx.arc(q[0], q[1], r + 7, 0, 7); ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke(); }
+      ctx.beginPath();
+      if (isSite) { ctx.moveTo(q[0], q[1] - r); ctx.lineTo(q[0] + r, q[1]); ctx.lineTo(q[0], q[1] + r); ctx.lineTo(q[0] - r, q[1]); ctx.closePath(); } else ctx.arc(q[0], q[1], r, 0, 7);
+      ctx.fillStyle = fill; ctx.fill(); ctx.lineJoin = 'round';
+      if (isSite) { ctx.lineWidth = 4; ctx.strokeStyle = '#0b0c0e'; ctx.stroke(); ctx.lineWidth = 2; ctx.strokeStyle = '#fff'; ctx.stroke(); } else { ctx.lineWidth = 2; ctx.strokeStyle = '#0b0c0e'; ctx.stroke(); }
+      ctx.lineJoin = 'miter';
+      if (s.tag) { ctx.fillStyle = isSite && s.tag === 'C' ? '#0b0c0e' : (isSite ? '#fff' : '#0b0c0e'); ctx.font = '700 12px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(s.tag, q[0], q[1] + 0.5); }
     });
     if (S.notes) {                                                       // labels of a result (from the chat): value next to the point of the river
       ctx.font = '700 12px sans-serif'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
@@ -289,13 +298,25 @@
     var cap = sat ? 'Imagery: USGS The National Map  |  positions: Pecos model' : 'Positions: Pecos model (WGS84)';
     ctx.lineWidth = 3; ctx.strokeStyle = pageLight && !sat ? 'rgba(255,255,255,0.85)' : 'rgba(11,12,14,0.85)'; ctx.strokeText(cap, S.w - 8, S.h - 7); ctx.fillText(cap, S.w - 8, S.h - 7);
   }
-  /* the cells of the irrigation route: 2 km squares coloured by the rise of the water table (one hue, orange, so it does not look like the blue river or the teal depth layer);
+  /* the cells of the stop-pumping route: 2 km squares coloured by the rise of the water table (one hue, orange, so it does not look like the blue river or the teal depth layer);
      the cells that stop pumping carry a white outline with a dark edge */
   var ORG0 = [254, 224, 190], ORG1 = [178, 52, 8];
   function orange(v) { v = Math.max(0, Math.min(1, v)); return 'rgb(' + [0, 1, 2].map(function (k) { return Math.round(ORG0[k] + (ORG1[k] - ORG0[k]) * v); }).join(',') + ')'; }
   function cellBox(c) {
     var dla = 1000 / 111320, dlo = dla / Math.cos(c.lat * Math.PI / 180), a = toScreen(c.lon - dlo, c.lat + dla), b = toScreen(c.lon + dlo, c.lat - dla);
     return [a[0], a[1], b[0] - a[0], b[1] - a[1]];
+  }
+  /* the stop-pumping zones of the project deck: the cells whose wells stop pumping, one colour per zone (Reeves Co. purple, Pecos Co. green, Roswell NM red; the Barstow variant grey).
+     The discharge sites keep their own colours (navy, orange, light blue): the two sets never share a colour. */
+  function zonesOn() { var cb = document.getElementById('peZones'); return !!(cb && cb.checked && root.PECOS_ZONES); }
+  function drawZones(ctx) {
+    var Z = root.PECOS_ZONES.zones;
+    ['B', 'A', 'C', 'N'].forEach(function (k) {
+      var z = Z[k]; ctx.globalAlpha = 0.5; ctx.fillStyle = z.color;
+      z.cells.forEach(function (c) { var q = cellBox({ lon: c[0], lat: c[1] }); if (q[0] > S.w || q[1] > S.h || q[0] + q[2] < 0 || q[1] + q[3] < 0) return; ctx.fillRect(q[0], q[1], q[2], q[3]); });
+      ctx.globalAlpha = 1; ctx.lineWidth = 1.6; ctx.strokeStyle = z.color;
+      z.cells.forEach(function (c) { var q = cellBox({ lon: c[0], lat: c[1] }); if (q[0] > S.w || q[1] > S.h || q[0] + q[2] < 0 || q[1] + q[3] < 0) return; if (k === 'B') ctx.setLineDash([3, 3]); ctx.strokeRect(q[0], q[1], q[2], q[3]); ctx.setLineDash([]); });
+    });
   }
   function drawCells(ctx) {
     var C = S.cells, k, c, q;
@@ -304,7 +325,7 @@
         if ((k === 0) === !!c.out) return;
         var q = cellBox(c); if (q[0] > S.w || q[1] > S.h || q[0] + q[2] < 0 || q[1] + q[3] < 0) return;
         ctx.globalAlpha = c.out ? 0.95 : 0.8; ctx.fillStyle = orange(c.v / C.max); ctx.fillRect(q[0], q[1], q[2], q[3]); ctx.globalAlpha = 1;
-        if (c.out) { ctx.lineWidth = 3.5; ctx.strokeStyle = 'rgba(11,12,14,0.85)'; ctx.strokeRect(q[0], q[1], q[2], q[3]); ctx.lineWidth = 1.6; ctx.strokeStyle = '#fff'; ctx.strokeRect(q[0], q[1], q[2], q[3]); }
+        if (c.out) { ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(11,12,14,0.85)'; ctx.strokeRect(q[0], q[1], q[2], q[3]); ctx.lineWidth = 2; ctx.strokeStyle = c.color || '#fff'; ctx.strokeRect(q[0], q[1], q[2], q[3]); }
       });
     }
     if (S.selCell) { q = cellBox(S.selCell); ctx.lineWidth = 4.5; ctx.strokeStyle = 'rgba(11,12,14,0.9)'; ctx.strokeRect(q[0] - 1, q[1] - 1, q[2] + 2, q[3] + 2); ctx.lineWidth = 2.2; ctx.strokeStyle = '#ffd43b'; ctx.strokeRect(q[0] - 1, q[1] - 1, q[2] + 2, q[3] + 2); }
@@ -313,7 +334,7 @@
     ctx.fillStyle = '#e9ebee'; ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left'; ctx.fillText(title, x, y - 9);
     for (n = 0; n < w2; n++) { ctx.fillStyle = orange(n / (w2 - 1)); ctx.fillRect(x + n, y + 1, 1, 10); }
     ctx.fillStyle = '#e9ebee'; ctx.fillText('0', x, y + 30); ctx.textAlign = 'right'; ctx.fillText(C.max.toFixed(1) + ' m', x + w2, y + 30);
-    ctx.textAlign = 'left'; ctx.fillStyle = '#e9ebee'; ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5; ctx.strokeRect(x, y + 38, 9, 9); ctx.fillText('outlined: the cells that stop pumping', x + 15, y + 47);
+    ctx.textAlign = 'left'; ctx.fillStyle = '#e9ebee'; ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5; ctx.strokeRect(x, y + 38, 9, 9); ctx.fillText('outlined (zone colour): the cells that stop pumping', x + 15, y + 47);
   }
   /* the river painted by the share of the release still in it: the same blue as the river, deep and thick where all of it is there, pale and thin where little is left. One hue,
      light to dark, so it reads as "water that thins out"; a dark edge keeps the pale end readable on any background. */
@@ -354,6 +375,8 @@
     else if (S.base === 'slope' && L.slope) html += L.slope.legend.map(function (c) { return sw(c.color, c.label); }).join('');
     else if (S.base === 'soil' && L.soil) html += L.soil.legend.map(function (c) { return sw(c.color, c.label); }).join('');
     else if (S.base === 'wtdepth' && root.PECOS_AQUIFER) html += '<span>depth to the water table, 2025 (model, pumping on):</span>' + root.PECOS_AQUIFER.depth_layer.legend.map(function (c) { return sw(c.color, c.label); }).join('');
+    if (root.PECOS_ZONES) { var ZZ = root.PECOS_ZONES, dm = function (c) { return '<i style="background:' + c + ';transform:rotate(45deg);width:9px;height:9px;border-radius:1px;margin:0 7px 0 3px;border:1px solid var(--text)"></i>'; }; html += '<span>' + dm(ZZ.sites.A.color) + 'A' + dm(ZZ.sites.B.color) + 'B' + dm(ZZ.sites.C.color) + 'C release sites (discharge runs)</span>'; }
+    if (zonesOn()) { var Zs = root.PECOS_ZONES.zones; html += ['A', 'C', 'N', 'B'].map(function (k) { return sw(Zs[k].color, Zs[k].name + ' (' + Zs[k].n_cells + ' cells stop pumping)'); }).join(''); }
     if (document.getElementById('pePump') && document.getElementById('pePump').checked && root.PECOS_AQUIFER) html += root.PECOS_AQUIFER.pumping_layer.legend.map(function (c) { return sw(c.color, c.label); }).join('');
     box.innerHTML = html;
   }
@@ -460,7 +483,7 @@
       var best = -1, bd = 16;
       S.D.sites.forEach(function (s, i) { var q = S.pts[i], d = Math.hypot(q[0] - p[0], q[1] - p[1]); if (d < bd) { bd = d; best = i; } });
       if (best >= 0) { select(best); return; }
-      if (S.cells) {                                                       // a cell of the irrigation route
+      if (S.cells) {                                                       // a cell of the stop-pumping route
         var hitc = null;
         S.cells.cells.forEach(function (c) { var q = cellBox(c); if (p[0] >= q[0] && p[0] <= q[0] + q[2] && p[1] >= q[1] && p[1] <= q[1] + q[3] && (!hitc || c.out)) hitc = c; });
         if (hitc) { S.selCell = hitc; S.selSub = null; info(); draw(); return; }

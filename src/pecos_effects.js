@@ -1,4 +1,4 @@
-/* "Effects on the river": what a release of treated produced water does to the flow along the Pecos, from the daily flows of the runs, for two sets of years
+/* "Effects on the river": what a release of PDPW (polished desalinated produced water) does to the flow along the Pecos, from the daily flows of the runs, for two sets of years
  * (2022-2025, the default, and 2003-2009).
  *
  * Five views, all as the DIFFERENCE between a run and the same model without a release (window.PECOS_EFFECTS, made by bench/make_pecos_effects.py):

@@ -242,8 +242,8 @@
     var AQ = root.PECOS_AQUIFER, aq = '';
     if (AQ && AQ.sites) {
       var rs = ['A', 'B', 'C'].map(function (s) { return AQ.sites[s].rise_mean_m[AQ.sites[s].rise_mean_m.length - 1]; }), sep = ['A', 'B', 'C'].map(function (s) { return AQ.fate.sites[s].seepage; }), arr = ['A', 'B', 'C'].map(function (s) { return AQ.fate.sites[s].arrives; });
-      aq = '<tr><td>the site, on the irrigation route</td><td>3</td><td colspan="3">rise of the water table in 2025: ' + Math.min.apply(null, rs).toFixed(2) + ' to ' + Math.max.apply(null, rs).toFixed(2) + ' m (mean of the cells)</td><td></td><td>asks (or shows the three)</td></tr>' +
-        '<tr><td>the site, on the discharge route</td><td>3</td><td colspan="3">still in the river at the mouth: ' + nf(Math.min.apply(null, arr)) + ' to ' + nf(Math.max.apply(null, arr)) + ' %; lost to the channel bed: ' + nf(Math.min.apply(null, sep)) + ' to ' + nf(Math.max.apply(null, sep)) + ' %</td><td></td><td>asks (or shows the three)</td></tr>';
+      aq = '<tr><td>the site, stop pumping (S)</td><td>3</td><td colspan="3">rise of the water table in 2025: ' + Math.min.apply(null, rs).toFixed(2) + ' to ' + Math.max.apply(null, rs).toFixed(2) + ' m (mean of the cells)</td><td></td><td>asks (or shows the three)</td></tr>' +
+        '<tr><td>the site, discharge (D)</td><td>3</td><td colspan="3">still in the river at the mouth: ' + nf(Math.min.apply(null, arr)) + ' to ' + nf(Math.max.apply(null, arr)) + ' %; lost to the channel bed: ' + nf(Math.min.apply(null, sep)) + ' to ' + nf(Math.max.apply(null, sep)) + ' %</td><td></td><td>asks (or shows the three)</td></tr>';
     }
     var covRows = cov.rows.map(function (r) { return '<tr><td>' + (r.s.length > 1 ? 'A + B + C' : 'site ' + r.s) + '</td>' + r.cells.map(function (c) { return '<td>' + (c || '·') + '</td>'; }).join('') + '</tr>'; }).join('');
     host.innerHTML = '<h2>Do the equations help? A test you can run here</h2>' +

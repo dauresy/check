@@ -172,7 +172,7 @@
       out.site = isite ? (isite[1] ? isite[1].toUpperCase() : isite[2] === 'orla' ? 'A' : 'B') : null; out.sites = out.site ? [out.site] : [];
       if (out.units && out.units[1] !== 'mgd') out.volume_mgd = null;
     }
-    if (out.intent === 'aquifer' || out.intent === 'fate') {                              // the site of the irrigation route is the one named (a gauge such as Girvin is not a site here)
+    if (out.intent === 'aquifer' || out.intent === 'fate') {                              // the site of the stop-pumping route is the one named (a gauge such as Girvin is not a site here)
       var asm = /\bsite\s*([abc])\b/.exec(t); out.site = asm ? asm[1].toUpperCase() : (/\b(orla|salt creek)\b/.test(t) ? 'A' : /\bbarstow\b/.test(t) ? 'B' : null);
       out.sites = out.site ? [out.site] : []; out.reads = [];
     }
@@ -603,7 +603,7 @@
       '<li><b>The model is not calibrated.</b> ' + (bo ? 'In 2022–2025 its mean flow at Girvin is ' + NF(bo.sim_mean_m3s, 1) + ' m³/s against ' + NF(bo.obs_mean_m3s, 2) + ' observed' : 'Its flows are far above the gauges’') + ' (2.5 to 6 times in 2003–2009). That is why the answers use the <i>change</i> a release produces and add it to the observed river.</li>' +
       '<li><b>The same release gives the same share.</b> The share that reaches Girvin does not depend on the volume (0.84 to 25 MGD) or on the years, which makes it a stable result of the model, but it is still the model’s.</li>' +
       '<li><b>Points between the sites and mixes are estimates.</b> Only A, B and C were run. For any other point the share is the one the nearest run upstream keeps down each stretch, and a mix is the sum of single-site results.</li>' +
-      '<li><b>The irrigation route is one volume and four years.</b> Only 4.2 MGD was run, replacing the pumping of the nearest Texas cropland cells (one for one, no crop simulated), with groundwater pumping on in both runs; the water table was still rising in 2025, and the model as inherited had pumping off.</li>' +
+      '<li><b>The stop-pumping route (S) is one volume and four years.</b> Only 4.2 MGD of PDPW was run, replacing the pumping of the nearest Texas cropland cells (one for one, no crop simulated), with groundwater pumping on in both runs; the water table was still rising in 2025, and the model as inherited had pumping off.</li>' +
       '<li><b>Groundwater pumping.</b> All the runs of 2022–2025 have groundwater pumping on (912 Mm³ per year, mostly New Mexico), as the project now runs the model; the model as inherited, and the earlier runs of 2003–2009, have it off. On the 8 runs that exist both ways, the share of a release that arrives at Girvin or at the mouth differs by less than 0.5 points of percent, and the base river drops about 1 %.</li>' +
       '<li><b>Developer build.</b> The runs use SWAT+ 62.0.1 with a patch that lets GWFLOW’s river exchange reach the streamflow; they have not yet been repeated with the corrected SWAT+ binary.</li>' +
       '<li><b>Warm-up.</b> ' + (wu ? 'Starting three years earlier changes the 2022–2025 base flow at Girvin by ' + NF(wu.diff_pct, 1) + ' %; ' : '') + 'whether it changes the share that arrives was not tested.</li>' +
@@ -612,7 +612,7 @@
 
   function askAnswer() {
     var G = function (who, qs) { return '<li><b>' + who + '</b><br>' + qs.map(function (q) { return '“' + q + '”'; }).join(' &middot; ') + '</li>'; };
-    return { html: '<b>What you can ask</b> (in English or Spanish; 2022–2025 unless you name the years): <b>where a release goes</b> along the river, <b>mixes</b> of releases, <b>how much to release</b> for a goal, <b>dry days</b>, <b>months</b>, the <b>permit volumes</b>, the <b>land use, slope and soil</b> of a place, the <b>water table</b> when treated water is used for <b>irrigation</b> instead of pumping, and where a discharge goes. Salts, crops and fish were <b>not run</b>: the page says so and shows what was measured in pilot plants. You can also click the river or a subbasin. Pick one:',
+    return { html: '<b>What you can ask</b> (in English or Spanish; 2022–2025 unless you name the years): <b>where a release goes</b> along the river, <b>mixes</b> of releases, <b>how much to release</b> for a goal, <b>dry days</b>, <b>months</b>, the <b>permit volumes</b>, the <b>land use, slope and soil</b> of a place, the <b>water table</b> when PDPW (polished desalinated produced water) replaces pumping, the <b>irrigation</b> runs and Roswell NM, and where a discharge goes. Salts, crops and fish were <b>not run</b>: the page says so and shows what was measured in pilot plants. You can also click the river or a subbasin. Pick one:',
       more: '<ul class="pe-ul">' +
       G('Reviewing a permit', ['What do the permit applications add?', 'Release 4.2 MGD at site A', 'How reliable are these results?']) +
       G('Living or farming downstream', ['How many dry days would 4.2 MGD at site A leave at Girvin?', 'Which months matter most at Girvin for 10 MGD at site A?', 'How much reaches the Rio Grande from site B at 25 MGD?']) +
@@ -631,7 +631,7 @@
 
   /* ---- where the water goes along the river (PecosReach, the profile of the 81 channels): how far it goes, a release at any point, mixes of releases, the volume needed ---- */
   var SITE_CH = { A: 80, B: 69, C: 44 };
-  var CHART_LABEL = { 1: 'Chart 1: how much stays in the river', 2: 'Chart 2: flow curve', 3: 'Chart 3: which site raises the flow', 4: 'Chart 4: month by month', 5: 'Chart 5: observed river with the release', 6: 'Chart 6: water table by year', 7: 'Chart 7: rise by year', 8: 'Chart 8: how far the rise reaches', 9: 'Chart 9: the two routes', 10: 'Chart 10: where the discharged water goes' };
+  var CHART_LABEL = { 1: 'Chart 1: how much stays in the river', 2: 'Chart 2: flow curve', 3: 'Chart 3: which site raises the flow', 4: 'Chart 4: month by month', 5: 'Chart 5: observed river with the release', 6: 'Chart 6: water table by year', 7: 'Chart 7: rise by year', 8: 'Chart 8: how far the rise reaches', 9: 'Chart 9: discharge and stop pumping', 10: 'Chart 10: where the discharged water goes', 11: 'Chart 11: families, zones, irrigation' };
   function RC() { return root.PecosReach; }
   function reachReady() { return RC() && RC().ready(); }
   function pointName(ch) { return { 80: 'site A (Orla / Salt Creek)', 69: 'site B (Pecos / Barstow)', 44: 'site C (Girvin)' }[ch] || ('km ' + NF(RC().chInfo(ch).km, 0) + ' (channel ' + ch + ')'); }
@@ -789,8 +789,9 @@
     return { html: vol + head, more: more, links: [mapLink(), chartLink(10, {}), chartLink(1, { run: runIdFor(k0, 'recent', 4.2) })], map: show, ask: ['Where is the water lost?', 'What happens to the water table if 4.2 MGD replaces pumping?'] };
   }
 
-  /* ---- the irrigation route: 4.2 MGD of treated water replaces groundwater pumping near site A, B or C (PecosAquiferCard; runs with pumping on). One volume, four years. ---- */
+  /* ---- the stop-pumping route (S): 4.2 MGD of PDPW replaces groundwater pumping near site A, B or C (PecosAquiferCard; runs with pumping on). One volume, four years. ---- */
   function aqKind(t) {
+    if (root.PECOS_ZONES && (/\broswell\b|\bnew mexico\b|\b(reeves|pecos) count(?:y|ies)\b|\bsprinkler\b|\bcapacity (?:test|of the fields)\b|\b(?:what|which) families\b|\bwhat is (?:pdpw|stop pumping)\b|\bpdpw\b/.test(t) || (/\birrigat\w*\b/.test(t) && /\b(fields?|capacity|demand|take|apply|applied|crops?)\b/.test(t) && !/\bpump\w*|\breplac\w*|\binstead\b/.test(t))) && !/\bsalin\w*|\bsalts?\b|\bfish\b|\byield\b|\bsafe\b/.test(t)) return 'irrig';
     if (!/\bwater ?table\b|\bgroundwater\b|\bground water\b|\baquifers?\b|\bpump\w*\b|\bwells?\b|\bdrawdown\b|\birrigat\w*\b|\bagricultur\w*\b|\bfarm\w*\b|\bfields\b/.test(t)) return null;
     if (/\bhow deep\b|\bdepth to\b|\bwhere is the water ?table\b|\bshallow\b/.test(t) && !/\b(replace\w*|substitut\w*|instead|treated|mgd)\b/.test(t)) return 'depth';
     if (/\b(vs|versus|compared? (to|with)|rather than|instead of|which (route|option|use|is better)|better)\b/.test(t) && /\b(river|discharg\w*|release)\b/.test(t)) return 'route';
@@ -810,12 +811,21 @@
     sites.forEach(function (s) { f[s] = C.facts(s); }); S1 = f[sites[0]];
     var each = function (fn, sep) { return sites.map(function (s) { return fn(f[s], s); }).join(sep || ', '); };
     var vol = p.volume_mgd != null && Math.abs(p.volume_mgd - D.volume_mgd) > 0.05 ? '<b>Only 4.2 MGD was run</b> for this route (about 4,700 acre-ft per year): there is no run at ' + NF(p.volume_mgd, p.volume_mgd < 10 ? 2 : 1) + ' MGD, and the page does not scale it. ' : '';
-    var one = sites.length === 1, who = one ? 'site ' + sites[0] : 'sites A, B and C', abc = function (fn) { return sites.map(function (s) { return fn(f[s], s); }).join(' / '); };
-    var foot = I('One volume (4.2 MGD) and four years (2022–2025). The treated water is not applied to a crop: the wells simply pump less, one for one. The cells are the nearest Texas cells with pumping and at least 20 % cropland, taken one by one until the volume is covered. Both runs have groundwater pumping on (912 Mm³ per year, mostly New Mexico); the model as inherited had it off. Flow only; not a permit assessment.');
+    var one = sites.length === 1, who = one ? C.zoneName(sites[0]) + ' (the cells nearest to site ' + sites[0] + ')' : 'Reeves Co. (site A), the Barstow variant (site B) and Pecos Co. (site C)', abc = function (fn) { return sites.map(function (s) { return fn(f[s], s); }).join(' / '); };
+    var foot = I('One volume (4.2 MGD) and four years (2022–2025). The PDPW (polished desalinated produced water) is not applied to a crop in this family (S, stop pumping): the wells simply pump less, one for one. Reeves Co. and Pecos Co. are the deck’s names for the cells nearest to sites A and C; the Barstow variant (site B) shares 16 of its 22 cells with Reeves Co. The irrigation runs (I) and Roswell NM are in chart 11. The cells are the nearest Texas cells with pumping and at least 20 % cropland, taken one by one until the volume is covered. Both runs have groundwater pumping on (the 912 Mm³ per year file, mostly New Mexico); the model as inherited had it off. Flow only; not a permit assessment.');
     var table = '<table><tr class="muted"><td></td><td>cells (ha)</td><td>from the site, km</td><td>from the river, km</td><td>rise 2025, mean / largest</td><td>fall without it, 2021–25</td><td>offset</td></tr>' + each(function (x, s) {
-      return '<tr><td>site ' + s + '</td><td>' + x.n + ' (' + x.ha.toLocaleString('en-US') + ')</td><td>' + NF(x.dSite[0], 0) + '–' + NF(x.dSite[1], 0) + '</td><td>' + NF(x.dRiver[0], 0) + '–' + NF(x.dRiver[2], 0) + '</td><td>' + NF(x.rise, 2) + ' / ' + NF(x.riseMax, 2) + ' m</td><td>' + NF(x.fall, 2) + ' m</td><td>' + NF(x.offset, 0) + ' %</td></tr>'; }, '') + '</table>';
+      return '<tr><td>' + C.zoneName(s) + ' (site ' + s + ')</td><td>' + x.n + ' (' + x.ha.toLocaleString('en-US') + ')</td><td>' + NF(x.dSite[0], 0) + '–' + NF(x.dSite[1], 0) + '</td><td>' + NF(x.dRiver[0], 0) + '–' + NF(x.dRiver[2], 0) + '</td><td>' + NF(x.rise, 2) + ' / ' + NF(x.riseMax, 2) + ' m</td><td>' + NF(x.fall, 2) + ' m</td><td>' + NF(x.offset, 0) + ' %</td></tr>'; }, '') + '</table>';
     spec = C.spec(sites);
     show = function () { api.whole(); api.base('wtdepth'); api.paintCells(spec); if (api.pumping && (kind === 'cells' || kind === 'cover')) api.pumping(true); };
+    if (kind === 'irrig') {                                                                // the irrigation family (I), the zones and Roswell NM, from the deck of the project
+      var Z = root.PECOS_ZONES, I_ = Z.irrigation, rg = function (i) { var v = Object.keys(i.mgd).map(function (q) { return i.mgd[q]; }); return Math.min.apply(null, v) + '–' + Math.max.apply(null, v); };
+      show = function () { api.whole(); api.base('wtdepth'); if (api.zones) api.zones(true); };
+      head = '<b>Irrigation (I)</b> puts the PDPW on the cropland above the cells that stop pumping: a <b>capacity test</b>, not a 4.2 MGD supply. The fields could take <b>' + rg(I_.A) + ' MGD</b> (Reeves Co.), <b>' + rg(I_.C) + ' MGD</b> (Pecos Co.) and <b>' + rg(I_.N) + ' MGD</b> (Roswell NM). The water table rises about as much as when the wells only stop, and the river at the gauges does not change.';
+      more = '<table><tr class="muted"><td>zone</td><td>irrigated HRUs / ha</td><td>water applied, Mm³ per year (2022 → 2025)</td><td>rise of the water table, 2025</td></tr>' + ['A', 'C', 'N'].map(function (z) { var i = I_[z]; return '<tr><td>' + Z.zones[z].name + '</td><td>' + i.hrus + ' / ' + i.ha.toLocaleString('en-US') + '</td><td>' + NF(i.mm3['2022'], 1) + ' → ' + NF(i.mm3['2025'], 1) + '</td><td>' + (z === 'N' ? NF(i.rise['2025'], 2) + ' m, with or without irrigation' : NF(i.rise_2025_stop, 2) + ' m stop pumping; ' + NF(i.rise_2025_stop_irrigation, 2) + ' m with irrigation') + '</td></tr>'; }).join('') + '</table>' + I('Little of the applied water recharges (0 to 2 %). PDPW is polished desalinated produced water; the volume is a parameter of the runs (4.2 MGD is the Select Water permit application, 4,705 acre-ft per year). The zones are the deck’s: Reeves Co. (' + Z.zones.A.n_cells + ' cells, 55–64 km from site A), Pecos Co. (' + Z.zones.C.n_cells + ' cells, 13–62 km from site C) and Roswell NM (' + Z.zones.N.n_cells + ' cells, new pumping in New Mexico, no river site). ' + Z.pumping.note + ' ' + Z.rivers + ' Flow only (no salts); crops and soils were not run.') + '<br>' + I('The map shows the zones: Reeves Co. purple, Pecos Co. green, Roswell NM red (the discharge sites A, B, C are the navy, orange and light-blue diamonds).');
+      links = [mapLink(), chartLink(11, {})]; ask = ['What happens to the water table if 4.2 MGD replaces pumping?', 'Discharge to the river or replace pumping: which is better?'];
+      show();
+      return { html: head, more: more, links: links, map: show, ask: ask };
+    }
     if (kind === 'depth') {
       spec = k ? C.spec(sites) : null;
       show = function () { api.whole(); api.base('wtdepth'); if (spec) api.paintCells(spec); };
@@ -826,24 +836,24 @@
     } else if (kind === 'rise') {
       head = vol + (one
         ? '<b>Replacing pumping with 4.2 MGD near ' + who + '</b> (' + S1.n + ' cells stop pumping): the water table rises <b>' + NF(S1.rise, 1) + ' m</b> on average by 2025 (up to ' + NF(S1.riseMax, 1) + ' m), and the rise fades within 10 km. In those cells it would otherwise fall ' + NF(S1.fall, 1) + ' m from 2021 to 2025, so this offsets <b>' + NF(S1.offset, 0) + ' %</b> of the fall.'
-        : '<b>Replacing pumping with 4.2 MGD</b> raises the water table by ' + each(function (x, s) { return '<b>' + NF(x.rise, 1) + ' m</b> (site ' + s + ', ' + x.n + ' cells)'; }) + ' on average by 2025 in the cells that stop pumping, offsetting ' + each(function (x) { return NF(x.offset, 0); }, ', ') + ' % of their fall since 2021. The rise fades within 10 km. The map shows all three.');
+        : '<b>Replacing pumping with 4.2 MGD</b> raises the water table by ' + each(function (x, s) { return '<b>' + NF(x.rise, 1) + ' m</b> (' + C.zoneName(s) + ', site ' + s + ', ' + x.n + ' cells)'; }) + ' on average by 2025 in the cells that stop pumping, offsetting ' + each(function (x) { return NF(x.offset, 0); }, ', ') + ' % of their fall since 2021. The rise fades within 10 km. The map shows all three.');
       more = table + foot; links = [mapLink(), chartLink(6, { site: sites[0] }), chartLink(7, { site: sites[0] })];
       ask = ['How long until the water table rises, and is it still rising?', 'Does replacing pumping change the river?', 'How far does the rise of the water table reach?'];
     } else if (kind === 'time') {
       head = vol + (one
         ? 'At ' + who + ' the rise grows each year: ' + S1.riseYears.slice(3).map(function (v, i) { return NF(v, 2) + ' m in ' + (2022 + i); }).join(', ') + '. It is <b>still rising</b> (+' + NF(S1.lastGain, 2) + ' m in the last year), so where it levels off is not known: only four years were run.'
-        : 'After four years the rise is ' + each(function (x, s) { return NF(x.rise, 1) + ' m (site ' + s + ')'; }) + ', and it is <b>still rising</b> in every case (+' + each(function (x) { return NF(x.lastGain, 2); }, ', ') + ' m in the last year). Where it levels off is not known: only four years were run.');
-      more = '<table><tr class="muted"><td>mean rise, m</td>' + [2022, 2023, 2024, 2025].map(function (y) { return '<td>' + y + '</td>'; }).join('') + '</tr>' + each(function (x, s) { return '<tr><td>site ' + s + '</td>' + x.riseYears.slice(3).map(function (v) { return '<td>' + NF(v, 2) + '</td>'; }).join('') + '</tr>'; }, '') + '</table>' + I('Warm-up 2019–2021 has the same pumping in both runs, so the rise is zero there. A longer run (and one that stops the replacement) would show the levelling off and the recovery.') + '<br>' + foot;
+        : 'After four years the rise is ' + each(function (x, s) { return NF(x.rise, 1) + ' m (' + C.zoneName(s) + ', site ' + s + ')'; }) + ', and it is <b>still rising</b> in every case (+' + each(function (x) { return NF(x.lastGain, 2); }, ', ') + ' m in the last year). Where it levels off is not known: only four years were run.');
+      more = '<table><tr class="muted"><td>mean rise, m</td>' + [2022, 2023, 2024, 2025].map(function (y) { return '<td>' + y + '</td>'; }).join('') + '</tr>' + each(function (x, s) { return '<tr><td>' + C.zoneName(s) + ' (site ' + s + ')</td>' + x.riseYears.slice(3).map(function (v) { return '<td>' + NF(v, 2) + '</td>'; }).join('') + '</tr>'; }, '') + '</table>' + I('Warm-up 2019–2021 has the same pumping in both runs, so the rise is zero there. A longer run (and one that stops the replacement) would show the levelling off and the recovery.') + '<br>' + foot;
       links = [mapLink(), chartLink(7, { site: sites[0] }), chartLink(6, { site: sites[0] })]; ask = ['How much of the decline of the water table does it offset?', 'How far does the rise of the water table reach?'];
     } else if (kind === 'reach') {
-      head = vol + 'The rise is largest in the cells that stop pumping (' + NF(S1.rise, 1) + ' m' + (one ? '' : ' at site ' + sites[0]) + ') and fades with distance: <b>' + NF(S1.rings['within 6 km'], 2) + ' m</b> on average within 6 km of them, <b>' + NF(S1.rings['6–10 km'], 2) + ' m</b> at 6–10 km and <b>none beyond 10 km</b> (2025). Click a cell on the map to see its water table.';
-      more = '<table><tr class="muted"><td>mean rise 2025, m</td><td>the cells</td><td>within 6 km</td><td>6–10 km</td><td>10–20 km</td></tr>' + each(function (x, s) { return '<tr><td>site ' + s + '</td><td>' + NF(x.rise, 2) + '</td><td>' + NF(x.rings['within 6 km'], 2) + '</td><td>' + NF(x.rings['6–10 km'], 3) + '</td><td>' + NF(x.rings['10–20 km'], 3) + '</td></tr>'; }, '') + '</table>' + I('Distance from the nearest cell that stops pumping, centre to centre; the cells are 2 km wide.') + '<br>' + foot;
+      head = vol + 'The rise is largest in the cells that stop pumping (' + NF(S1.rise, 1) + ' m' + (one ? '' : ' in ' + C.zoneName(sites[0]) + ', site ' + sites[0]) + ') and fades with distance: <b>' + NF(S1.rings['within 6 km'], 2) + ' m</b> on average within 6 km of them, <b>' + NF(S1.rings['6–10 km'], 2) + ' m</b> at 6–10 km and <b>none beyond 10 km</b> (2025). Click a cell on the map to see its water table.';
+      more = '<table><tr class="muted"><td>mean rise 2025, m</td><td>the cells</td><td>within 6 km</td><td>6–10 km</td><td>10–20 km</td></tr>' + each(function (x, s) { return '<tr><td>' + C.zoneName(s) + ' (site ' + s + ')</td><td>' + NF(x.rise, 2) + '</td><td>' + NF(x.rings['within 6 km'], 2) + '</td><td>' + NF(x.rings['6–10 km'], 3) + '</td><td>' + NF(x.rings['10–20 km'], 3) + '</td></tr>'; }, '') + '</table>' + I('Distance from the nearest cell that stops pumping, centre to centre; the cells are 2 km wide.') + '<br>' + foot;
       links = [mapLink(), chartLink(8, { site: sites[0] })]; ask = ['Which fields would receive the water, and how far are they?', 'Does replacing pumping change the river?'];
     } else if (kind === 'offset') {
-      head = vol + 'Without the replacement, the water table in those cells falls <b>' + each(function (x, s) { return NF(x.fall, 1) + ' m' + (one ? '' : ' (site ' + s + ')'); }) + '</b> from 2021 to 2025 (the base run has pumping on); with it, ' + each(function (x) { return NF(x.fallRun, 1); }, ', ') + ' m: the replacement offsets <b>' + each(function (x) { return NF(x.offset, 0); }, ', ') + ' %</b> of the fall.';
+      head = vol + 'Without the replacement, the water table in those cells falls <b>' + each(function (x, s) { return NF(x.fall, 1) + ' m' + (one ? '' : ' (' + C.zoneName(s) + ', site ' + s + ')'); }) + '</b> from 2021 to 2025 (the base run has pumping on); with it, ' + each(function (x) { return NF(x.fallRun, 1); }, ', ') + ' m: the replacement offsets <b>' + each(function (x) { return NF(x.offset, 0); }, ', ') + ' %</b> of the fall.';
       more = table + foot; links = [mapLink(), chartLink(6, { site: sites[0] })]; ask = ['How much replacement would be needed to stop the water table decline?', 'How long until the water table rises?'];
     } else if (kind === 'need') {
-      head = '<b>Only 4.2 MGD was run</b> for this route, so how much would stop the fall completely was not simulated. At 4.2 MGD the replacement offsets ' + each(function (x, s) { return NF(x.offset, 0) + ' % (site ' + s + ')'; }) + ' of the fall. If the response were proportional to the volume (not tested), stopping it would take about ' + each(function (x) { return NF(D.volume_mgd / (x.offset / 100), 1); }, ', ') + ' MGD in those cells.';
+      head = '<b>Only 4.2 MGD was run</b> for this route, so how much would stop the fall completely was not simulated. At 4.2 MGD the replacement offsets ' + each(function (x, s) { return NF(x.offset, 0) + ' % (' + C.zoneName(s) + ', site ' + s + ')'; }) + ' of the fall. If the response were proportional to the volume (not tested), stopping it would take about ' + each(function (x) { return NF(D.volume_mgd / (x.offset / 100), 1); }, ', ') + ' MGD in those cells.';
       more = I('That last number is arithmetic, not a model result: 4.2 MGD divided by the share offset. The water table does not have to respond in proportion, and four years may not show the final response. Runs at other volumes and a longer run would test it.') + '<br>' + table + foot;
       links = [mapLink(), chartLink(6, { site: sites[0] })]; ask = ['How much of the decline of the water table does it offset?', 'How long until the water table rises?'];
     } else if (kind === 'cover') {
@@ -857,7 +867,7 @@
       links = [mapLink(), chartLink(9, {})]; ask = ['How far does the rise of the water table reach?', 'How much of the pumping does 4.2 MGD cover?'];
     } else if (kind === 'river') {
       head = vol + 'The river barely changes: at the Girvin gauge <b>+' + abc(function (x) { return NF(x.river.girvin, 4); }) + ' m³/s</b>' + (one ? '' : ' (site ' + sites.join(' / ') + ')') + ', ' + abc(function (x, s) { return NF(R[s].irrigationPct, 1); }) + ' % of the 4.2 MGD, against +' + abc(function (x, s) { return NF(R[s].discharge, 2); }) + ' m³/s if the same volume were discharged into the river. The saved water stays in the aquifer, within about 10 km of the cells.';
-      more = '<table><tr class="muted"><td>4.2 MGD at</td><td>river at Girvin, irrigation route</td><td>at the mouth</td><td>river at Girvin, discharge route</td></tr>' + each(function (x, s) { return '<tr><td>site ' + s + '</td><td>+' + NF(x.river.girvin, 4) + ' m³/s</td><td>+' + NF(x.river.mouth, 4) + ' m³/s</td><td>+' + NF(R[s].discharge, 2) + ' m³/s</td></tr>'; }, '') + '</table>' + I('Means of 2022–2025, run minus base run. After four years the effect on the river is still tiny; a longer run could show more of it.') + '<br>' + foot;
+      more = '<table><tr class="muted"><td>4.2 MGD at</td><td>river at Girvin, stop pumping (S)</td><td>at the mouth</td><td>river at Girvin, discharge (D)</td></tr>' + each(function (x, s) { return '<tr><td>' + C.zoneName(s) + ' (site ' + s + ')</td><td>+' + NF(x.river.girvin, 4) + ' m³/s</td><td>+' + NF(x.river.mouth, 4) + ' m³/s</td><td>+' + NF(R[s].discharge, 2) + ' m³/s</td></tr>'; }, '') + '</table>' + I('Means of 2022–2025, run minus base run. After four years the effect on the river is still tiny; a longer run could show more of it.') + '<br>' + foot;
       links = [mapLink(), chartLink(9, {})]; ask = ['Discharge to the river or replace pumping: which is better?'];
     } else {                                                                              // route
       head = vol + '<b>Same 4.2 MGD, two routes' + (one ? '' : ' (site ' + sites.join(' / ') + ')') + '.</b> Discharging it adds <b>+' + abc(function (x, s) { return NF(R[s].discharge, 2); }) + ' m³/s</b> to the river at Girvin; replacing pumping adds +' + abc(function (x) { return NF(x.river.girvin, 4); }) + ' m³/s but raises the water table <b>' + abc(function (x) { return NF(x.rise, 1); }) + ' m</b> in the cells that stop pumping. Discharge fills the river; replacement fills the aquifer. Splitting the volume was not simulated.';
@@ -877,7 +887,7 @@
     { k: 'wtd', label: 'Water table, when treated water replaces pumping', state: 'run', where: '4.2 MGD only, 2022–2025, sites A, B and C' },
     { k: 'fate', label: 'Where a discharge goes (arrives, bed seepage, evaporation, aquifer)', state: 'run', where: '4.2 MGD, 2022–2025, sites A, B and C; the bed seepage is the rest of the budget' },
     { k: 'salts', label: 'Salts and water chemistry (river, soil, groundwater)', state: 'not run', where: 'No run with salts has been made' },
-    { k: 'crops', label: 'Effect on crops and soils', state: 'not run', where: 'The irrigation route removes pumping; the water is not applied to a crop' },
+    { k: 'crops', label: 'Effect on crops and soils', state: 'not run', where: 'In the stop-pumping runs (S) the water is not applied to a crop; the irrigation runs (I) apply it to the fields but report water use and water table only' },
     { k: 'eco', label: 'Fish, wildlife, health, drinking water', state: 'not modelled', where: 'Not something this model computes' }
   ];
   var SCOPE_SAY = { salts: 'salts and water chemistry', crops: 'effects on crops and soils', eco: 'effects on fish, wildlife, health or drinking water' };
@@ -912,7 +922,7 @@
   function scopeAnswer(p, api, state, I) {
     var hits = p.scope, say = hits.map(function (k) { return SCOPE_SAY[k]; }), reasons = [];
     if (hits.indexOf('salts') >= 0) reasons.push('No run holds salts: every run is flow only.');
-    if (hits.indexOf('crops') >= 0) reasons.push('No run applies water to a crop: on the irrigation route the wells just pump less.');
+    if (hits.indexOf('crops') >= 0) reasons.push('No run applies water to a crop: in the stop-pumping runs (S) the wells just pump less, and in the irrigation runs (I) only the water applied and the water table are reported.');
     if (hits.indexOf('eco') >= 0) reasons.push('The model does not compute this.');
     var head = '<b>Not run: ' + say.join('; ') + '.</b> ' + reasons.join(' ') + ' ' + I('No flow figure stands in for it.');
     var ALLOW = ['aquifer', 'fate', 'reach', 'anywhere', 'mix', 'compare', 'drydays', 'months', 'eras'], inner = null;
@@ -929,7 +939,7 @@
       var long = !!tail || head.length + inner.html.length > 520;
       return { html: head + (long ? '' : '<br>' + inner.html) + (tail ? '<br>' + tail : ''), more: (long ? inner.html + '<br>' : '') + (inner.more || '') + wq.more + why, links: inner.links, map: inner.map, ask: chips };
     }
-    return { html: head + (tail ? '<br>' + tail : '') + '<br>' + I('What the runs do hold: flow, the water table on the irrigation route, and where a discharge goes.'), more: wq.more + why, ask: chips };
+    return { html: head + (tail ? '<br>' + tail : '') + '<br>' + I('What the runs do hold: flow, the water table with stop pumping and irrigation, and where a discharge goes.'), more: wq.more + why, ask: chips };
   }
 
   function answer(p, api, state) {
@@ -1220,7 +1230,7 @@
       ok.onclick = function () { agreed = true; box.hidden = true; listen(); }; no.onclick = function () { box.hidden = true; };
     };
     chips(EXAMPLES, document.getElementById('peChips'));
-    add('bot', 'Hi. Tell me where to release the treated water and how much. The answer is short; the map shows where the water goes and a button takes you to the chart. Try a question below, or click the river.');
+    add('bot', 'Hi. Tell me where to release the PDPW (treated produced water) and how much. The answer is short; the map shows where the water goes and a button takes you to the chart. Try a question below, or click the river.');
   }
 
   root.PecosChat = { core: { ledger: LEDGER, scopeOf: scopeOf,  decide: decideCore, headline: headline, loss: lossFor, slotOf: slotOf, DP: DP, LOSS: LOSS, RULE: RULE, ceilP: ceilP }, parse: parse, mount: mount, fixSpeech: fixSpeech, esToEn: esToEn, looksSpanish: looksSpanish, MGD: MGD };

@@ -27,6 +27,7 @@ and that it offers the map and the charts where it should. Fetching nothing: ope
 <script src="../src/pecos_effects_data.js"></script>
 <script src="../src/pecos_profile.js"></script>
 <script src="../src/pecos_reach.js"></script>
+<script src="../src/pecos_zones_data.js"></script>
 <script src="../src/pecos_aquifer_data.js"></script>
 <script src="../src/pecos_aquifer.js"></script>
 <script src="../src/pecos_wq_data.js"></script>
@@ -41,7 +42,7 @@ and that it offers the map and the charts where it should. Fetching nothing: ope
   var api = {
     sites: D.sites, classes: D.classes,
     site: function () { calls.push('site'); }, whole: function () { calls.push('whole'); }, base: function (k) { calls.push('base:' + k); }, annotate: function () { calls.push('annotate'); },
-    paintRiver: function (s) { calls.push(s ? 'paint' : 'unpaint'); }, paintCells: function (s) { calls.push(s ? 'cells' : 'uncells'); }, pumping: function (on) { calls.push(on ? 'pumping-on' : 'pumping-off'); }, onPick: function (fn) { api.pick = fn; }, focus: function () { calls.push('focus'); },
+    paintRiver: function (s) { calls.push(s ? 'paint' : 'unpaint'); }, paintCells: function (s) { calls.push(s ? 'cells' : 'uncells'); }, pumping: function (on) { calls.push(on ? 'pumping-on' : 'pumping-off'); }, zones: function (on) { calls.push(on ? 'zones' : 'zones-off'); }, onPick: function (fn) { api.pick = fn; }, focus: function () { calls.push('focus'); },
     subbasinById: function (id) { return D.subbasins.filter(function (s) { return s.id === id; })[0]; },
     subbasinAt: function (lon, lat) { return D.subbasins.filter(function (s) { return lon >= s.bb[0] && lon <= s.bb[2] && lat >= s.bb[1] && lat <= s.bb[3] && s.rings.some(function (r) { return inRing(r, lon, lat); }); })[0]; },
     subbasin: function (id) { calls.push('sub:' + id); }
@@ -88,13 +89,13 @@ and that it offers the map and the charts where it should. Fetching nothing: ope
   rec('A', 'slider of kappa starts at or above 1 - (p_max reachable with three matching words)', kmin >= Math.round((1 - CT.ceilP(3)) * 100) / 100 - 1e-9, 'min ' + kmin + ', ceiling ' + CT.ceilP(3).toFixed(4));
   rec('A', 'E1 sums over the matching words: three words reach a higher p than one', CT.ceilP(3) > CT.ceilP(1) + 0.05, CT.ceilP(1).toFixed(3) + ' vs ' + CT.ceilP(3).toFixed(3));
 
-  /* the irrigation route: the data and the numbers of the answers */
+  /* stop pumping (S): the data and the numbers of the answers */
   var AQD = window.PECOS_AQUIFER;
   ['A', 'B', 'C'].forEach(function (k) {
     var s = AQD.sites[k];
-    rec('A', 'irrigation route, site ' + k + ': the pumping removed covers the volume', s.shortfall_m3d === 0 && Math.abs(s.removed_m3d - AQD.m3_per_day) < 1, s.removed_m3d + ' vs ' + AQD.m3_per_day);
-    rec('A', 'irrigation route, site ' + k + ': no warm-up rise (2019 to 2021)', s.rise_mean_m.slice(0, 3).every(function (v) { return Math.abs(v) < 0.005; }), s.rise_mean_m.slice(0, 3).join(','));
-    rec('A', 'irrigation route, site ' + k + ': the rise grows each year from 2022', s.rise_mean_m[3] < s.rise_mean_m[4] && s.rise_mean_m[4] < s.rise_mean_m[5] && s.rise_mean_m[5] < s.rise_mean_m[6], s.rise_mean_m.join(','));
+    rec('A', 'stop pumping (S), site ' + k + ': the pumping removed covers the volume', s.shortfall_m3d === 0 && Math.abs(s.removed_m3d - AQD.m3_per_day) < 1, s.removed_m3d + ' vs ' + AQD.m3_per_day);
+    rec('A', 'stop pumping (S), site ' + k + ': no warm-up rise (2019 to 2021)', s.rise_mean_m.slice(0, 3).every(function (v) { return Math.abs(v) < 0.005; }), s.rise_mean_m.slice(0, 3).join(','));
+    rec('A', 'stop pumping (S), site ' + k + ': the rise grows each year from 2022', s.rise_mean_m[3] < s.rise_mean_m[4] && s.rise_mean_m[4] < s.rise_mean_m[5] && s.rise_mean_m[5] < s.rise_mean_m[6], s.rise_mean_m.join(','));
     var a = ask('What happens to the water table if 4.2 MGD replaces pumping near site ' + k + '?'), m = a && /rises ([\d.]+) m on average by 2025 \(up to ([\d.]+) m\).*offsets (\d+) %/.exec(a.head);
     rec('A', 'answer for site ' + k + ': rise, largest rise and share offset equal the data', m && Math.abs(parseFloat(m[1]) - s.rise_mean_m[6]) < 0.06 && Math.abs(parseFloat(m[2]) - s.rise_max_m[6]) < 0.06 && Math.abs(parseInt(m[3], 10) - s.offset_pct) <= 1, m ? m.slice(1, 4).join(' ') + ' vs ' + s.rise_mean_m[6] + ' ' + s.rise_max_m[6] + ' ' + s.offset_pct : 'no match in: ' + (a && a.head));
     rec('A', 'site ' + k + ': the river changes by less than 1 % of the volume', s.river_m3s.girvin / (AQD.m3_per_day / 86400) < 0.01, String(s.river_m3s.girvin));
@@ -104,7 +105,17 @@ and that it offers the map and the charts where it should. Fetching nothing: ope
     rec('A', 'discharge route, site ' + k + ': the budget of the discharged water adds up to 100 %', Math.abs(s - 100) < 0.5, String(s));
     rec('A', 'discharge route, site ' + k + ': the share that arrives agrees with the river profile of the page', Math.abs(f.arrives - est) < 1.5, f.arrives + ' vs ' + est.toFixed(1));
   });
-  rec('A', 'irrigation route: the layer of the water table is a picture with bounds', /^data:image\/png;base64,/.test(AQD.depth_layer.png) && AQD.depth_layer.bounds_3857.length === 4, '');
+  rec('A', 'stop pumping (S): the layer of the water table is a picture with bounds', /^data:image\/png;base64,/.test(AQD.depth_layer.png) && AQD.depth_layer.bounds_3857.length === 4, '');
+  /* the deck of the project: colours, zones, families and the numbers of the irrigation runs (src/pecos_zones_data.js, bench/make_pecos_zones.py) */
+  var ZD = window.PECOS_ZONES;
+  rec('A', 'deck: discharge sites A, B, C are navy, orange and light blue, at channels 80, 69 and 44', ZD.sites.A.color === '#074676' && ZD.sites.B.color === '#E97132' && ZD.sites.C.color === '#0F9ED5' && ZD.sites.A.channel === 80 && ZD.sites.B.channel === 69 && ZD.sites.C.channel === 44, '');
+  rec('A', 'deck: the zones are Reeves Co. purple, Pecos Co. green and Roswell NM red, and none shares a colour with a discharge site', ZD.zones.A.name === 'Reeves Co.' && ZD.zones.A.color === '#7B3FA0' && ZD.zones.C.name === 'Pecos Co.' && ZD.zones.C.color === '#1B7F5A' && ZD.zones.N.name === 'Roswell NM' && ['A', 'B', 'C', 'N'].every(function (z) { return ['A', 'B', 'C'].every(function (q) { return ZD.zones[z].color !== ZD.sites[q].color; }); }), '');
+  rec('A', 'deck: the zones have 21, 13 and 4 cells (the Barstow variant 22), the same cells as the stop-pumping runs', ZD.zones.A.n_cells === 21 && ZD.zones.C.n_cells === 13 && ZD.zones.N.n_cells === 4 && ZD.zones.B.n_cells === 22 && ZD.zones.A.n_cells === AQD.sites.A.n_cells && ZD.zones.B.n_cells === AQD.sites.B.n_cells && ZD.zones.C.n_cells === AQD.sites.C.n_cells, '');
+  rec('A', 'deck: the cells of Reeves Co. are those of the stop-pumping run at site A (same ids)', ZD.zones.A.cells.map(function (c) { return c[2]; }).sort().join() === AQD.sites.A.cells.map(function (c) { return c.id; }).sort().join(), '');
+  rec('A', 'deck: irrigation, Reeves Co. 47 HRUs and 6,637 ha, 48.6 to 52.7 Mm3 per year; water table 2025 802.85 / 804.06 / 804.10 m', ZD.irrigation.A.hrus === 47 && ZD.irrigation.A.ha === 6637 && Math.abs(ZD.irrigation.A.mm3['2022'] - 48.6) < 0.1 && Math.abs(ZD.irrigation.A.mm3['2025'] - 52.7) < 0.1 && ZD.irrigation.A.head_2025.base === 802.85 && ZD.irrigation.A.head_2025.stop === 804.06 && ZD.irrigation.A.head_2025.stop_irrigation === 804.1, JSON.stringify(ZD.irrigation.A.head_2025));
+  rec('A', 'deck: irrigation, Pecos Co. 22 HRUs and 4,546 ha, 33.0 to 30.9 Mm3 per year; water table 2025 799.34 / 800.96 / 800.96 m', ZD.irrigation.C.hrus === 22 && ZD.irrigation.C.ha === 4546 && Math.abs(ZD.irrigation.C.mm3['2022'] - 33.0) < 0.1 && Math.abs(ZD.irrigation.C.mm3['2025'] - 30.9) < 0.1 && ZD.irrigation.C.head_2025.base === 799.34 && ZD.irrigation.C.head_2025.stop === 800.96 && ZD.irrigation.C.head_2025.stop_irrigation === 800.96, JSON.stringify(ZD.irrigation.C.head_2025));
+  rec('A', 'deck: Roswell NM, 19 HRUs and 5,098 ha, rise 1.37 / 2.38 / 2.97 / 3.48 m, the same with irrigation', ZD.irrigation.N.hrus === 19 && ZD.irrigation.N.ha === 5098 && ['2022', '2023', '2024', '2025'].map(function (y) { return ZD.irrigation.N.rise[y]; }).join() === '1.37,2.38,2.97,3.48' && ['2022', '2023', '2024', '2025'].every(function (y) { return ZD.irrigation.N.rise[y] === ZD.irrigation.N.rise_irrigation[y]; }), '');
+  rec('A', 'deck: the three families are D, S and I, and PDPW is defined', ZD.families.map(function (f) { return f.key; }).join('') === 'DSI' && /polished desalinated produced water/.test(ZD.pdpw), '');
 
   /* ---------------- Part B: the questions ---------------- */
   var T = [
@@ -123,6 +134,10 @@ and that it offers the map and the charts where it should. Fetching nothing: ope
     ['How much replacement would be needed to stop the water table decline?', { has: [/Only 4\.2 MGD was run/, /not tested/] }],
     ['Does replacing pumping change the river?', { has: [/barely changes/, /m³\/s/], links: ['Chart 9'] }],
     ['Discharge to the river or replace pumping: which is better?', { has: [/two routes/, /fills the aquifer/], links: ['Chart 9'] }],
+    ['How much irrigation water could the fields take?', { has: [/capacity test/, /Reeves Co\./, /Roswell NM/], links: ['Chart 11', 'Show on the map'], more: true, calls: ['zones'] }],
+    ['What happens at Roswell?', { has: [/Roswell NM/] }],
+    ['What is PDPW?', { hasMore: [/polished desalinated produced water/] }],
+    ['What happens to the water table if 4.2 MGD replaces pumping near site C?', { has: [/Pecos Co\./, /site C/, /13 cells/] }],
     ['Which fields would receive the water, and how far are they?', { has: [/cells/, /km/] }],
     ['How much of the pumping does 4.2 MGD cover?', { has: [/5\.8 Mm/, /4\.6 %/] }],
     ['How deep is the water table?', { has: [/median/], calls: ['base:wtdepth'] }],
