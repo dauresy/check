@@ -144,7 +144,7 @@
   }
   function fateChart(box) {                                                         // 10: where 4.2 MGD of PDPW discharged into the river goes (family D)
     var D = AQ(), fa = D.fate.sites, W = 700, H = 230, L = 70, Rr = 20, T = 14, B = 44, rows = ['A', 'B', 'C'], bh = 34, gap = 18;
-    var segs = [['arrives', 'arrives at the mouth', '#1F78B4'], ['aquifer_net', 'net to the aquifer', 'var(--green)'], ['evaporation', 'evaporates', 'var(--amber)'], ['seepage', 'channel-bed seepage', 'var(--faint)']];
+    var segs = [['arrives', 'arrives at the mouth', '#1F78B4'], ['aquifer_net', 'net to the aquifer', 'var(--green)'], ['evaporation', 'evaporates', 'var(--amber)'], ['seepage', 'not accounted for in the budget', 'var(--faint)']];
     var X = function (p) { return L + p / 100 * (W - L - Rr); };
     var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': 'Where the discharged water goes, sites A, B and C' });
     [0, 25, 50, 75, 100].forEach(function (p) { el('line', { x1: X(p), x2: X(p), y1: T, y2: H - B, 'class': 'aq-grid' }, svg); txt(svg, X(p), H - B + 16, p + ' %', 'aq-t'); });
@@ -162,12 +162,11 @@
     var key = segs.map(function (s) { return '<span style="color:' + s[2] + '">&#9632;</span> ' + s[1]; }).join(' &nbsp; ');
     var loop = rows.map(function (k) { var x = fa[k]; return '<tr><td>site ' + k + '</td><td>' + nf(x.river_to_aquifer, 1) + ' %</td><td>' + nf(x.returns_to_channel, 1) + ' %</td><td>' + nf(x.plants_and_soil, 1) + ' %</td><td>' + nf(x.river_to_aquifer - x.returns_to_channel - x.plants_and_soil, 1) + ' %</td></tr>'; }).join('');
     var yr = rows.map(function (k) { var b = fa[k].by_year; return '<tr><td>site ' + k + '</td>' + ['2022', '2023', '2024', '2025'].map(function (y) { return '<td>' + nf(b[y].arrives, 0) + ' %</td>'; }).join('') + '</tr>'; }).join('');
-    var T0 = D.fate.test_no_bed;
     box.insertAdjacentHTML('beforeend', '<div class="aq-k muted">' + key + '</div>' +
-      '<details><summary>The aquifer loop, the years and the test without bed seepage</summary>' +
+      '<details><summary>The aquifer loop, the years and what was corrected</summary>' +
       '<table><tr><th>of the water discharged</th><th>river seeps into the aquifer</th><th>returns to the channel</th><th>plants and soil (ET)</th><th>stays in the aquifer</th></tr>' + loop + '</table>' +
       '<table><tr><th>arrives at the mouth, by year</th><th>2022</th><th>2023</th><th>2024</th><th>2025</th></tr>' + yr + '</table>' +
-      '<p class="muted">Channel-bed seepage is the remainder of the budget: the model does not report it when the groundwater module is on, and it falls in a few channels about 1,000 m wide. A test with the bed conductivity set to zero in all channels (site ' + T0.site + ', a test and not a result) lets ' + T0.bed_zero.girvin + ' % reach Girvin instead of ' + T0.as_is.girvin + ' %, but the evaporation then takes about ' + T0.evaporation_pct_without_bed + ' % in the same channels. To be confirmed with the model owner. ' + esc(D.fate.source) + '</p></details>');
+      '<p class="muted"><b>Corrected on 28 December 2026.</b> With groundwater flow on, the program was taking the channel-bed seepage out of the river without giving it to the aquifer, so that water left the model (about 60 % of the discharge at site A in the earlier figures here). The exchange with the aquifer is now only the one the groundwater module computes. Most of what is lost now evaporates, in four channels that are about 1,000 m wide in the model; that width is still to be confirmed with the model owner. ' + esc(D.fate.source) + '</p></details>');
   }
   function routesTable(box) {
     var R = routes(), rows = ['A', 'B', 'C'].map(function (k) {
