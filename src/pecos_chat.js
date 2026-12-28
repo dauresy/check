@@ -1076,7 +1076,8 @@
   }
   function forModel(html) {                                                            // the figures first: a model that stops early must not stop at the echo of the question
     var s = String(html), i = s.indexOf('<br>'), head = i > 0 ? plain(s.slice(0, i)) : '';
-    return /^Release:/.test(head) ? plain(s.slice(i + 4)) + ' This was asked: ' + head.slice(9) : plain(s);
+    var m = /^(Release|I understood):\s*/.exec(head);                                   // the second form is the one with the equations off
+    return m ? plain(s.slice(i + 4)) + ' This was asked: ' + head.slice(m[0].length).split(' Assumed:')[0] : plain(s);
   }
   function madeSteps(p, how, last) {                                                  // the line under a reply that says what made it
     var run = last && last.run && (last.action === 'answer' || last.action === 'assume') ? last.run : null;
@@ -1133,7 +1134,7 @@
       '<div class="pe-how" role="group" aria-label="How to answer"><span class="pe-how-t">Answer with</span>' +
       '<label class="fix" title="Always on: a fixed grammar reads your question."><input type="checkbox" checked disabled> Rules</label>' +
       '<label class="fix" title="Always on: every figure comes from a run that was already made."><input type="checkbox" checked disabled> Finished runs</label>' +
-      '<label><input type="checkbox" id="peEq"> Equations</label><label><input type="checkbox" id="peSrc"> Written sources (RAG)</label><label><input type="checkbox" id="peAi"> AI wording (local LLM)</label></div>' +
+      '<label><input type="checkbox" id="peHowEq"> Equations</label><label><input type="checkbox" id="peSrc"> Written sources (RAG)</label><label><input type="checkbox" id="peAi"> AI wording (local LLM)</label></div>' +
       '<div class="pe-docs" id="peDocs" hidden><label class="pe-add">+ Add PDF documents<input type="file" id="peFile" accept="application/pdf" multiple hidden></label> <span class="muted">or drop them here. They are read on this computer, are not sent anywhere and stay until you reload the page.</span><ul id="peDocList"></ul>' + suggestedHtml() + '</div>' +
       '<div class="pe-docs" id="peModels" hidden><label class="pe-model">Model in use <select id="peModel" aria-label="Local model"></select></label><div class="muted" id="peModelInfo"></div>' + modelsHtml() + '</div>' +
       '<details class="pe-how-what"><summary>What does each one do?</summary><ul><li><b>Rules</b> read your words: site, volume, years, what you ask about.</li><li><b>Finished runs</b> give every figure. The page does not run the model.</li>' +
@@ -1181,7 +1182,7 @@
         info();
       }, function () { mSel.parentNode.hidden = true; mInfo.textContent = 'The local models could not be listed: is Ollama running?'; });
     }
-    [['peEq', 'eq'], ['peSrc', 'src'], ['peAi', 'ai']].forEach(function (x) { var c = document.getElementById(x[0]); c.checked = HOW[x[1]]; c.onchange = function () { HOW[x[1]] = c.checked; saveHow(); if (x[1] === 'src') showDocs(); if (x[1] === 'ai') showModels(); }; });
+    [['peHowEq', 'eq'], ['peSrc', 'src'], ['peAi', 'ai']].forEach(function (x) { var c = document.getElementById(x[0]); c.checked = HOW[x[1]]; c.onchange = function () { HOW[x[1]] = c.checked; saveHow(); if (x[1] === 'src') showDocs(); if (x[1] === 'ai') showModels(); }; });
     showModels();
     showDocs();
     function add(cls, html, isText) { var d = document.createElement('div'); d.className = 'pe-msg ' + cls; if (isText) d.textContent = html; else d.innerHTML = html; log.appendChild(d); log.scrollTop = log.scrollHeight; return d; }

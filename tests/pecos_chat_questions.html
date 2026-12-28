@@ -230,7 +230,7 @@ and that it offers the map and the charts where it should. Fetching nothing: ope
   rec('B', 'button "Show on the map" repeats the paint', btn && calls.indexOf('paint') >= 0 && calls.indexOf('focus') >= 0, 'calls ' + calls.join(','));
 
   /* the selector under the question box */
-  var eqBox = document.getElementById('peEq'), srcBox = document.getElementById('peSrc'), aiBox = document.getElementById('peAi');
+  var eqBox = document.getElementById('peHowEq'), srcBox = document.getElementById('peSrc'), aiBox = document.getElementById('peAi');
   var flip = function (box, v) { box.checked = v; box.onchange(); };
   rec('B', 'under the box: rules and finished runs fixed; equations on, RAG and AI off at first', eqBox.checked && !srcBox.checked && !aiBox.checked && document.querySelectorAll('.pe-how label.fix input:checked:disabled').length === 2, '');
   var w1a = ask('Release 7 MGD at site B');
@@ -249,6 +249,8 @@ and that it offers the map and the charts where it should. Fetching nothing: ope
   rec('B', 'the local model and the download list show only with AI on; four models, each with what was seen', hidM && !mB.hidden && /not available in this copy/.test(mB.textContent) && mB.querySelectorAll('.pe-sug li').length === 4 && !/llama3\b(?!\.)|deepseek|qwen2\.5:3b/.test(mB.querySelector('.pe-sug').textContent) && /No model was right every time/.test(mB.textContent), mB.querySelectorAll('.pe-sug li').length + ' models');
   var w3 = ask('Release 10 MGD at site A');
   rec('B', 'RAG and AI on without the Ask page: the reply is the same and says they are not there', w3.head === w2.head && /RAG: not available/.test(w3.made) && /AI: no local model/.test(w3.made), w3.made);
+  var taken = ['peEq', 'peChat', 'peCutB', 'peEffects', 'peAquifer', 'peLeg', 'peInfo', 'peCanvas'].filter(function (id) { return dB.querySelector('.pe-chat [id="' + id + '"]'); });
+  rec('B', 'the chat uses no id of the map page around it (a shared id hid the card on the equations)', !taken.length, taken.join(', '));
   var w4 = ask('Release at site A');
   rec('B', 'a reply that asks for something is not reworded by a model', /How much water/.test(w4.head) && /AI: not used, the page is asking you/.test(w4.made), w4.made);
   flip(srcBox, false); flip(aiBox, false);
