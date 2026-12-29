@@ -426,6 +426,7 @@ footer { padding: 28px 0 48px; color: var(--muted); font-size: .85rem; }
         <li><b>Blind scores belong to the rules of that date.</b> Rules added since have not been tested blind.</li>
         <li><b>Development results are not validation.</b> The rules were tuned after seeing those 22 faults.</li>
         <li><b>Small, chosen samples.</b> Faults were chosen, not sampled from the errors people really make, and each engine behaviour is one run on one machine.</li>
+        <li><b>The audit has little variety.</b> Most of its folders are variants of one river model (Pecos), so it says little about other people&rsquo;s models.</li>
         <li><b>The audit is on models that ran.</b> An error on a working model is a candidate false alarm; recent counts are raw and not reviewed one by one.</li>
         <li><b>The question box has not been benchmarked.</b> The numbers here are about the file checks.</li>
       </ul>
@@ -511,7 +512,7 @@ var benchSnaps = snaps.filter(hasBench);
   }
   if (sT) tile("Tests passing", sT.tests.passed + "<small>/" + sT.tests.total + "</small>", "in " + sT.tests.suites_run + " suites run at snapshot time.", sT);
   if (sR) tile("Rules", sR.rules.total, "in " + Object.keys(sR.rules.families).length + " families (first release: " + (snaps.filter(hasRules)[0].rules.total) + ").", sR);
-  if (sA) tile("Working models with an error finding", sA.audit.working_with_error + "<small>/" + sA.audit.working + "</small>", "Raw count, not reviewed one by one. (First audit: 138 false errors, 0 after the fixes of 8 October.)", sA);
+  if (sA) tile("Working models with an error finding", sA.audit.working_with_error + "<small>/" + sA.audit.working + "</small>", "Raw count, not reviewed one by one; most of these folders are variants of one model. (First audit: 138 false errors, 0 after the fixes of 8 October.)", sA);
   $("tiles").innerHTML = tiles.join("");
 })();
 
@@ -701,6 +702,8 @@ renderMatrix();
   if (!s) { $("modelsSub").textContent = "No model inventory recorded yet."; }
   else {
     $("modelsSub").textContent = s.inventory.folders_audited + " model folders were audited in the latest audit (" + (a ? a.audit.working + " working: ran to completion or published/reference models; " + a.audit.no_success_marker + " with no success marker, reported apart" : "") + "). Folders are named by collection and family only; no paths are stored.";
+    var top = Object.keys(s.inventory.by_collection).sort(function (x, y) { return s.inventory.by_collection[y] - s.inventory.by_collection[x]; })[0];
+    if (s.inventory.by_collection[top] > s.inventory.folders_audited / 2) $("modelsSub").textContent += " Variety is low: " + s.inventory.by_collection[top] + " of the " + s.inventory.folders_audited + " folders are variants of one model (" + top.replace(" variants", "") + "), so the audit says little about other models.";
     var bars = function (title, obj) {
       var keys = Object.keys(obj).sort(function (x, y) { return obj[y] - obj[x]; }), mx = Math.max.apply(null, keys.map(function (k) { return obj[k]; }));
       return '<div class="card"><h3 style="margin-top:0">' + esc(title) + '</h3><div class="hbars">' + keys.map(function (k) { return "<span>" + esc(k) + '</span><span class="bar"><i style="width:' + (100 * obj[k] / mx) + '%"></i></span><span class="num">' + obj[k] + "</span>"; }).join("") + "</div></div>";
