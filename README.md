@@ -1,52 +1,40 @@
-<p align="center"><img src="assets/ihydro-check-logo.png" alt="iHydro Check" width="320"></p>
+<p align="center"><img src="assets/ihydro-check-logo.png" alt="iHydro Check" width="300"></p>
 
-# iHydro Check
+<h3 align="center">Check your hydrologic model before you run it</h3>
 
-[![tests](https://github.com/dauresy/check/actions/workflows/tests.yml/badge.svg)](https://github.com/dauresy/check/actions/workflows/tests.yml)
-[![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+<p align="center">SWAT &middot; SWAT+ &middot; MODFLOW &middot; APEX and their couplings &middot; free &middot; in your browser &middot; your files stay on your computer</p>
 
-**[Try it in your browser](https://dauresy.github.io/check/)** &middot; [How it was built, in nine steps](https://dauresy.github.io/check/evolution/) &middot; [Report a problem](https://github.com/dauresy/check/issues/new/choose) &middot; Early version
+<p align="center">
+<a href="https://github.com/dauresy/check/actions/workflows/tests.yml"><img src="https://github.com/dauresy/check/actions/workflows/tests.yml/badge.svg" alt="tests"></a>
+<a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="license: MIT"></a>
+<img src="https://img.shields.io/badge/status-early_version-orange.svg" alt="status: early version">
+</p>
 
-**iHydro Check** (formerly *Hydra Check*) — understand and validate existing hydrologic models. It is the first of a planned family from the iHydroLab research group: *iHydro Build* (construct models automatically from specifications) and *iHydro Hybrid* (combine physics-based and data-driven components).
+<p align="center"><a href="https://dauresy.github.io/check/"><b>&#9654; Try it now</b></a> &nbsp;&middot;&nbsp; <a href="https://dauresy.github.io/check/evolution/">How it was built, in nine steps</a> &nbsp;&middot;&nbsp; <a href="https://github.com/dauresy/check/issues/new/choose">Report a problem</a></p>
 
-A free, private, in-browser pre-run checker. It first works out **what you gave it** (SWAT2012, SWAT+ rev 61/62 and older formats, SWAT-MODFLOW, SWAT+MODFLOW, MODFLOW 2005/NWT/USG/6, APEX, APEX-MODFLOW, and the groundwater module or coupling in use), then checks it. Full rule sets exist for SWAT2012, SWAT+, SWAT-MODFLOW and MODFLOW; MODFLOW 6 has six checks (name-file references, NPER, convergence failures recorded in a run's listing, and three IMS settings that made test models fail to converge); APEX has basic checks (empty control files, the APEX-MODFLOW link file).
-Ask a question or paste an error message, or drop your model folder, and get a diagnosis — no upload,
-no account, no server.
+<p align="center"><a href="https://dauresy.github.io/check/"><img src="assets/demo.gif" alt="An error message is typed into the box, Ask is pressed, and the page shows the known cause and the recommended action" width="700"></a></p>
 
-<p align="center"><a href="https://dauresy.github.io/check/"><img src="assets/screenshot.png" alt="The iHydro Check page: a box to ask or paste an error, a file check and a Pecos example" width="760"></a></p>
+## Three ways in
 
-## What this is
+| &#128172; [Ask or paste an error](https://dauresy.github.io/check/) | &#128194; [Check my files](https://dauresy.github.io/check/) | &#128506; [Example: Pecos](https://dauresy.github.io/check/) |
+|---|---|---|
+| A known error gets its cause and fix; other questions get the closest sources and how strong they are. | Drop your model folder. Rules name the file and the reason. | Ask what a release of treated produced water would do to a river. |
 
-Built from a taxonomy of thousands of user-reported implementation issues from the public SWAT, SWAT+,
-SWAT-MODFLOW and MODFLOW communities (2009–2026). If you type, everything goes in one box; if you bring files,
-they go to the file check; and there is one worked example of a model on a map.
+```mermaid
+flowchart LR
+  Y(["You"]) -->|type or paste| A["Known errors, forum findings, your PDFs"] --> A2["Answer with its evidence"]
+  Y -->|drop a folder| B["Rules read the files"] --> B2["Findings: file and reason"]
+  Y -->|click or ask| C["Finished runs of the Pecos model"] --> C2["A number, or Not run"]
+```
 
-- **Ask or paste an error** — one box. A pasted error is first matched, instantly and
-  without a model, against known error messages with a documented cause and fix (each links to the
-  forum threads where it was reported). Then the same question searches your own PDF manuals, a
-  community-knowledge index built from the coded corpus (every suggested solution carries its real
-  support count) and those known errors, and says how much evidence stands behind the result.
-  A written answer is generated only if you have a local model running (via
-  [Ollama](https://ollama.com)), entirely on your machine. This door is a beta and has not been
-  benchmarked yet.
-- **Check my files** — a rule-based checker that runs in your browser before you run the model.
-  Every finding names the file or pattern that triggered it. The rules cover a limited set of problems:
-  a clean report does not mean the model is fine (see the numbers below).
-- **Example: Pecos** — a ready-made example of a model on a map (a SWAT+ model of the Pecos River
-  with a groundwater module). Click the river, or ask in English or Spanish what a release of treated
-  produced water would do (to the river, or to the water table if it replaces irrigation pumping); each
-  answer is short and has buttons that show it on the map and in the charts. The numbers are read from finished runs of the model (flow only, a model that is not
-  calibrated, a developer build), never made up, and a question with no run behind it is declined.
-  It is a prototype, not a permit assessment.
+## Does it work?
 
-It does not replace the official Google Groups. It is a triage layer in front of them: it
-resolves the same procedural questions that get asked hundreds of times, and it drafts a
-well-formed report (framework, version, error, files, what you already tried) for the
-genuinely hard questions, so human experts can answer in one round instead of three.
+**5 of 98** faults named in blind tests &nbsp;&middot;&nbsp; **0 of 20** false alarms on harmless edits.
+The checks are quiet but narrow: **a clean report does not mean your model is fine.**
 
-See the in-app **"How this works & trust"** page for the full method.
-
-## How well does it work? (measured)
+<details>
+<summary><b>See the tests</b></summary>
+<br>
 
 We break working models on purpose, run the real programs on the broken copies, and ask the tool what it sees **before** any run. The rules were frozen before each blind round was scored.
 
@@ -59,7 +47,30 @@ We break working models on purpose, run the real programs on the broken copies, 
 
 The checks are quiet on working models, but narrow: they catch the problems their rules were written for. Results: [round 2](docs/BLIND_TEST_RESULTS.md), [round 3](docs/BLIND_TEST_ROUND3_RESULTS.md); method and limits: [`bench/README.md`](bench/README.md). The question-answering part has not been benchmarked.
 
-## Why you can trust it
+</details>
+
+## More
+
+Click a line to open it.
+
+<details>
+<summary><b>What it reads, and the three doors in detail</b></summary>
+<br>
+
+A free, private, in-browser pre-run checker. It first works out **what you gave it** (SWAT2012, SWAT+ rev 61/62 and older formats, SWAT-MODFLOW, SWAT+MODFLOW, MODFLOW 2005/NWT/USG/6, APEX, APEX-MODFLOW, and the groundwater module or coupling in use), then checks it. Full rule sets exist for SWAT2012, SWAT+, SWAT-MODFLOW and MODFLOW; MODFLOW 6 has six checks (name-file references, NPER, convergence failures recorded in a run's listing, and three IMS settings that made test models fail to converge); APEX has basic checks (empty control files, the APEX-MODFLOW link file).
+Ask a question or paste an error message, or drop your model folder, and get a diagnosis — no upload,
+no account, no server.
+
+It does not replace the official Google Groups. It is a triage layer in front of them: it
+resolves the same procedural questions that get asked hundreds of times, and it drafts a
+well-formed report (framework, version, error, files, what you already tried) for the
+genuinely hard questions, so human experts can answer in one round instead of three.
+
+</details>
+
+<details>
+<summary><b>Privacy and trust</b></summary>
+<br>
 
 - **Your files stay on your computer.** Model files and pasted text are analysed in your browser. Written
   answers, when you use them, come from a model running on *your* machine; nothing you type or drop is sent to
@@ -73,7 +84,26 @@ The checks are quiet on working models, but narrow: they catch the problems thei
   (boundary-condition conceptualization, SW–GW exchange behavior, joint-calibration judgment)
   are explicitly flagged for expert review rather than answered with false confidence.
 
-## Using it
+The in-app **"How this works & trust"** page has the full method.
+
+</details>
+
+<details>
+<summary><b>What the rules cover</b></summary>
+<br>
+
+The rule engine currently covers the highest-frequency **procedural and configuration**
+issue categories identified in the underlying taxonomy — the ones with a documented, definite
+fix (null soil fields, inverted simulation dates, low MODFLOW file-unit numbers, missing
+name-file references, solver non-convergence signatures, and others). **Theoretical / frontier**
+categories (e.g. boundary-condition conceptualization, joint-calibration strategy) are
+deliberately left out of automation: they need an expert's judgement.
+
+</details>
+
+<details>
+<summary><b>Run it on your computer</b></summary>
+<br>
 
 No build step. Open [`index.html`](index.html) directly in any browser, or visit the
 GitHub Pages link above. To run it locally instead of via the web:
@@ -84,7 +114,11 @@ cd check
 # then just open index.html in your browser — no server required
 ```
 
-## Feedback mode (demonstrations and workshops)
+</details>
+
+<details>
+<summary><b>Feedback mode for workshops</b></summary>
+<br>
 
 Open the page with `?study=1` at the end of the address (optionally `&cohort=agu-poster` to label a session, `&task=T07` to tag the task). Ordinary visitors see nothing of this.
 A thin bar offers **Download results** (JSON, or CSV) and **Send results**, and each answer is followed by *Was this useful? Yes / Somewhat / No* and an optional comment.
@@ -94,16 +128,11 @@ The text of a question is included only if the participant ticks a separate box,
 **Send results** is disabled until the participant ticks the consent box and an endpoint has been configured (`HDAStudy.configure({endpoint: ...})` in `src/study.js`); until then the results are shared by downloading the file.
 Tests: `node tests/study.test.js`.
 
-## Scope
+</details>
 
-The rule engine currently covers the highest-frequency **procedural and configuration**
-issue categories identified in the underlying taxonomy — the ones with a documented, definite
-fix (null soil fields, inverted simulation dates, low MODFLOW file-unit numbers, missing
-name-file references, solver non-convergence signatures, and others). **Theoretical / frontier**
-categories (e.g. boundary-condition conceptualization, joint-calibration strategy) are
-deliberately left out of automation: they need an expert's judgement.
-
-## Citation
+<details>
+<summary><b>How to cite</b></summary>
+<br>
 
 If you use the tool, please cite the software:
 
@@ -116,26 +145,33 @@ A related manuscript, on how experts answer in these communities and a design fo
 > Serrano Suarez, D., & Park, S. (2026). *Answer, ask, or decline? A cost-aware design for supporting
 > hydrological modelling questions, learned from four expert communities.* [Manuscript in preparation].
 
-## Reproducing this for another modeling community
+</details>
 
-The rule-extraction methodology is model-agnostic. In short: mine a technical forum corpus,
+<details>
+<summary><b>Contribute, or repeat this for another community</b></summary>
+<br>
+
+Corrections to a rule, missing checks and real error messages are the most useful: see [`CONTRIBUTING.md`](CONTRIBUTING.md). What changed, by version: [`CHANGELOG.md`](CHANGELOG.md).
+
+**Reproducing the method.** The rule-extraction methodology is model-agnostic. In short: mine a technical forum corpus,
 apply grounded-theory coding to build a taxonomy, classify each issue's *nature* (procedural
 vs. theoretical vs. configuration vs. bug), extract deterministic signatures for the
 high-frequency procedural/configuration categories, and deliberately exclude the theoretical
 frontier from automation. The scripts, coding scheme and data of that study are not public yet.
 
-## Contributing
+</details>
 
-Corrections to a rule, missing checks and real error messages are the most useful: see [`CONTRIBUTING.md`](CONTRIBUTING.md). What changed, by version: [`CHANGELOG.md`](CHANGELOG.md).
-
-## License
+<details>
+<summary><b>License</b></summary>
+<br>
 
 The code in this repository (the diagnostic tool itself) is released under the [MIT
 License](LICENSE). The underlying research corpus, full taxonomy, and classification pipeline
 are maintained in a separate repository under a pre-publication license and will be released
 upon peer-reviewed publication.
 
-## Authors
+</details>
 
-David Serrano Suarez¹, Seonggyu Park¹
-¹ Dept. of Civil, Environmental, and Construction Engineering, Texas Tech University
+**Authors:** David Serrano Suarez and Seonggyu Park, Dept. of Civil, Environmental, and Construction Engineering, Texas Tech University.
+
+<sub>**iHydro Check** (formerly *Hydra Check*): understand and validate existing hydrologic models. It is the first of a planned family from the iHydroLab research group: *iHydro Build* (construct models automatically from specifications) and *iHydro Hybrid* (combine physics-based and data-driven components).</sub>
