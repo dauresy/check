@@ -102,7 +102,7 @@
     if (!s || s.coupling === 'unknown') {
       h += '<div class="finding warning"><span class="head">We could not tell which model this is</span>' +
            '<div style="margin-top:4px;">' + char.nFiles + ' files were received and none matched a model this tool knows. Nothing has been assumed.</div>' +
-           '<div class="fix"><b>What you can do:</b> choose the model yourself in Step 1 (SWAT+, SWAT2012, SWAT-MODFLOW, MODFLOW, MODFLOW 6 or APEX), or drop the model folder itself instead of a parent folder. Generic file checks still run below.</div>' +
+           '<div class="fix"><b>What you can do:</b> choose the model yourself under the folder box (SWAT+, SWAT2012, SWAT-MODFLOW, MODFLOW, MODFLOW 6 or APEX), or drop the model folder itself instead of a parent folder. Generic file checks still run below.</div>' +
            (char.sawFiles.length ? '<div class="attr">Files seen: ' + esc(char.sawFiles.join(', ')) + (char.nFiles > char.sawFiles.length ? ' ...' : '') + '</div>' : '') + '</div>';
       return h;
     }
@@ -152,7 +152,7 @@
       h += '<details style="margin-top:6px;"><summary>Why we think so (technical detail)</summary><ul style="margin:6px 0 0 18px;font-size:13px;">' +
            ev.map(function (e) { return '<li><code>' + esc(e.file) + '</code>: ' + esc(e.why) + '</li>'; }).join('') + '</ul></details>';
     }
-    h += '<div class="muted" style="margin-top:8px;">Not right? Choose the model in Step 1 and the checks will follow your choice.</div>';
+    h += '<div class="muted" style="margin-top:8px;">Not right? Choose the model under the folder box and the checks will follow your choice.</div>';
     return h;
   };
 })(typeof globalThis !== 'undefined' ? globalThis : (typeof window !== 'undefined' ? window : this));

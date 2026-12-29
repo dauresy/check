@@ -80,10 +80,13 @@
          .replace(/\bano de sequia\b|\bano seco\b|\bsequia\b/g, 'dry year').replace(/\bde junio a septiembre\b|\bjunio a septiembre\b|\bverano\b/g, 'june to september')
          .replace(/\bpermisos?\b|\bsolicitud(?:es)?\b/g, 'permit application').replace(/\bbarriles? (?:por|al|cada) dia\b/g, 'barrels per day').replace(/\bpies? acre (?:por|al) ano\b/g, 'acre-feet per year')
          .replace(/\bdias secos\b|\bsin caudal\b|\bsin flow\b|\bse seca\b|\bcuantos dias\b/g, 'dry days').replace(/\bque meses\b|\bpor mes\b|\bmensual(?:es)?\b|\bcuando (?:es|esta) mas bajo\b/g, 'which months')
-         .replace(/\bconfiable\b|\bconfianza\b|\blimitaciones\b|\blimites\b|\bincertidumbre\b|\bque tan bueno\b/g, 'reliable').replace(/\bantes y ahora\b|\bambos periodos\b|\bentre periodos\b/g, 'then and now')
+         .replace(/\bconfiables?\b|\bconfianza\b|\blimitaciones\b|\blimites\b|\bincertidumbre\b|\bque tan bueno\b/g, 'reliable').replace(/\bantes y ahora\b|\bambos periodos\b|\bentre periodos\b/g, 'then and now')
          .replace(/\bque puedo preguntar\b|\bque se puede preguntar\b|\bayuda\b|\bejemplos\b/g, 'what can i ask')
          .replace(/\banos? recientes?\b|\breciente(?:s|mente)?\b|\bactual(?:es|mente)?\b|\bhoy\b|\bahora\b/g, 'recent years').replace(/\banos? anteriores?\b|\banterior(?:es)?\b|\banos? antiguos?\b|\bhistoric\w+\b|\bantes\b/g, 'earlier years')
          .replace(/\btodos los anos\b|\bcada ano\b|\btodo el periodo\b|\btodo el registro\b/g, 'all years');
+    t = t.replace(/\b(?:cultivos?|cosechas?)\b/g, 'crops').replace(/\b(?:peces|pez)\b/g, 'fish').replace(/\bfauna\b|\bvida silvestre\b/g, 'wildlife')
+         .replace(/\bsalud\b/g, 'health').replace(/\bpotable\b|\bbeber\b/g, 'drinking water').replace(/\bsegur[oa]s?\b/g, 'safe')
+         .replace(/\bpara (?:el |la |los |las )?(?=crops\b|fish\b|irrigation\b)/g, 'for ');
     return t.replace(/\s+/g, ' ').trim();
   }
 
@@ -158,7 +161,7 @@
     else if (mixed.length >= 2) out.intent = 'mix';
     else if (reachWords.reach(t)) out.intent = 'reach';
     else if (out.at && /\b(release|discharg|inject|put|add|place|what if|what happens|effect|impact)\w*/.test(t)) out.intent = 'anywhere';
-    else if (/\bland ?use\b|\bland ?cover\b|\bcrops?\b|\bcropland\b|\bshrub\b|\brange\b|\bpasture\b|\bforest\b|\burban\b|\bslopes?\b|\bsteep\w*\b|\belevation\b|\bdem\b|\bterrain\b|\bsoils?\b|\bhydrologic group\b|\brunoff group\b|\bhrus?\b/.test(t)) {
+    else if (/\bland ?use\b|\bland ?cover\b|\bcrops?\b|\bcropland\b|\bshrub\b|\brange ?lands?\b|\bpasture\b|\bforest\b|\burban\b|\bslopes?\b|\bsteep\w*\b|\belevation\b|\bdem\b|\bterrain\b|\bsoils?\b|\bhydrologic group\b|\brunoff group\b|\bhrus?\b/.test(t)) {
       out.intent = 'landuse';
       out.layer = /\bslopes?\b|\bsteep\w*\b/.test(t) ? 'slope' : /\bsoils?\b|\bhydrologic group\b|\brunoff group\b/.test(t) ? 'soil' : /\belevation\b|\bdem\b|\bterrain\b/.test(t) ? 'terrain' : 'landuse';
     }
@@ -278,7 +281,7 @@
     if (want.length) res = rows.length ? '<table>' + rows.join('') + '</table>' : 'That place is upstream of the release: the model shows no change there.';
     else {
       var mo = run.points.mouth, moCh = mo && mo.change_m3s[w[0]], relMean = run.total_mgd * MGD * tf;
-      if (gv && gv.arrives_m3s != null) res = 'At the Girvin gauge <b>' + NF(gv.arrives_m3s) + ' m³/s</b> arrives (<b>' + NF(gv.arrives_pct_on, 0) + ' %</b> of the release)' + (gv.share_low10_pct != null ? '. On the lowest-flow days the release makes up <b>' + NF(gv.share_low10_pct, 0) + ' %</b> of the river there' : '');
+      if (gv && gv.arrives_m3s != null) res = 'At the Girvin gauge <b>' + NF(gv.arrives_m3s) + ' m³/s</b> arrives (<b>' + NF(gv.arrives_pct_on, 0) + ' %</b> of the release)' + (gv.share_low10_pct != null ? '. On the lowest-flow days the release makes up <b>' + NF(gv.share_low10_pct, 0) + ' %</b> of the river there (measured gauge record plus the release)' : '');
       if (moCh != null && relMean > 0) res += (res ? '. ' : '') + '<b>' + NF(moCh / relMean * 100, 0) + ' %</b> of the release reaches the Rio Grande';
       res += '.';
     }
@@ -423,7 +426,7 @@
       rowsHtml += '<tr><td>' + esc(dispId(r.h)) + '</td><td>' + r.v + (c.items[r.h] > 1 && r.v === 'visible' ? ' (' + c.items[r.h] + ' words)' : '') + '</td><td>' + r.z.toFixed(2) + '</td><td>' + (P[r.h] * 100).toFixed(1) + ' %</td></tr>';
     });
     rowsHtml += '<tr><td>no run matches</td><td></td><td></td><td>' + ((P.none || 0) * 100).toFixed(1) + ' %</td></tr>';
-    var h = '<details class="pe-why"><summary>Why this reply? (equations E1 to E4)</summary>' +
+    var h = '<details class="pe-why"><summary>Why this reply?</summary>' +
       '<p><b>E1</b>: each run gets a score z that grows with the number of your words it matches (site, volume, schedule, years), and becomes a probability. ' + ruled + ' runs are ruled out because their site, volume, schedule or years differ from your words (when you name no years, the recent runs 2022–2025 are the default reading).</p>' +
       '<table><tr class="muted"><td>run</td><td>what your words say</td><td>score z</td><td>probability</td></tr>' + rowsHtml + '</table>' +
       '<p><b>E2</b>: the largest probability is p_max = ' + (m.pmax * 100).toFixed(1) + ' % (' + esc(m.top === 'none' ? 'no run matches' : dispId(m.top)) + ').</p>' +
@@ -500,9 +503,11 @@
     }
     var guess = m.top !== 'none' ? runs.filter(function (r) { return r.id === m.top; })[0] : null, gks = guess ? Object.keys(guess.mgd) : [];
     var gtxt = guess ? 'release at ' + (gks.length > 1 ? 'sites ' + gks.join(', ') : 'site ' + gks[0]) + ' ' + guess.mgd[gks[0]] + ' mgd ' + { all: 'all years', dry: 'dry year', summer: 'june to september' }[guess.schedule] : '';
+    var why4 = whyHtml(c, 'The expected loss of the best reply is above κ and no question has a positive net value, so it declines.');
+    if (p.volume_mgd == null && !p.sites.length) return { html: said + '<br>Tell me <b>where</b> (site A, B or C) and <b>how much</b> (for example 4.2 MGD), and I will answer from the finished run.' + why4, ask: ['Release 4.2 MGD at site A', 'Which runs are there?'], keep: true };
     return { html: said + '<br>I decline to pick a run: ' + (guess ? 'my best guess is ' + esc(dispId(guess.id)) + ' (' + (m.pmax * 100).toFixed(0) + ' %), below the ' + (thr * 100).toFixed(0) + ' % needed at this κ' : 'no run is likely enough') + ', and asking would not pay. ' +
-      I('A small κ is demanding: some probability always stays on “no run matches”, so even a complete request may be declined. Raise κ, or say the site, the volume and the schedule.') +
-      whyHtml(c, 'The expected loss of the best reply is above κ and no question has a positive net value, so it declines.'), ask: (guess ? [gtxt.replace(/^release/, 'Release')] : []).concat(['Which runs are there?']) };
+      'Say the site, the volume and the schedule.' +
+      why4.replace('</details>', '<p class="muted">A small κ is demanding: some probability always stays on “no run matches”, so even a complete request may be declined.</p></details>'), ask: (guess ? [gtxt.replace(/^release/, 'Release')] : []).concat(['Which runs are there?']) };
   }
 
   /* ---- MORE QUESTIONS, for the people who would read these results: a permit reviewer, someone who lives or farms downstream, a water planner, an operator.
@@ -528,7 +533,8 @@
     var mgd = unit === 'mgd' ? v : unit === 'bpd' ? v * 42 / 1e6 : unit === 'afy' ? v / 1120.2 : v / MGD;
     var all = [0.84, 4.2, 5.04, 10, 25], near = all.slice().sort(function (a, b) { return Math.abs(a - mgd) - Math.abs(b - mgd); })[0];
     var forms = { mgd: NF(mgd, mgd < 1 ? 3 : 2) + ' MGD', m3s: NF(mgd * MGD, 3) + ' m³/s', bpd: fmtN(mgd * 1e6 / 42) + ' barrels per day', afy: fmtN(mgd * 1120.2) + ' acre-feet per year' };
-    return { html: fmtN(v) + ' ' + UNIT_NAME[unit] + ' = <b>' + forms.mgd + '</b>' + ['m3s', 'bpd', 'afy'].filter(function (k) { return k !== unit; }).map(function (k) { return ' = ' + forms[k]; }).join('') + '.' +
+    var others = ['mgd', 'm3s', 'bpd', 'afy'].filter(function (k) { return k !== unit; });
+    return { html: (v % 1 ? String(v) : fmtN(v)) + ' ' + UNIT_NAME[unit] + ' = <b>' + forms[others[0]] + '</b>' + others.slice(1).map(function (k) { return ' = ' + forms[k]; }).join('') + '.' +
       '<br><span class="muted">The runs release 0.84, 4.2, 5.04, 10 and 25 MGD at site A (4.2, 10 and 25 at B and C); the closest to this volume is ' + near + ' MGD.</span>', ask: ['Release ' + near + ' MGD at site A'] };
   }
 
@@ -624,11 +630,11 @@
       G('Landowners, ranchers', ['Slope and soil at Girvin', 'What is the elevation of subbasin 95?']) +
       G('Agriculture: treated water used for irrigation instead of pumping (run: the water table, the river, where the water stays)', ['What happens to the water table if 4.2 MGD replaces pumping near site B?', 'How much of the pumping does 4.2 MGD replace near site A?', 'How long until the water table rises near site C?', 'Does replacing pumping change the river?', 'How far does the rise of the water table reach?', 'Discharge to the river or replace pumping: which is better?']) +
       G('Agriculture: crops and soil (not run: the page says so and gives what was measured in pilot plants)', ['Will irrigating with produced water salinize the soil?', 'Is the water safe for crops?']) +
-      G('Looking along the river', ['How far does the water go from site A?', 'Where is the water lost?', 'Where does the discharged water go?', 'Release 10 MGD at km 100 (or click the river)']) +
+      G('Looking along the river (or click on it)', ['How far does the water go from site A?', 'Where is the water lost?', 'Where does the discharged water go?', 'Release 10 MGD at km 100']) +
       G('Sizing a release', ['How much do I need to release at site A to get 0.3 m³/s at Girvin?', 'Release 5 MGD at A and 8 MGD at B']) +
       G('Comparing then and now', ['Compare 2003–2009 and 2022–2025 for 10 MGD at site A']) +
       G('Salts and fish (not run: the page says so and gives what was measured in pilot plants)', ['What happens to salinity if I release 4.2 MGD at site B?', 'How much salt does 7 MGD at site A add at Girvin?', 'Is it safe for fish?']) +
-      G('A volume that was not run', ['Release 7 MGD at site B (a range from the runs at 4.2 and 10 MGD)']) +
+      G('A volume that was not run: you get a range from the runs at 4.2 and 10 MGD', ['Release 7 MGD at site B']) +
       G('What has been run', ['Which runs are there?', 'How reliable are these results?']) + '</ul>', ask: ['What happens to the water table if 4.2 MGD replaces pumping near site B?', 'Is the water safe for crops?', 'How far does the water go from site A?', 'Release 10 MGD at km 100', 'Release 5 MGD at A and 8 MGD at B', 'How much do I need to release at site A to get 0.3 m³/s at Girvin?', 'What do the permit applications add?', 'How many dry days would 4.2 MGD at site A leave at Girvin?', 'Slope and soil at Girvin', 'How reliable are these results?'] };
   }
 
@@ -682,7 +688,7 @@
       var cols = [80, 69, 44], pl = RC().places(80), prof = cols.map(function (c) { return RC().from(c, era).share; });
       show = function () { api.whole(); api.paintRiver({ share: prof[0], origin: 80, originText: 'release at A', title: 'share of a release at A still in the river' }); api.annotate(shareNotes(prof[0], 80)); };
       show();
-      return { html: '<b>How far does the water go?</b> Still in the river at the Girvin gauge: ' + prof.map(function (s, i) { return '<b>' + NF(RC().at(s, 43) * 100, 0) + ' %</b> of a release at ' + 'ABC'.charAt(i); }).join(', ') + ' (any volume, ' + ERA_LABEL[era] + '). The map shows A; click the river for any other point.',
+      return { html: '<b>How far does the water go?</b> Still in the river at the Girvin gauge: ' + prof.map(function (s, i) { return '<b>' + NF(RC().at(s, 43) * 100, 0) + ' %</b> of a release at ' + 'ABC'.charAt(i); }).join(', ') + ' (mean of the volumes run, ' + ERA_LABEL[era] + '; one volume can differ by a point or two). The map shows A; click the river for any other point.',
         more: 'Share of a release still in the river, from each site:<table><tr class="muted"><td></td><td>released at A</td><td>at B</td><td>at C</td></tr>' + pl.map(function (q) {
           return '<tr><td>' + q.name + ' <span class="muted">(km ' + NF(RC().chInfo(q.ch).km, 0) + ')</span></td>' + cols.map(function (c, i) { return '<td>' + (q.ch < c ? NF(RC().at(prof[i], q.ch) * 100, 0) + ' %' : '–') + '</td>'; }).join('') + '</tr>'; }).join('') + '</table>' + noLead(lossList(80, era, I)),
         links: [mapLink(), chartLink(1, { run: runIdFor('A', era) })], map: show, ask: ['How far does the water go from site B?', 'Release 10 MGD at km 100', 'Compare sites A, B and C at 10 MGD'] };
@@ -691,7 +697,7 @@
     var half = RC().crossing(sh, k, 0.5), real = { 80: 1, 69: 1, 44: 1 }[k];
     show = function () { api.whole(); api.paintRiver({ share: sh, origin: k, originText: 'release at ' + pointShort(k), title: 'share of the release still in the river' }); api.annotate(shareNotes(sh, k)); };
     show();
-    return { html: '<b>Release at ' + esc(pointShort(k)) + '</b>' + (mgd != null ? ' (' + fmtVol(mgd) + ')' : '') + ', ' + ERA_LABEL[era] + '. Still in the river: ' + keyShares(sh, k) + '.' +
+    return { html: '<b>Release at ' + esc(pointShort(k)) + '</b>' + (mgd != null ? ' (' + fmtVol(mgd) + ')' : '') + ', ' + ERA_LABEL[era] + '. Still in the river (mean of the volumes run): ' + keyShares(sh, k) + '.' +
         (mgd != null && k > 43 ? ' At Girvin that is <b>' + NF(RC().at(sh, 43) * mgd * MGD) + ' m³/s</b>.' : '') +
         (half ? ' Half is gone between km ' + NF(RC().chInfo(half.ch + 1).km, 0) + ' and ' + NF(half.km, 0) + '.' : ''),
       more: '<table><tr class="muted"><td></td><td>still in the river</td>' + (mgd != null ? '<td>flow added</td>' : '') + '</tr>' + placeRows(sh, k, mgd) + '</table>' + noLead(lossList(k, era, I)) + '<br>' +
@@ -770,7 +776,7 @@
 
   /* ---- where the discharged water goes (the discharge route: 4.2 MGD at A, B or C): arrives, channel-bed seepage, evaporation, net to the aquifer. From the figures of the project (PECOS_AQUIFER.fate). ---- */
   function fateWords(t) {
-    return /\bwhere (?:does|do|will|would|did) (?:the |all |most of the |the rest of the |most of it |it )*(?:discharged |released |treated |injected |produced )?(?:water|discharge|release|rest|it|all of it)\b[^?]*\b(?:go|goes|end up|ends up|finish)\b|\bwhat happens to the (?:discharged|released|treated|injected|produced) water\b|\bfate of\b|\bwater budget\b|\bbed seepage\b|\bchannel[- ]bed\b|\bwhere does the rest (?:go|end up)\b|\bwhy (?:is|does) (?:so much |the )?(?:water )?(?:lost|disappear\w*)\b/.test(t);
+    return /\bwhere (?:does|do|will|would|did) (?:the |all |most of the |the rest of the |most of it |it )*(?:discharged |released |treated |injected |produced )?(?:water|discharge|release|rest|it|all of it)\b[^?]*\b(?:go|goes|end up|ends up|finish)\b|\bwhat happens to the (?:discharged|released|treated|injected|produced) water\b|\bfate of\b|\bwater budget\b|\bbed seepage\b|\bchannel[- ]bed\b|\bwhere does the rest (?:go|end up)\b|\bwhy (?:is|does) (?:so much |the )?(?:water )?(?:lost|disappear\w*)\b|\bwhere (?:is|are) (?:the water |it |the rest )?(?:being )?lost\b|\bwhere (?:is|are) (?:the )?(?:water )?loss\w*\b|\bwater (?:is )?(?:lost|losses)\b|\blos(?:e|es|ing) (?:the )?water\b|\bevapor\w*|\bhow much (?:of it |water )?(?:is |gets )?(?:lost|seeps)\b/.test(t);
   }
   function fateAnswer(p, api, I) {
     var C = root.PecosAquiferCard, D = root.PECOS_AQUIFER;
@@ -916,7 +922,7 @@
       if (sh != null) out.push('On the lowest-flow days <b>' + (Math.abs(sh2 - sh) < 1 ? 'about ' + n0(sh) : n0(sh) + ' to ' + n0(sh2)) + ' %</b> of the river at Girvin would be this water, so the salinity there is share × treated + (1 − share) × the river’s own. ' + I('The river’s own salinity is not on this page.'));
       else if (hits.indexOf('crops') < 0) out.push(I('How salty the river becomes also needs the river’s own salinity, which is not on this page.'));
     }
-    if (hits.indexOf('crops') >= 0) out.push('The report itself says <b>boron</b> has to be removed before crop irrigation' + (hits.indexOf('salts') >= 0 ? '.' : '; polished water averaged <b>' + NF(a.boron.PDPW, 1) + ' mg/L</b>.'));
+    if (hits.indexOf('crops') >= 0) out.push('The report itself says <b>boron</b> has to be removed before crop irrigation' + (hits.indexOf('salts') >= 0 ? '.' : '; polished water averaged <b>' + NF(a.boron.PDPW, 1) + ' mg/L</b>. FAO 29 (Table 1) rates more than 3 mg/L of boron as a severe restriction for irrigation.'));
     if (hits.indexOf('eco') >= 0) out.push('Pilot toxicity tests: <b>' + W.wet.pdpw_ok + ' of ' + W.wet.pdpw_total + '</b> endpoints showed no toxicity in undiluted polished water (desalinated only: ' + W.wet.dpw_ok + ' of ' + W.wet.dpw_total + '); ' + W.drinking.met + ' of ' + W.drinking.compared + ' comparable drinking-water limits met.');
     var more = '<p><b>The treated water, as measured</b> (' + esc(W.source) + '; ' + W.samples.total + ' samples from ' + W.samples.pilots + ' pilots, ' + esc(W.samples.months) + ')</p><table><tr class="muted"><td>mg/L</td><td>raw</td><td>pre-treated</td><td>desalinated</td><td>polished</td></tr>' +
       ['tds', 'chloride', 'sodium', 'boron', 'ammonia'].map(function (k) { var x = a[k]; return '<tr><td>' + x.label + '</td><td>' + fm(x.PW) + '</td><td>' + fm(x.TPW) + '</td><td>' + fm(x.DPW) + '</td><td>' + fm(x.PDPW) + '</td></tr>'; }).join('') + '</table>' +
@@ -934,7 +940,7 @@
       var p2 = {}; Object.keys(p).forEach(function (k) { p2[k] = p[k]; }); p2.scope = [];
       inner = answer(p2, api, state);
     }
-    var why = state && state.eq === false ? '' : '<details class="pe-why"><summary>Why this reply? (equations E1, E3, E5)</summary><p><b>E5</b>: what has been run, and what has not.</p>' + ledgerHtml() +
+    var why = state && state.eq === false ? '' : '<details class="pe-why"><summary>Why this reply?</summary><p><b>E5</b>: what has been run, and what has not.</p>' + ledgerHtml() +
       '<p><b>E1</b>: your words name ' + esc(say.join(' and ')) + '. No run holds that quantity, so “none of the known” takes the probability and no run is chosen. <b>E3</b>: saying that it was not run costs less than a wrong figure that looks like an answer, so the page says it and shows what the runs do say about the water.</p>' +
       '<p class="muted">The reading of the words is by phrases, and the table is written by hand: a proposed use, not a registered result.</p></details>';
     var wq = wqLines(hits, p, I), tail = wq.line;
@@ -1082,7 +1088,7 @@
   function madeSteps(p, how, last) {                                                  // the line under a reply that says what made it
     var run = last && last.run && (last.action === 'answer' || last.action === 'assume') ? last.run : null;
     if (!run && how.eq === false && p.intent === 'release' && !p.missing.length && p.sites.length) run = findRun(p.sites, p.volume_mgd, p.period, p.era);
-    var from = p.intent === 'units' ? 'unit conversion, no run' : p.intent === 'where' || p.intent === 'landuse' ? 'input files of the model' : run ? 'finished run ' + dispId(run.id) : 'finished runs';
+    var from = p.intent === 'units' ? 'unit conversion, no run' : p.intent === 'where' || p.intent === 'landuse' ? 'input files of the model' : run ? 'finished run: ' + (Object.keys(run.mgd).length > 1 ? 'sites ' + Object.keys(run.mgd).join(', ') : 'site ' + Object.keys(run.mgd)[0]) + ', ' + run.total_mgd + ' MGD, ' + ERA_LABEL[run.era || 'recent'] : 'finished runs';
     var eq = how.eq === false ? 'off' : !last ? 'not needed' : last.action === 'answer' ? 'answered' : last.action === 'assume' ? 'answered on an assumption' : last.action === 'ask' ? 'asked you'
       : last.action === 'none' ? (last.bracket ? 'range of two runs' : 'no run matches') : 'declined';
     return ['Rules', from, 'Equations: ' + eq];
@@ -1141,7 +1147,7 @@
       '<li><b>Equations</b> decide whether to answer, ask for what is missing, or say that no run matches. Off: it asks for anything missing and gives only an exact run.</li>' +
       '<li><b>Written sources (RAG)</b> look for passages close to your question: notes on these runs, forum findings, known errors and the PDF documents you add here or in the Ask page. They are shown under the answer; the figures of a reply never come from them.</li>' +
       '<li><b>AI wording</b> is a model on your computer (Ollama) that says the result in other words. It is not shown if it writes a number of its own. Nothing is sent to a server.</li></ul></details>' +
-      '<div class="pe-chips" id="peChips"></div>' +
+      '<details class="pe-exbox" id="peExBox" open><summary>Example questions</summary><div class="pe-chips" id="peChips"></div></details>' +
       '<div id="peVoiceBox" class="pe-voice" hidden></div>' +
       '<details class="pe-set"><summary>Voice and settings</summary><label class="pe-kap">κ = cost of asking ÷ cost of a wrong answer <output id="peKo">0.30</output><input type="range" id="peK" min="0.05" max="0.5" step="0.05" value="0.3" aria-label="kappa"></label><p class="muted" style="margin:6px 0 0;font-size:12.5px">Voice is optional and works on this computer: the audio is turned into text by a small speech model (Whisper) inside your browser and is never sent anywhere. Typed questions never leave the page either. <label>Voice language <select id="peVL" aria-label="Voice language"><option value="en">English</option><option value="es">Espa\u00f1ol</option></select></label> <label>Voice model <select id="peVM" aria-label="Voice model"><option value="tiny">Fast (tiny)</option><option value="base" selected>Better (base)</option><option value="small">Best for accents (small)</option></select></label></p></details></div>';
     var log = document.getElementById('peLog'), q = document.getElementById('peQ'), pend = null, lastVol = 10;
@@ -1175,7 +1181,7 @@
       mInfo.textContent = 'Looking for the models on this computer…';
       B.models().then(function (r) {
         mSel.parentNode.hidden = !r.list.length;
-        if (!r.list.length) { mInfo.textContent = 'No local model found. Start Ollama and pull a model (see below)' + (/^https?:/.test(location.protocol) && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? '; Ollama must also allow this page: set OLLAMA_ORIGINS to ' + location.origin + ' and restart it.' : '.'); return; }
+        if (!r.list.length) { mBox.querySelector('.pe-sug').open = true; mInfo.textContent = 'No local model found. Start Ollama and pull a model (see below)' + (/^https?:/.test(location.protocol) && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? '; Ollama must also allow this page: set OLLAMA_ORIGINS to ' + location.origin + ' and restart it.' : '.'); return; }
         mSel.innerHTML = r.list.map(function (m) { return '<option value="' + esc(m.name) + '"' + (m.name === r.current ? ' selected' : '') + '>' + esc(m.name) + '</option>'; }).join('');
         var info = function () { var m = r.list.filter(function (x) { return x.name === mSel.value; })[0]; mInfo.textContent = [m.params, m.quant, m.gb + ' GB', 'version id ' + m.digest].filter(Boolean).join(' · ') + ' — ' + modelNote(m.name); };
         mSel.onchange = function () { B.use(mSel.value); info(); };
@@ -1186,9 +1192,10 @@
     showModels();
     showDocs();
     function add(cls, html, isText) { var d = document.createElement('div'); d.className = 'pe-msg ' + cls; if (isText) d.textContent = html; else d.innerHTML = html; log.appendChild(d); log.scrollTop = log.scrollHeight; return d; }
-    function chips(list, into) { into.innerHTML = ''; list.forEach(function (x) { var b = document.createElement('button'); b.type = 'button'; b.textContent = x; b.onclick = function () { go(x); }; into.appendChild(b); }); }
+    function chips(list, into, ctx) { into.innerHTML = ''; list.forEach(function (x) { var b = document.createElement('button'); b.type = 'button'; b.textContent = x; b.onclick = function () { if (ctx) pend = ctx; go(x); }; into.appendChild(b); }); }
     function go(text) {
       text = String(text).trim(); if (!text) return;
+      var exBox = document.getElementById('peExBox'); if (exBox) exBox.open = false;
       add('me', looksSpanish(text) ? text + '  \u2192  ' + esToEn(text) : text, true); q.value = '';
       var p = parse(text), lone = /^(site\s*)?([abc])$/i.exec(text), vonly = /^\s*(\d+(?:\.\d+)?)\s*(mgd)?\s*$/i.exec(text), sonly = /^(all years|the dry year( 20\d\d)?|june to september)$/i.test(text.trim());
       if (pend && (lone || vonly || sonly || (p.intent === 'help' && (p.site || p.volume_mgd != null)))) {
@@ -1200,7 +1207,8 @@
         if (p.period) m.period = p.period;
         if (p.era_said && p.era) m.era = p.era;
         p = parse(buildText(m));
-      }
+      } else if (vonly && vonly[2]) p = parse('release ' + text);
+      else if (lone && lone[1]) p = parse('release at ' + text);
       if (p.volume_mgd != null && p.units && p.units[1] === 'mgd') lastVol = p.volume_mgd;
       LAST = null;
       var how = { eq: HOW.eq, src: HOW.src, ai: HOW.ai }, a = answer(p, api, how); pend = a.keep ? { at: p.at && p.at.ch, site: p.site, sites: p.sites, volume_mgd: p.volume_mgd, period: p.assumed.some(function (a) { return /schedule/.test(a); }) ? null : p.period, era: p.era_said ? p.era : null, intent: ['compare', 'drydays', 'months', 'anywhere'].indexOf(p.intent) >= 0 ? p.intent : 'release', compare: p.compare } : null;
@@ -1221,7 +1229,7 @@
         md.innerHTML = '<b>Made with</b> ' + madeSteps(p, how, LAST).map(function (s) { return '<span>' + esc(s) + '</span>'; }).join('') + '<span class="pe-made-src">RAG: off</span><span class="pe-made-ai">AI: off</span>';
         d.appendChild(md);
       }
-      if (a.ask && a.ask.length) { var c = document.createElement('div'); c.className = 'pe-chips'; d.appendChild(c); chips(a.ask, c); }
+      if (a.ask && a.ask.length) { var c = document.createElement('div'); c.className = 'pe-chips'; d.appendChild(c); chips(a.ask, c, a.keep ? pend : null); }
       var waits = a.keep || (LAST && (LAST.action === 'ask' || LAST.action === 'decline'));     // a question back to the person: a model would answer it by itself
       if (p.intent !== 'ask') addSourcesAndWording(d, text, forModel(a.html), waits && how.ai ? { eq: how.eq, src: how.src, ai: false, asked: true } : how);
       var prev = d.previousSibling; log.scrollTop = prev ? Math.max(0, prev.offsetTop - log.offsetTop - 6) : log.scrollHeight;       // the question stays on top, with the start of its answer below

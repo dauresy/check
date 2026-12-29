@@ -73,7 +73,7 @@
     sources: '<span id="howSrc" class="how-src"></span>',
     equations: '<label title="Experimental. The weights are assumed, not fitted."><input type="checkbox" id="swEq"> <span>Use the equations</span></label>' +
                '<label id="swKwrap" hidden title="Cost of asking divided by the cost of a wrong answer. The equations answer only when the largest probability is at least 1 minus this number.">&kappa; <input type="range" id="swK" min="0.05" max="0.5" step="0.05" value="0.3"> <output id="swKo">0.30</output></label>',
-    ai: '<label><input type="checkbox" id="swAi" checked> <span>Use a local AI <span class="muted">(needs Ollama)</span></span></label>'
+    ai: '<label><input type="checkbox" id="swAi" checked> <span>Use a local AI <span class="muted how-ai-st">(needs Ollama)</span></span></label><a class="how-get" href="https://ollama.com/download" target="_blank" rel="noopener">Download Ollama &#8599;</a>'
   };
   var PAGES = {
     files: { title: 'How these checks are made', sub: 'By rules only. The other layers exist in the Ask page; here they are not used, so the same files always give the same result.',
@@ -85,9 +85,10 @@
 
   function card(id, page, ctl) {
     var L = layerFor(id, page);
+    var mark = page === 'ask' ? '?' : 'What is this? &#9662;';
     return '<div class="how-card" data-layer="' + id + '"><div class="how-ct"><span class="how-n">' + L.n + '</span> <b>' + esc(L.name) + '</b></div>' +
            '<div class="how-tag">' + esc(L.tag) + '</div><div class="how-ctl">' + ctl + '</div>' +
-           '<button type="button" class="how-q" data-layer="' + id + '" aria-expanded="false">What is this? &#9662;</button></div>';
+           '<button type="button" class="how-q" data-layer="' + id + '" aria-expanded="false" aria-label="What is ' + esc(L.name) + '?" title="What is this?">' + mark + '</button></div>';
   }
 
   function detail(id, page) {
@@ -103,9 +104,12 @@
   function mount(box) {
     var page = box.getAttribute('data-page'), P = PAGES[page], html;
     if (page === 'ask') {
-      html = '<div class="how-h"><b>How is the answer made?</b> Four layers; you choose them here, before you ask. What you chose is written again above every answer.</div>' +
+      box.classList.add('compact');
+      html = '<div class="how-h"><b>Answer with</b> <span class="muted">what you choose is written again above every answer</span></div>' +
              '<div class="how-cards" id="modeBar">' + ORDER.map(function (id) { return card(id, 'ask', ASK_CTL[id]); }).join('') + '</div>' +
              '<div class="how-detail" hidden></div><span class="how-now" id="swMode"></span>';
+    } else if (page === 'files') {
+      html = '<div class="how-h"><b>How these checks are made:</b> by rules only, so the same files always give the same result. <button type="button" class="how-q" data-layer="rules" aria-expanded="false">What is this?</button></div><div class="how-detail" hidden></div>';
     } else {
       html = '<div class="how-h"><b>' + esc(P.title) + ':</b> ' + esc(P.sub) + '</div><div class="how-cards">' +
              ORDER.map(function (id) { var s = P.st[id]; return card(id, page, '<span class="how-st ' + s[0] + '">' + esc(s[1]) + '</span>'); }).join('') + '</div>' +

@@ -20,6 +20,8 @@ jobs:
       - run: node tests/signatures.test.js
       - run: node tests/evidence.test.js
       - run: node tests/study.test.js
+      # what the upload cards say is checked, fault by fault
+      - run: node tests/promises.test.js
       # index.html must be what build.py produces from src/
       - uses: actions/setup-python@v5
         with:

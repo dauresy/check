@@ -92,6 +92,16 @@
     box.appendChild(svg);
     var leg = document.createElement('div'); leg.className = 'ef-k muted';
     leg.innerHTML = '<span>&#9632;</span> ' + o.without + ' &nbsp; <span style="color:var(--accent)">&#9632;</span> ' + o.withl; box.appendChild(leg);
+    var d = s.map(function (v, i) { return v - b[i]; }), top = Math.max.apply(null, d.concat(0)), low = Math.min.apply(null, d.concat(0));
+    if (top - low > 0.0005) {
+      var H2 = 150, sv = el('svg', { viewBox: '0 0 ' + W + ' ' + H2, role: 'img', 'aria-label': 'Change in flow at each share of days' }), Y2 = function (v) { return 20 + (top - v) / (top - low) * (H2 - 42); };
+      [top, 0, low].filter(function (v, i, a) { return a.indexOf(v) === i; }).forEach(function (v) { el('line', { x1: L, x2: W - Rr, y1: Y2(v), y2: Y2(v), 'class': 'ef-grid' }, sv); txt(sv, L - 6, Y2(v) + 4, f(v, 2), 'ef-t', 'end'); });
+      [0, 25, 50, 75, 100].forEach(function (p) { txt(sv, X(p), H2 - 6, p + ' %', 'ef-t'); });
+      el('path', { d: d.map(function (v, i) { return (i ? 'L' : 'M') + X(ex[i]) + ' ' + Y2(v); }).join(' '), 'class': 'ef-run' }, sv);
+      d.forEach(function (v, i) { var c = el('circle', { cx: X(ex[i]), cy: Y2(v), r: 3.5, 'class': 'ef-dot' }, sv); el('title', {}, c).textContent = ex[i] + ' % of days: ' + sg(v) + ' m³/s'; });
+      txt(sv, L + 4, 11, 'change the release makes, m³/s (linear scale)', 'ef-t', 'start');
+      box.appendChild(sv);
+    }
     var rows = [[50, 4, 'median flow'], [75, 5, 'flow exceeded 75 % of days'], [90, 6, 'low flow, exceeded 90 % of days'], [95, 7, 'exceeded 95 % of days'], [99, 8, 'exceeded 99 % of days (driest)']];
     box.insertAdjacentHTML('beforeend', '<table><tr><th></th><th>' + o.without + '</th><th>' + o.withl + '</th><th>change</th></tr>' + rows.map(function (q) {
       var x0 = b[q[1]], x1 = s[q[1]];
@@ -175,7 +185,7 @@
       '<div class="ef-nav" id="efNav"><span class="muted">Go to</span><button type="button" data-n="1">1 Still in the river</button><button type="button" data-n="2">2 Flow curve</button><button type="button" data-n="3">3 Which site</button><button type="button" data-n="4">4 Months</button><button type="button" data-n="5">5 Observed river</button></div>' +
       '<div class="ef-two">' +
       '<section class="ef-sec" id="efS1"><div class="ef-h">1. How much of the release is still in the river<button type="button" class="ef-up">↑ map and chat</button></div><div id="ef1"></div></section>' +
-      '<section class="ef-sec" id="efS2"><div class="ef-h">2. The flow-duration curve at the chosen point (the model’s own flows)<button type="button" class="ef-up">↑ map and chat</button></div><div id="ef2"></div></section>' +
+      '<section class="ef-sec" id="efS2"><div class="ef-h">2. The flow-duration curve at the chosen point (the model’s own flows)<button type="button" class="ef-up">↑ map and chat</button></div><p class="muted">These are the model’s own flows, well above what the gauges measured. View 5 shows the measured river.</p><div id="ef2"></div></section>' +
       '<section class="ef-sec" id="efS3"><div class="ef-h">3. Which site raises the flow where<button type="button" class="ef-up">↑ map and chat</button></div><div class="ef-row"><label>Volume <select id="efVol"><option>4.2</option><option selected>10</option><option>25</option></select></label>' +
       '<label>Flow <select id="efMet"><option value="low" selected>low flow (exceeded 90 % of days)</option><option value="median">median flow</option><option value="mean">mean flow</option></select></label></div><div id="ef3"></div></section>' +
       '<section class="ef-sec" id="efS4"><div class="ef-h">4. Month by month at the chosen point<button type="button" class="ef-up">↑ map and chat</button></div><div id="ef4"></div></section>' +

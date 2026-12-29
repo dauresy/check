@@ -174,7 +174,15 @@ and that it offers the map and the charts where it should. Fetching nothing: ope
     ['What do the permit applications add?', { has: [/0\.84/, /4\.2/, /5\.04/], links: ['Chart 5'] }],
     ['Compare 2003-2009 and 2022-2025 for 10 MGD at site A', { has: [/both sets of years/] }],
     ['How much reaches the Rio Grande from site B at 25 MGD?', { has: [/Rio Grande/] }],
-    ['Where is the water lost?', { not: [/did not find a question/], has: [/Still in the river|lost|gone/] }],
+    ['Where is the water lost?', { not: [/did not find a question/], has: [/evaporates/] }],
+    ['How much evaporates from a release at site A?', { has: [/site A/, /evaporates/], not: [/How much water/] }],
+    ['Release 10 MGD at site A, how much evaporates?', { has: [/computed for 4\.2 MGD/, /evaporates/] }],
+    ['¿Dónde se pierde el agua?', { has: [/evaporates/] }],
+    ['¿Cuánto se evapora en el sitio A?', { has: [/site A/, /evaporates/] }],
+    ['What happens if I release water?', { has: [/where/i, /how much/i], not: [/κ/, /R1_/] }],
+    ['How far does the water go?', { has: [/mean of the volumes run/] }],
+    ['Release 4.2 MGD at site A', { has: [/measured gauge record/], not: [/R1_A/] }],
+    ['Is it safe to irrigate with this water?', { has: [/FAO 29/, /3 mg\/L/] }],
     ['Slope and soil at Girvin', { has: [/slope/, /soil group/], calls: ['base:slope'], links: ['Show on the map'] }],
     ['What is the elevation of subbasin 95?', { has: [/Subbasin 95/, /elevation/], calls: ['base:terrain'] }],
     ['What is the land use of subbasin 95?', { has: [/Subbasin 95/], calls: ['base:landuse'] }],
@@ -198,6 +206,13 @@ and that it offers the map and the charts where it should. Fetching nothing: ope
     ['Is it safe for fish?', { has: [/Not run/, /85 of 95/, /75 of 76/] }],
     ['Will irrigating with produced water salinize the soil?', { has: [/boron/, /5\.3 mg\/L/] }],
     ['Release 7 MGD at site A in the dry year', { has: [/There is no run at that volume/], not: [/bracket/] }],
+    ['¿Es seguro para los cultivos?', { has: [/Not run: effects on crops/] }],
+    ['¿Es seguro para los peces?', { has: [/Not run: effects on fish/] }],
+    ['¿Qué tan confiables son estos resultados?', { has: [/How far to trust/] }],
+    ['Release 7 MGD at site B', { has: [/No run at 7 MGD/] }],
+    ['How much is 4.2 MGD in barrels per day?', { has: [/4\.2 MGD = 0\.184/, /100,000 barrels/], not: [/4 MGD = 4\.20/] }],
+    ['10 MGD', { has: [/Which site/] }],
+    ['Site A', { has: [/site A/, /10 MGD/, /arrives/] }],   // completes the question above
     ['asdf qwerty zzz', { has: [/did not find a question/] }]
   ];
   var maxHead = 0, maxQ = '';
@@ -238,7 +253,7 @@ and that it offers the map and the charts where it should. Fetching nothing: ope
   rec('B', 'equations off: an unrun volume gets no range', /would arrive/.test(w1a.head) && !/would arrive/.test(w0.head) && /no run at that volume/i.test(w0.head), w0.head.slice(0, 140));
   rec('B', 'equations off: an exact run is answered and a missing volume is asked', /arrives/.test(w0b.head) && /Equations: off/.test(w0b.made) && /How much water/.test(w0c.head), w0b.made);
   flip(eqBox, true); var w2 = ask('Release 10 MGD at site A');
-  rec('B', 'each reply says what made it', /Rules.*finished run .*Equations: answered.*RAG: off.*AI: off/.test(w2.made), w2.made);
+  rec('B', 'each reply says what made it', /Rules.*finished run: site A, 10 MGD.*Equations: answered.*RAG: off.*AI: off/.test(w2.made), w2.made);
   var dB = document.getElementById('peDocs'), hid = dB.hidden;
   flip(srcBox, true);
   rec('B', 'the place to add documents shows only with RAG on', hid && !dB.hidden && !!document.getElementById('peFile') && /not available in this copy/.test(dB.textContent), dB.textContent.slice(0, 120));

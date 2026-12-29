@@ -56,6 +56,10 @@
           text-align:center; color:var(--muted); cursor:pointer; transition:all .15s; }
   .drop.over { border-color:var(--accent); background:var(--accent-bg); color:var(--text); }
   .drop input { display:none; }
+  label.drop { display:block; }
+  .fw-row { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:10px; }
+  .demo-line { margin:14px 0 8px; }
+  details.fold > summary { cursor:pointer; font-weight:600; } details.fold[open] > summary { margin-bottom:8px; }
   .drop i { font-size:26px; color:var(--faint); display:block; margin-bottom:8px; }
 
   select, textarea, button.action {
@@ -440,6 +444,7 @@
   .how-card .how-tag { font-size:11.5px; color:var(--muted); }
   .how-card .how-ctl { display:flex; flex-direction:column; gap:3px; font-size:12.5px; flex:1; } .how-card .how-ctl label { display:flex; gap:6px; align-items:flex-start; cursor:pointer; }
   .how-card .how-ctl label[hidden] { display:none; }
+  .how-get { color:var(--accent-text); width:fit-content; }
   #swKwrap { align-items:center; } #swKwrap input[type=range] { flex:1; width:0; min-width:0; } #swKwrap output { flex:none; }
   .how-src { display:flex; flex-direction:column; gap:3px; } .how-src label { display:flex; gap:6px; align-items:center; cursor:pointer; }
   .how-st { display:inline-block; font-size:12px; font-weight:600; padding:1px 8px; border-radius:999px; border:0.5px solid var(--muted); color:var(--muted); width:fit-content; }
@@ -449,6 +454,18 @@
   .how-links { display:flex; flex-wrap:wrap; gap:6px 14px; align-items:center; } .how-links a, .how-lk { color:var(--accent-text); } .how-lk { background:none; border:none; cursor:pointer; text-decoration:underline; font-size:13px; padding:0; }
   .how-box .how-now { display:block; width:100%; font-weight:600; color:var(--accent-text); margin-top:8px; }
   .how-box .how-foot { margin-top:6px; font-size:12px; color:var(--muted); }
+  .how-get[hidden] { display:none; }
+  .ver-note { margin:12px auto 0; max-width:720px; border:1px solid var(--border-strong); border-radius:10px; padding:6px 12px; font-size:12.5px; text-align:left; }
+  .ver-note > summary { cursor:pointer; color:var(--muted); } .ver-note > summary b { color:var(--accent-text); }
+  .ver-note a { color:var(--accent-text); }
+  .ver-cols { display:flex; flex-wrap:wrap; gap:14px; margin-top:8px; } .ver-cols > div { flex:1 1 180px; } .ver-cols ul { margin:4px 0; padding-left:16px; }
+  .how-box.compact { padding:8px 10px; margin:10px 0 0; } .how-box.compact .how-h { margin:0 0 6px; } .how-box.compact .how-now { font-weight:400; font-size:12px; margin-top:6px; }
+  .how-box.compact .how-cards { display:flex; flex-wrap:wrap; gap:6px; }
+  .how-box.compact .how-card { flex-direction:row; flex-wrap:wrap; align-items:center; gap:4px 8px; padding:4px 10px; border-radius:16px; }
+  .how-box.compact .how-n, .how-box.compact .how-tag { display:none; }
+  .how-box.compact .how-ctl, .how-box.compact .how-src { flex-direction:row; flex-wrap:wrap; gap:4px 10px; flex:0 1 auto; align-items:center; }
+  .how-box.compact #swKwrap input[type=range] { flex:none; width:90px; }
+  .how-box.compact .how-q { align-self:center; text-decoration:none; border:1px solid var(--accent); border-radius:50%; width:18px; height:18px; line-height:14px; padding:0; }
   .sup-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(250px, 1fr)); gap:8px; margin-top:8px; }
   .sup-card { border:0.5px solid var(--muted); border-radius:8px; padding:8px 10px; font-size:12.5px; display:flex; flex-direction:column; gap:4px; min-width:0; }
   .sup-card.sup-rules { border-color:var(--green); } .sup-card.sup-some { border-color:var(--amber, var(--accent)); }
@@ -459,7 +476,7 @@
   .sup-no { color:var(--muted); font-size:12px; margin-top:auto; }
   .sup-gen { margin:8px 0 2px; } .sup-cav { font-size:12.5px; border-left:3px solid var(--accent); padding:4px 10px; margin:6px 0 0; }
   .how-made { font-size:12.5px; border-left:3px solid var(--accent); padding:4px 10px; margin:0 0 10px; color:var(--muted); } .how-made b { color:var(--accent-text); }
-  .theme-btn { position:fixed; top:10px; right:12px; z-index:50; background:var(--surface); color:var(--text); border:1px solid var(--border-strong); border-radius:999px; padding:5px 13px; font:inherit; font-size:12.5px; cursor:pointer; }
+  .theme-btn { position:absolute; top:10px; right:12px; z-index:50; background:var(--surface); color:var(--text); border:1px solid var(--border-strong); border-radius:999px; padding:5px 13px; font:inherit; font-size:12.5px; cursor:pointer; }
   .theme-btn:hover { border-color:var(--accent); }
   @media print { .theme-btn { display:none; } }
 </style>
@@ -516,6 +533,24 @@
     <p class="proof">Rules built from ~9,100 community-reported issues (2009&ndash;2026), then checked for false alarms on 141 model folders that ran (from 6 watersheds).</p>
     <span class="privacy"><i class="ti ti-lock" aria-hidden="true"></i> Runs in your browser &mdash; your files never leave your computer.</span>
     </details>
+  <details class="ver-note" id="verNote">
+    <summary><b>Early version</b> (December 2026): what works today, what is being improved, and how to report a wrong answer</summary>
+    <div class="ver-cols">
+      <div><b>Works today</b><ul>
+        <li>25 known error messages, each with a likely cause and a fix.</li>
+        <li>Folder checks for SWAT2012, SWAT+, SWAT-MODFLOW and MODFLOW; a few checks for MODFLOW 6 and APEX.</li>
+        <li>The Pecos example answers from 28 finished runs and says when no run covers the question.</li></ul></div>
+      <div><b>Know its limits</b><ul>
+        <li>A clean report does not mean the model is fine.</li>
+        <li>The Pecos model is not calibrated; flow only.</li>
+        <li>A written answer needs a model on your computer (Ollama); without it you get the closest source.</li></ul></div>
+      <div><b>Being improved</b><ul>
+        <li>Deeper checks for MODFLOW 6, APEX and the coupled models.</li>
+        <li>More known errors and published guidelines.</li>
+        <li>Clearer answers, from what users report.</li></ul></div>
+    </div>
+    <p>Answers may change between versions. <a href="https://github.com/dauresy/check/issues/new/choose" target="_blank" rel="noopener">Report a wrong answer or ask for a check</a> (needs a free GitHub account).</p>
+  </details>
   </header>
 
   <div class="picker-grid">
@@ -543,19 +578,15 @@
   <div id="mode-files" style="display:none;">
     <div class="how-box" data-page="files"></div>
     <div class="card">
-      <h2>Not ready to share your files? Load a demo model</h2>
-      <p class="muted">A small synthetic model folder with a few known issues planted in it —
-      see exactly how the scan works, with zero risk.</p>
-      <div id="demoGallery" class="gallery"></div>
-    </div>
-
-    <div class="card" id="supportedCard">
-      <h2>What you can upload, and how deep the checks go</h2>
-      <p class="muted">Drop the folder of any of these. The tool first works out which one it is, then runs the checks listed. Green: a rule set of its own. Orange: a few checks, or only one side of a coupling.</p>
-      <div id="supportedBox"></div>
-    </div>
-    <div class="card">
-      <h2><span class="step">Step 1 ·</span> Which framework?</h2>
+      <h2><span class="step">Step 1 ·</span> Drop your model folder (e.g. TxtInOut)</h2>
+      <label class="drop" id="dropZone">
+        <i class="ti ti-folder-plus" aria-hidden="true"></i>
+        <div>Drag and drop your model folder here, or click to select it</div>
+        <div class="muted" style="margin-top:6px;">Text inputs are scanned (.cio, .sim, .sol, .mfn, .dis, .nam, .lst, .pcp, …). Large binaries are skipped.</div>
+        <input type="file" id="fileInput" webkitdirectory multiple>
+      </label>
+      <div class="filelist" id="fileList"></div>
+      <div class="fw-row"><label for="fwSelect">Which model is it?</label>
       <select id="fwSelect">
         <option value="auto">Auto-detect from files</option>
         <option value="swat_plus">SWAT+</option>
@@ -565,37 +596,34 @@
         <option value="modflow6">MODFLOW 6 (six checks)</option>
         <option value="apex">APEX / APEX-MODFLOW (basic checks)</option>
       </select>
-    </div>
-    <div class="card">
-      <h2>Exactly what we check, file by file</h2>
-      <p class="muted" style="margin-bottom:10px;">No guessing — here is the full, specific list of files this
-      tool inspects for your selected framework, and the real error class each check targets.</p>
-      <div id="fileCheckTable"></div>
-    </div>
-    <div class="card">
-      <h2><span class="step">Step 2 ·</span> Drop your model folder (e.g. TxtInOut)</h2>
-      <label class="drop" id="dropZone">
-        <i class="ti ti-folder-plus" aria-hidden="true"></i>
-        <div>Drag and drop your model folder here, or click to select it</div>
-        <div class="muted" style="margin-top:6px;">Text inputs are scanned (.cio, .sim, .sol, .mfn, .dis, .nam, .lst, .pcp, …). Large binaries are skipped.</div>
-        <input type="file" id="fileInput" webkitdirectory multiple>
-      </label>
-      <div class="filelist" id="fileList"></div>
+      <span class="muted">Leave it on auto unless the result is wrong.</span></div>
+      <p class="demo-line"><b>No folder at hand?</b> Load a small synthetic model with problems planted in it:</p>
+      <div id="demoGallery" class="gallery"></div>
     </div>
     <div class="card" id="charCard" style="display:none;">
       <h2>What the tool thinks you gave it</h2>
-      <p class="muted" style="margin-bottom:10px;">You do not need to know the exact model, version or coupling. We read the files, say what we believe this is and why, and tell you what is missing. If it is wrong, pick the right model in Step 1 and the checks will follow your choice.</p>
+      <p class="muted" style="margin-bottom:10px;">You do not need to know the exact model, version or coupling. We read the files, say what we believe this is and why, and tell you what is missing. If it is wrong, pick the right model under the folder box and the checks will follow your choice.</p>
       <div id="charOut"></div>
+    </div>
+    <div class="card" id="resultsCard">
+      <h2><span class="step">Step 2 ·</span> Results</h2>
+      <div id="results"><span class="muted">No files scanned yet: drop your folder above, or load a demo.</span></div>
     </div>
     <div class="card" id="fileBrowserCard" style="display:none;">
       <h2>Files scanned — click one to see its raw content</h2>
       <div class="gallery" id="fileBrowser"></div>
       <div id="fileView" style="margin-top:12px;"></div>
     </div>
-    <div class="card">
-      <h2><span class="step">Step 3 ·</span> Results</h2>
-      <div id="results"><span class="muted">No files scanned yet — load a demo above or drop your own folder.</span></div>
-    </div>
+    <details class="card fold">
+      <summary>Exactly what is checked, file by file</summary>
+      <p class="muted">The files the tool inspects for the model it found, and what each check looks for.</p>
+      <div id="fileCheckTable"></div>
+    </details>
+    <details class="card fold" id="supportedCard">
+      <summary>Which models can I upload, and how deep do the checks go?</summary>
+      <p class="muted">The tool first works out which one it is, then runs the checks listed. Green: a rule set of its own. Orange: a few checks, or only one side of a coupling.</p>
+      <div id="supportedBox"></div>
+    </details>
   </div>
 
   <div class="method-links">
@@ -742,14 +770,14 @@
   <div id="mode-docs">
     <div class="card ask-hero">
       <div id="labBar" class="lab-bar" hidden></div>
-      <div class="how-box" id="howBox" data-page="ask"></div>
-      <textarea id="ragQuery" rows="3" placeholder="e.g. a question, or an error message such as: forrtl: severe (24): end-of-file during read, unit 30020"></textarea>
-      <div id="heroExamples" class="hero-examples"></div>
-      <details class="more-examples"><summary>More examples (error messages)</summary><div id="exampleGallery" class="gallery"></div></details>
+      <textarea id="ragQuery" rows="3" aria-label="Your question or error message" placeholder="e.g. a question, or an error message such as: forrtl: severe (24): end-of-file during read, unit 30020"></textarea>
       <div class="hero-row">
         <button class="action primary" id="ragAskBtn">Ask</button>
         <button type="button" class="linkbtn" id="heroAddPdf"><i class="ti ti-file-plus" aria-hidden="true"></i> Optional: add your PDF manuals for a better answer</button>
       </div>
+      <div class="how-box" id="howBox" data-page="ask"></div>
+      <div id="heroExamples" class="hero-examples"></div>
+      <details class="more-examples"><summary>More examples (error messages)</summary><div id="exampleGallery" class="gallery"></div></details>
       <div id="ragProgressWrap" style="display:none; margin-top:12px;">
         <div class="bar"><div class="bar-fill" id="ragProgressFill"></div></div>
         <div class="muted" style="margin-top:6px;" id="ragProgressText"></div>
@@ -838,8 +866,8 @@
       </details>
 
       <details class="adv-sec">
-        <summary>Kinds of questions it handles</summary>
-        <p class="muted" style="margin-bottom:6px;">Click an example to put it in the question box. The best source says which kind of document to add first.</p>
+        <summary>Kinds of questions, and what to add for each</summary>
+        <p class="muted" style="margin-bottom:6px;">Out of the box it answers known error messages, common solver and water-budget problems and the NSE rating. For the other kinds, first add the document named under Best source (Advanced settings); without it you get the closest passage, not an answer. Click an example to put it in the question box.</p>
         <div id="qtypesList"></div>
       </details>
 
@@ -2216,7 +2244,7 @@
     if (!s || s.coupling === 'unknown') {
       h += '<div class="finding warning"><span class="head">We could not tell which model this is</span>' +
            '<div style="margin-top:4px;">' + char.nFiles + ' files were received and none matched a model this tool knows. Nothing has been assumed.</div>' +
-           '<div class="fix"><b>What you can do:</b> choose the model yourself in Step 1 (SWAT+, SWAT2012, SWAT-MODFLOW, MODFLOW, MODFLOW 6 or APEX), or drop the model folder itself instead of a parent folder. Generic file checks still run below.</div>' +
+           '<div class="fix"><b>What you can do:</b> choose the model yourself under the folder box (SWAT+, SWAT2012, SWAT-MODFLOW, MODFLOW, MODFLOW 6 or APEX), or drop the model folder itself instead of a parent folder. Generic file checks still run below.</div>' +
            (char.sawFiles.length ? '<div class="attr">Files seen: ' + esc(char.sawFiles.join(', ')) + (char.nFiles > char.sawFiles.length ? ' ...' : '') + '</div>' : '') + '</div>';
       return h;
     }
@@ -2266,7 +2294,7 @@
       h += '<details style="margin-top:6px;"><summary>Why we think so (technical detail)</summary><ul style="margin:6px 0 0 18px;font-size:13px;">' +
            ev.map(function (e) { return '<li><code>' + esc(e.file) + '</code>: ' + esc(e.why) + '</li>'; }).join('') + '</ul></details>';
     }
-    h += '<div class="muted" style="margin-top:8px;">Not right? Choose the model in Step 1 and the checks will follow your choice.</div>';
+    h += '<div class="muted" style="margin-top:8px;">Not right? Choose the model under the folder box and the checks will follow your choice.</div>';
     return h;
   };
 })(typeof globalThis !== 'undefined' ? globalThis : (typeof window !== 'undefined' ? window : this));
@@ -2598,7 +2626,7 @@
     sources: '<span id="howSrc" class="how-src"></span>',
     equations: '<label title="Experimental. The weights are assumed, not fitted."><input type="checkbox" id="swEq"> <span>Use the equations</span></label>' +
                '<label id="swKwrap" hidden title="Cost of asking divided by the cost of a wrong answer. The equations answer only when the largest probability is at least 1 minus this number.">&kappa; <input type="range" id="swK" min="0.05" max="0.5" step="0.05" value="0.3"> <output id="swKo">0.30</output></label>',
-    ai: '<label><input type="checkbox" id="swAi" checked> <span>Use a local AI <span class="muted">(needs Ollama)</span></span></label>'
+    ai: '<label><input type="checkbox" id="swAi" checked> <span>Use a local AI <span class="muted how-ai-st">(needs Ollama)</span></span></label><a class="how-get" href="https://ollama.com/download" target="_blank" rel="noopener">Download Ollama &#8599;</a>'
   };
   var PAGES = {
     files: { title: 'How these checks are made', sub: 'By rules only. The other layers exist in the Ask page; here they are not used, so the same files always give the same result.',
@@ -2610,9 +2638,10 @@
 
   function card(id, page, ctl) {
     var L = layerFor(id, page);
+    var mark = page === 'ask' ? '?' : 'What is this? &#9662;';
     return '<div class="how-card" data-layer="' + id + '"><div class="how-ct"><span class="how-n">' + L.n + '</span> <b>' + esc(L.name) + '</b></div>' +
            '<div class="how-tag">' + esc(L.tag) + '</div><div class="how-ctl">' + ctl + '</div>' +
-           '<button type="button" class="how-q" data-layer="' + id + '" aria-expanded="false">What is this? &#9662;</button></div>';
+           '<button type="button" class="how-q" data-layer="' + id + '" aria-expanded="false" aria-label="What is ' + esc(L.name) + '?" title="What is this?">' + mark + '</button></div>';
   }
 
   function detail(id, page) {
@@ -2628,9 +2657,12 @@
   function mount(box) {
     var page = box.getAttribute('data-page'), P = PAGES[page], html;
     if (page === 'ask') {
-      html = '<div class="how-h"><b>How is the answer made?</b> Four layers; you choose them here, before you ask. What you chose is written again above every answer.</div>' +
+      box.classList.add('compact');
+      html = '<div class="how-h"><b>Answer with</b> <span class="muted">what you choose is written again above every answer</span></div>' +
              '<div class="how-cards" id="modeBar">' + ORDER.map(function (id) { return card(id, 'ask', ASK_CTL[id]); }).join('') + '</div>' +
              '<div class="how-detail" hidden></div><span class="how-now" id="swMode"></span>';
+    } else if (page === 'files') {
+      html = '<div class="how-h"><b>How these checks are made:</b> by rules only, so the same files always give the same result. <button type="button" class="how-q" data-layer="rules" aria-expanded="false">What is this?</button></div><div class="how-detail" hidden></div>';
     } else {
       html = '<div class="how-h"><b>' + esc(P.title) + ':</b> ' + esc(P.sub) + '</div><div class="how-cards">' +
              ORDER.map(function (id) { var s = P.st[id]; return card(id, page, '<span class="how-st ' + s[0] + '">' + esc(s[1]) + '</span>'); }).join('') + '</div>' +
@@ -2680,7 +2712,7 @@
       no: 'gwflow beyond the basic files, calibration, decision tables.' },
     { key: 'swat_mf', name: 'SWAT-MODFLOW', sub: 'SWAT2012 coupled with MODFLOW', level: 'rules', lab: 'Rule set (4 groups)',
       look: 'Recognised as the coupling, with the link file and the MODFLOW version it points to.',
-      checks: ['modflow.mfn: low Fortran unit numbers (under 5000) that can stop the run', 'Stress periods (.dis) against the SWAT simulation period', 'Files named in the name file that are missing', 'swatmf_link.txt present'],
+      checks: ['modflow.mfn: low Fortran unit numbers (under 200) that can stop the run', 'Stress periods (.dis) against the SWAT simulation period', 'Files named in the name file that are missing', 'swatmf_link.txt present'],
       no: 'The exchange itself (recharge, river exchange), convergence, calibration.' },
     { key: 'swat_plus', name: 'SWAT+MODFLOW', sub: 'MODFLOW-NWT or older, MODFLOW 6, MF6SWATP', level: 'some', lab: 'SWAT+ side only',
       look: 'Recognised as one of three couplings (NWT/legacy, MODFLOW 6 API, MF6SWATP).',
@@ -2704,7 +2736,7 @@
       no: 'The exchange between APEX and MODFLOW beyond the link file.' }
   ];
 
-  var GENERIC = 'Every model also gets two generic checks: empty files and path hygiene (very long paths, spaces).';
+  var GENERIC = 'Every model also gets two generic checks: empty files that the model reads, and names with accents, double spaces, commas or semicolons.';
   var CAVEAT = 'How deep this is, honestly: in blind tests on models we broke on purpose, the cause was named for 5 of 98 faults (95 % interval 2 to 11 %), and the checks stayed quiet on working models. A clean report does not mean the model is fine. Text files are read in your browser; nothing is uploaded.';
 
   HDA.supported = {
@@ -3063,6 +3095,16 @@ window.PECOS_EFFECTS = {"note":"Daily flows of the runs, summarised for 2003-200
     box.appendChild(svg);
     var leg = document.createElement('div'); leg.className = 'ef-k muted';
     leg.innerHTML = '<span>&#9632;</span> ' + o.without + ' &nbsp; <span style="color:var(--accent)">&#9632;</span> ' + o.withl; box.appendChild(leg);
+    var d = s.map(function (v, i) { return v - b[i]; }), top = Math.max.apply(null, d.concat(0)), low = Math.min.apply(null, d.concat(0));
+    if (top - low > 0.0005) {
+      var H2 = 150, sv = el('svg', { viewBox: '0 0 ' + W + ' ' + H2, role: 'img', 'aria-label': 'Change in flow at each share of days' }), Y2 = function (v) { return 20 + (top - v) / (top - low) * (H2 - 42); };
+      [top, 0, low].filter(function (v, i, a) { return a.indexOf(v) === i; }).forEach(function (v) { el('line', { x1: L, x2: W - Rr, y1: Y2(v), y2: Y2(v), 'class': 'ef-grid' }, sv); txt(sv, L - 6, Y2(v) + 4, f(v, 2), 'ef-t', 'end'); });
+      [0, 25, 50, 75, 100].forEach(function (p) { txt(sv, X(p), H2 - 6, p + ' %', 'ef-t'); });
+      el('path', { d: d.map(function (v, i) { return (i ? 'L' : 'M') + X(ex[i]) + ' ' + Y2(v); }).join(' '), 'class': 'ef-run' }, sv);
+      d.forEach(function (v, i) { var c = el('circle', { cx: X(ex[i]), cy: Y2(v), r: 3.5, 'class': 'ef-dot' }, sv); el('title', {}, c).textContent = ex[i] + ' % of days: ' + sg(v) + ' m³/s'; });
+      txt(sv, L + 4, 11, 'change the release makes, m³/s (linear scale)', 'ef-t', 'start');
+      box.appendChild(sv);
+    }
     var rows = [[50, 4, 'median flow'], [75, 5, 'flow exceeded 75 % of days'], [90, 6, 'low flow, exceeded 90 % of days'], [95, 7, 'exceeded 95 % of days'], [99, 8, 'exceeded 99 % of days (driest)']];
     box.insertAdjacentHTML('beforeend', '<table><tr><th></th><th>' + o.without + '</th><th>' + o.withl + '</th><th>change</th></tr>' + rows.map(function (q) {
       var x0 = b[q[1]], x1 = s[q[1]];
@@ -3146,7 +3188,7 @@ window.PECOS_EFFECTS = {"note":"Daily flows of the runs, summarised for 2003-200
       '<div class="ef-nav" id="efNav"><span class="muted">Go to</span><button type="button" data-n="1">1 Still in the river</button><button type="button" data-n="2">2 Flow curve</button><button type="button" data-n="3">3 Which site</button><button type="button" data-n="4">4 Months</button><button type="button" data-n="5">5 Observed river</button></div>' +
       '<div class="ef-two">' +
       '<section class="ef-sec" id="efS1"><div class="ef-h">1. How much of the release is still in the river<button type="button" class="ef-up">↑ map and chat</button></div><div id="ef1"></div></section>' +
-      '<section class="ef-sec" id="efS2"><div class="ef-h">2. The flow-duration curve at the chosen point (the model’s own flows)<button type="button" class="ef-up">↑ map and chat</button></div><div id="ef2"></div></section>' +
+      '<section class="ef-sec" id="efS2"><div class="ef-h">2. The flow-duration curve at the chosen point (the model’s own flows)<button type="button" class="ef-up">↑ map and chat</button></div><p class="muted">These are the model’s own flows, well above what the gauges measured. View 5 shows the measured river.</p><div id="ef2"></div></section>' +
       '<section class="ef-sec" id="efS3"><div class="ef-h">3. Which site raises the flow where<button type="button" class="ef-up">↑ map and chat</button></div><div class="ef-row"><label>Volume <select id="efVol"><option>4.2</option><option selected>10</option><option>25</option></select></label>' +
       '<label>Flow <select id="efMet"><option value="low" selected>low flow (exceeded 90 % of days)</option><option value="median">median flow</option><option value="mean">mean flow</option></select></label></div><div id="ef3"></div></section>' +
       '<section class="ef-sec" id="efS4"><div class="ef-h">4. Month by month at the chosen point<button type="button" class="ef-up">↑ map and chat</button></div><div id="ef4"></div></section>' +
@@ -3703,10 +3745,13 @@ window.PECOS_WQ = {
          .replace(/\bano de sequia\b|\bano seco\b|\bsequia\b/g, 'dry year').replace(/\bde junio a septiembre\b|\bjunio a septiembre\b|\bverano\b/g, 'june to september')
          .replace(/\bpermisos?\b|\bsolicitud(?:es)?\b/g, 'permit application').replace(/\bbarriles? (?:por|al|cada) dia\b/g, 'barrels per day').replace(/\bpies? acre (?:por|al) ano\b/g, 'acre-feet per year')
          .replace(/\bdias secos\b|\bsin caudal\b|\bsin flow\b|\bse seca\b|\bcuantos dias\b/g, 'dry days').replace(/\bque meses\b|\bpor mes\b|\bmensual(?:es)?\b|\bcuando (?:es|esta) mas bajo\b/g, 'which months')
-         .replace(/\bconfiable\b|\bconfianza\b|\blimitaciones\b|\blimites\b|\bincertidumbre\b|\bque tan bueno\b/g, 'reliable').replace(/\bantes y ahora\b|\bambos periodos\b|\bentre periodos\b/g, 'then and now')
+         .replace(/\bconfiables?\b|\bconfianza\b|\blimitaciones\b|\blimites\b|\bincertidumbre\b|\bque tan bueno\b/g, 'reliable').replace(/\bantes y ahora\b|\bambos periodos\b|\bentre periodos\b/g, 'then and now')
          .replace(/\bque puedo preguntar\b|\bque se puede preguntar\b|\bayuda\b|\bejemplos\b/g, 'what can i ask')
          .replace(/\banos? recientes?\b|\breciente(?:s|mente)?\b|\bactual(?:es|mente)?\b|\bhoy\b|\bahora\b/g, 'recent years').replace(/\banos? anteriores?\b|\banterior(?:es)?\b|\banos? antiguos?\b|\bhistoric\w+\b|\bantes\b/g, 'earlier years')
          .replace(/\btodos los anos\b|\bcada ano\b|\btodo el periodo\b|\btodo el registro\b/g, 'all years');
+    t = t.replace(/\b(?:cultivos?|cosechas?)\b/g, 'crops').replace(/\b(?:peces|pez)\b/g, 'fish').replace(/\bfauna\b|\bvida silvestre\b/g, 'wildlife')
+         .replace(/\bsalud\b/g, 'health').replace(/\bpotable\b|\bbeber\b/g, 'drinking water').replace(/\bsegur[oa]s?\b/g, 'safe')
+         .replace(/\bpara (?:el |la |los |las )?(?=crops\b|fish\b|irrigation\b)/g, 'for ');
     return t.replace(/\s+/g, ' ').trim();
   }
 
@@ -3781,7 +3826,7 @@ window.PECOS_WQ = {
     else if (mixed.length >= 2) out.intent = 'mix';
     else if (reachWords.reach(t)) out.intent = 'reach';
     else if (out.at && /\b(release|discharg|inject|put|add|place|what if|what happens|effect|impact)\w*/.test(t)) out.intent = 'anywhere';
-    else if (/\bland ?use\b|\bland ?cover\b|\bcrops?\b|\bcropland\b|\bshrub\b|\brange\b|\bpasture\b|\bforest\b|\burban\b|\bslopes?\b|\bsteep\w*\b|\belevation\b|\bdem\b|\bterrain\b|\bsoils?\b|\bhydrologic group\b|\brunoff group\b|\bhrus?\b/.test(t)) {
+    else if (/\bland ?use\b|\bland ?cover\b|\bcrops?\b|\bcropland\b|\bshrub\b|\brange ?lands?\b|\bpasture\b|\bforest\b|\burban\b|\bslopes?\b|\bsteep\w*\b|\belevation\b|\bdem\b|\bterrain\b|\bsoils?\b|\bhydrologic group\b|\brunoff group\b|\bhrus?\b/.test(t)) {
       out.intent = 'landuse';
       out.layer = /\bslopes?\b|\bsteep\w*\b/.test(t) ? 'slope' : /\bsoils?\b|\bhydrologic group\b|\brunoff group\b/.test(t) ? 'soil' : /\belevation\b|\bdem\b|\bterrain\b/.test(t) ? 'terrain' : 'landuse';
     }
@@ -3901,7 +3946,7 @@ window.PECOS_WQ = {
     if (want.length) res = rows.length ? '<table>' + rows.join('') + '</table>' : 'That place is upstream of the release: the model shows no change there.';
     else {
       var mo = run.points.mouth, moCh = mo && mo.change_m3s[w[0]], relMean = run.total_mgd * MGD * tf;
-      if (gv && gv.arrives_m3s != null) res = 'At the Girvin gauge <b>' + NF(gv.arrives_m3s) + ' m³/s</b> arrives (<b>' + NF(gv.arrives_pct_on, 0) + ' %</b> of the release)' + (gv.share_low10_pct != null ? '. On the lowest-flow days the release makes up <b>' + NF(gv.share_low10_pct, 0) + ' %</b> of the river there' : '');
+      if (gv && gv.arrives_m3s != null) res = 'At the Girvin gauge <b>' + NF(gv.arrives_m3s) + ' m³/s</b> arrives (<b>' + NF(gv.arrives_pct_on, 0) + ' %</b> of the release)' + (gv.share_low10_pct != null ? '. On the lowest-flow days the release makes up <b>' + NF(gv.share_low10_pct, 0) + ' %</b> of the river there (measured gauge record plus the release)' : '');
       if (moCh != null && relMean > 0) res += (res ? '. ' : '') + '<b>' + NF(moCh / relMean * 100, 0) + ' %</b> of the release reaches the Rio Grande';
       res += '.';
     }
@@ -4046,7 +4091,7 @@ window.PECOS_WQ = {
       rowsHtml += '<tr><td>' + esc(dispId(r.h)) + '</td><td>' + r.v + (c.items[r.h] > 1 && r.v === 'visible' ? ' (' + c.items[r.h] + ' words)' : '') + '</td><td>' + r.z.toFixed(2) + '</td><td>' + (P[r.h] * 100).toFixed(1) + ' %</td></tr>';
     });
     rowsHtml += '<tr><td>no run matches</td><td></td><td></td><td>' + ((P.none || 0) * 100).toFixed(1) + ' %</td></tr>';
-    var h = '<details class="pe-why"><summary>Why this reply? (equations E1 to E4)</summary>' +
+    var h = '<details class="pe-why"><summary>Why this reply?</summary>' +
       '<p><b>E1</b>: each run gets a score z that grows with the number of your words it matches (site, volume, schedule, years), and becomes a probability. ' + ruled + ' runs are ruled out because their site, volume, schedule or years differ from your words (when you name no years, the recent runs 2022–2025 are the default reading).</p>' +
       '<table><tr class="muted"><td>run</td><td>what your words say</td><td>score z</td><td>probability</td></tr>' + rowsHtml + '</table>' +
       '<p><b>E2</b>: the largest probability is p_max = ' + (m.pmax * 100).toFixed(1) + ' % (' + esc(m.top === 'none' ? 'no run matches' : dispId(m.top)) + ').</p>' +
@@ -4123,9 +4168,11 @@ window.PECOS_WQ = {
     }
     var guess = m.top !== 'none' ? runs.filter(function (r) { return r.id === m.top; })[0] : null, gks = guess ? Object.keys(guess.mgd) : [];
     var gtxt = guess ? 'release at ' + (gks.length > 1 ? 'sites ' + gks.join(', ') : 'site ' + gks[0]) + ' ' + guess.mgd[gks[0]] + ' mgd ' + { all: 'all years', dry: 'dry year', summer: 'june to september' }[guess.schedule] : '';
+    var why4 = whyHtml(c, 'The expected loss of the best reply is above κ and no question has a positive net value, so it declines.');
+    if (p.volume_mgd == null && !p.sites.length) return { html: said + '<br>Tell me <b>where</b> (site A, B or C) and <b>how much</b> (for example 4.2 MGD), and I will answer from the finished run.' + why4, ask: ['Release 4.2 MGD at site A', 'Which runs are there?'], keep: true };
     return { html: said + '<br>I decline to pick a run: ' + (guess ? 'my best guess is ' + esc(dispId(guess.id)) + ' (' + (m.pmax * 100).toFixed(0) + ' %), below the ' + (thr * 100).toFixed(0) + ' % needed at this κ' : 'no run is likely enough') + ', and asking would not pay. ' +
-      I('A small κ is demanding: some probability always stays on “no run matches”, so even a complete request may be declined. Raise κ, or say the site, the volume and the schedule.') +
-      whyHtml(c, 'The expected loss of the best reply is above κ and no question has a positive net value, so it declines.'), ask: (guess ? [gtxt.replace(/^release/, 'Release')] : []).concat(['Which runs are there?']) };
+      'Say the site, the volume and the schedule.' +
+      why4.replace('</details>', '<p class="muted">A small κ is demanding: some probability always stays on “no run matches”, so even a complete request may be declined.</p></details>'), ask: (guess ? [gtxt.replace(/^release/, 'Release')] : []).concat(['Which runs are there?']) };
   }
 
   /* ---- MORE QUESTIONS, for the people who would read these results: a permit reviewer, someone who lives or farms downstream, a water planner, an operator.
@@ -4151,7 +4198,8 @@ window.PECOS_WQ = {
     var mgd = unit === 'mgd' ? v : unit === 'bpd' ? v * 42 / 1e6 : unit === 'afy' ? v / 1120.2 : v / MGD;
     var all = [0.84, 4.2, 5.04, 10, 25], near = all.slice().sort(function (a, b) { return Math.abs(a - mgd) - Math.abs(b - mgd); })[0];
     var forms = { mgd: NF(mgd, mgd < 1 ? 3 : 2) + ' MGD', m3s: NF(mgd * MGD, 3) + ' m³/s', bpd: fmtN(mgd * 1e6 / 42) + ' barrels per day', afy: fmtN(mgd * 1120.2) + ' acre-feet per year' };
-    return { html: fmtN(v) + ' ' + UNIT_NAME[unit] + ' = <b>' + forms.mgd + '</b>' + ['m3s', 'bpd', 'afy'].filter(function (k) { return k !== unit; }).map(function (k) { return ' = ' + forms[k]; }).join('') + '.' +
+    var others = ['mgd', 'm3s', 'bpd', 'afy'].filter(function (k) { return k !== unit; });
+    return { html: (v % 1 ? String(v) : fmtN(v)) + ' ' + UNIT_NAME[unit] + ' = <b>' + forms[others[0]] + '</b>' + others.slice(1).map(function (k) { return ' = ' + forms[k]; }).join('') + '.' +
       '<br><span class="muted">The runs release 0.84, 4.2, 5.04, 10 and 25 MGD at site A (4.2, 10 and 25 at B and C); the closest to this volume is ' + near + ' MGD.</span>', ask: ['Release ' + near + ' MGD at site A'] };
   }
 
@@ -4247,11 +4295,11 @@ window.PECOS_WQ = {
       G('Landowners, ranchers', ['Slope and soil at Girvin', 'What is the elevation of subbasin 95?']) +
       G('Agriculture: treated water used for irrigation instead of pumping (run: the water table, the river, where the water stays)', ['What happens to the water table if 4.2 MGD replaces pumping near site B?', 'How much of the pumping does 4.2 MGD replace near site A?', 'How long until the water table rises near site C?', 'Does replacing pumping change the river?', 'How far does the rise of the water table reach?', 'Discharge to the river or replace pumping: which is better?']) +
       G('Agriculture: crops and soil (not run: the page says so and gives what was measured in pilot plants)', ['Will irrigating with produced water salinize the soil?', 'Is the water safe for crops?']) +
-      G('Looking along the river', ['How far does the water go from site A?', 'Where is the water lost?', 'Where does the discharged water go?', 'Release 10 MGD at km 100 (or click the river)']) +
+      G('Looking along the river (or click on it)', ['How far does the water go from site A?', 'Where is the water lost?', 'Where does the discharged water go?', 'Release 10 MGD at km 100']) +
       G('Sizing a release', ['How much do I need to release at site A to get 0.3 m³/s at Girvin?', 'Release 5 MGD at A and 8 MGD at B']) +
       G('Comparing then and now', ['Compare 2003–2009 and 2022–2025 for 10 MGD at site A']) +
       G('Salts and fish (not run: the page says so and gives what was measured in pilot plants)', ['What happens to salinity if I release 4.2 MGD at site B?', 'How much salt does 7 MGD at site A add at Girvin?', 'Is it safe for fish?']) +
-      G('A volume that was not run', ['Release 7 MGD at site B (a range from the runs at 4.2 and 10 MGD)']) +
+      G('A volume that was not run: you get a range from the runs at 4.2 and 10 MGD', ['Release 7 MGD at site B']) +
       G('What has been run', ['Which runs are there?', 'How reliable are these results?']) + '</ul>', ask: ['What happens to the water table if 4.2 MGD replaces pumping near site B?', 'Is the water safe for crops?', 'How far does the water go from site A?', 'Release 10 MGD at km 100', 'Release 5 MGD at A and 8 MGD at B', 'How much do I need to release at site A to get 0.3 m³/s at Girvin?', 'What do the permit applications add?', 'How many dry days would 4.2 MGD at site A leave at Girvin?', 'Slope and soil at Girvin', 'How reliable are these results?'] };
   }
 
@@ -4305,7 +4353,7 @@ window.PECOS_WQ = {
       var cols = [80, 69, 44], pl = RC().places(80), prof = cols.map(function (c) { return RC().from(c, era).share; });
       show = function () { api.whole(); api.paintRiver({ share: prof[0], origin: 80, originText: 'release at A', title: 'share of a release at A still in the river' }); api.annotate(shareNotes(prof[0], 80)); };
       show();
-      return { html: '<b>How far does the water go?</b> Still in the river at the Girvin gauge: ' + prof.map(function (s, i) { return '<b>' + NF(RC().at(s, 43) * 100, 0) + ' %</b> of a release at ' + 'ABC'.charAt(i); }).join(', ') + ' (any volume, ' + ERA_LABEL[era] + '). The map shows A; click the river for any other point.',
+      return { html: '<b>How far does the water go?</b> Still in the river at the Girvin gauge: ' + prof.map(function (s, i) { return '<b>' + NF(RC().at(s, 43) * 100, 0) + ' %</b> of a release at ' + 'ABC'.charAt(i); }).join(', ') + ' (mean of the volumes run, ' + ERA_LABEL[era] + '; one volume can differ by a point or two). The map shows A; click the river for any other point.',
         more: 'Share of a release still in the river, from each site:<table><tr class="muted"><td></td><td>released at A</td><td>at B</td><td>at C</td></tr>' + pl.map(function (q) {
           return '<tr><td>' + q.name + ' <span class="muted">(km ' + NF(RC().chInfo(q.ch).km, 0) + ')</span></td>' + cols.map(function (c, i) { return '<td>' + (q.ch < c ? NF(RC().at(prof[i], q.ch) * 100, 0) + ' %' : '–') + '</td>'; }).join('') + '</tr>'; }).join('') + '</table>' + noLead(lossList(80, era, I)),
         links: [mapLink(), chartLink(1, { run: runIdFor('A', era) })], map: show, ask: ['How far does the water go from site B?', 'Release 10 MGD at km 100', 'Compare sites A, B and C at 10 MGD'] };
@@ -4314,7 +4362,7 @@ window.PECOS_WQ = {
     var half = RC().crossing(sh, k, 0.5), real = { 80: 1, 69: 1, 44: 1 }[k];
     show = function () { api.whole(); api.paintRiver({ share: sh, origin: k, originText: 'release at ' + pointShort(k), title: 'share of the release still in the river' }); api.annotate(shareNotes(sh, k)); };
     show();
-    return { html: '<b>Release at ' + esc(pointShort(k)) + '</b>' + (mgd != null ? ' (' + fmtVol(mgd) + ')' : '') + ', ' + ERA_LABEL[era] + '. Still in the river: ' + keyShares(sh, k) + '.' +
+    return { html: '<b>Release at ' + esc(pointShort(k)) + '</b>' + (mgd != null ? ' (' + fmtVol(mgd) + ')' : '') + ', ' + ERA_LABEL[era] + '. Still in the river (mean of the volumes run): ' + keyShares(sh, k) + '.' +
         (mgd != null && k > 43 ? ' At Girvin that is <b>' + NF(RC().at(sh, 43) * mgd * MGD) + ' m³/s</b>.' : '') +
         (half ? ' Half is gone between km ' + NF(RC().chInfo(half.ch + 1).km, 0) + ' and ' + NF(half.km, 0) + '.' : ''),
       more: '<table><tr class="muted"><td></td><td>still in the river</td>' + (mgd != null ? '<td>flow added</td>' : '') + '</tr>' + placeRows(sh, k, mgd) + '</table>' + noLead(lossList(k, era, I)) + '<br>' +
@@ -4393,7 +4441,7 @@ window.PECOS_WQ = {
 
   /* ---- where the discharged water goes (the discharge route: 4.2 MGD at A, B or C): arrives, channel-bed seepage, evaporation, net to the aquifer. From the figures of the project (PECOS_AQUIFER.fate). ---- */
   function fateWords(t) {
-    return /\bwhere (?:does|do|will|would|did) (?:the |all |most of the |the rest of the |most of it |it )*(?:discharged |released |treated |injected |produced )?(?:water|discharge|release|rest|it|all of it)\b[^?]*\b(?:go|goes|end up|ends up|finish)\b|\bwhat happens to the (?:discharged|released|treated|injected|produced) water\b|\bfate of\b|\bwater budget\b|\bbed seepage\b|\bchannel[- ]bed\b|\bwhere does the rest (?:go|end up)\b|\bwhy (?:is|does) (?:so much |the )?(?:water )?(?:lost|disappear\w*)\b/.test(t);
+    return /\bwhere (?:does|do|will|would|did) (?:the |all |most of the |the rest of the |most of it |it )*(?:discharged |released |treated |injected |produced )?(?:water|discharge|release|rest|it|all of it)\b[^?]*\b(?:go|goes|end up|ends up|finish)\b|\bwhat happens to the (?:discharged|released|treated|injected|produced) water\b|\bfate of\b|\bwater budget\b|\bbed seepage\b|\bchannel[- ]bed\b|\bwhere does the rest (?:go|end up)\b|\bwhy (?:is|does) (?:so much |the )?(?:water )?(?:lost|disappear\w*)\b|\bwhere (?:is|are) (?:the water |it |the rest )?(?:being )?lost\b|\bwhere (?:is|are) (?:the )?(?:water )?loss\w*\b|\bwater (?:is )?(?:lost|losses)\b|\blos(?:e|es|ing) (?:the )?water\b|\bevapor\w*|\bhow much (?:of it |water )?(?:is |gets )?(?:lost|seeps)\b/.test(t);
   }
   function fateAnswer(p, api, I) {
     var C = root.PecosAquiferCard, D = root.PECOS_AQUIFER;
@@ -4539,7 +4587,7 @@ window.PECOS_WQ = {
       if (sh != null) out.push('On the lowest-flow days <b>' + (Math.abs(sh2 - sh) < 1 ? 'about ' + n0(sh) : n0(sh) + ' to ' + n0(sh2)) + ' %</b> of the river at Girvin would be this water, so the salinity there is share × treated + (1 − share) × the river’s own. ' + I('The river’s own salinity is not on this page.'));
       else if (hits.indexOf('crops') < 0) out.push(I('How salty the river becomes also needs the river’s own salinity, which is not on this page.'));
     }
-    if (hits.indexOf('crops') >= 0) out.push('The report itself says <b>boron</b> has to be removed before crop irrigation' + (hits.indexOf('salts') >= 0 ? '.' : '; polished water averaged <b>' + NF(a.boron.PDPW, 1) + ' mg/L</b>.'));
+    if (hits.indexOf('crops') >= 0) out.push('The report itself says <b>boron</b> has to be removed before crop irrigation' + (hits.indexOf('salts') >= 0 ? '.' : '; polished water averaged <b>' + NF(a.boron.PDPW, 1) + ' mg/L</b>. FAO 29 (Table 1) rates more than 3 mg/L of boron as a severe restriction for irrigation.'));
     if (hits.indexOf('eco') >= 0) out.push('Pilot toxicity tests: <b>' + W.wet.pdpw_ok + ' of ' + W.wet.pdpw_total + '</b> endpoints showed no toxicity in undiluted polished water (desalinated only: ' + W.wet.dpw_ok + ' of ' + W.wet.dpw_total + '); ' + W.drinking.met + ' of ' + W.drinking.compared + ' comparable drinking-water limits met.');
     var more = '<p><b>The treated water, as measured</b> (' + esc(W.source) + '; ' + W.samples.total + ' samples from ' + W.samples.pilots + ' pilots, ' + esc(W.samples.months) + ')</p><table><tr class="muted"><td>mg/L</td><td>raw</td><td>pre-treated</td><td>desalinated</td><td>polished</td></tr>' +
       ['tds', 'chloride', 'sodium', 'boron', 'ammonia'].map(function (k) { var x = a[k]; return '<tr><td>' + x.label + '</td><td>' + fm(x.PW) + '</td><td>' + fm(x.TPW) + '</td><td>' + fm(x.DPW) + '</td><td>' + fm(x.PDPW) + '</td></tr>'; }).join('') + '</table>' +
@@ -4557,7 +4605,7 @@ window.PECOS_WQ = {
       var p2 = {}; Object.keys(p).forEach(function (k) { p2[k] = p[k]; }); p2.scope = [];
       inner = answer(p2, api, state);
     }
-    var why = state && state.eq === false ? '' : '<details class="pe-why"><summary>Why this reply? (equations E1, E3, E5)</summary><p><b>E5</b>: what has been run, and what has not.</p>' + ledgerHtml() +
+    var why = state && state.eq === false ? '' : '<details class="pe-why"><summary>Why this reply?</summary><p><b>E5</b>: what has been run, and what has not.</p>' + ledgerHtml() +
       '<p><b>E1</b>: your words name ' + esc(say.join(' and ')) + '. No run holds that quantity, so “none of the known” takes the probability and no run is chosen. <b>E3</b>: saying that it was not run costs less than a wrong figure that looks like an answer, so the page says it and shows what the runs do say about the water.</p>' +
       '<p class="muted">The reading of the words is by phrases, and the table is written by hand: a proposed use, not a registered result.</p></details>';
     var wq = wqLines(hits, p, I), tail = wq.line;
@@ -4705,7 +4753,7 @@ window.PECOS_WQ = {
   function madeSteps(p, how, last) {                                                  // the line under a reply that says what made it
     var run = last && last.run && (last.action === 'answer' || last.action === 'assume') ? last.run : null;
     if (!run && how.eq === false && p.intent === 'release' && !p.missing.length && p.sites.length) run = findRun(p.sites, p.volume_mgd, p.period, p.era);
-    var from = p.intent === 'units' ? 'unit conversion, no run' : p.intent === 'where' || p.intent === 'landuse' ? 'input files of the model' : run ? 'finished run ' + dispId(run.id) : 'finished runs';
+    var from = p.intent === 'units' ? 'unit conversion, no run' : p.intent === 'where' || p.intent === 'landuse' ? 'input files of the model' : run ? 'finished run: ' + (Object.keys(run.mgd).length > 1 ? 'sites ' + Object.keys(run.mgd).join(', ') : 'site ' + Object.keys(run.mgd)[0]) + ', ' + run.total_mgd + ' MGD, ' + ERA_LABEL[run.era || 'recent'] : 'finished runs';
     var eq = how.eq === false ? 'off' : !last ? 'not needed' : last.action === 'answer' ? 'answered' : last.action === 'assume' ? 'answered on an assumption' : last.action === 'ask' ? 'asked you'
       : last.action === 'none' ? (last.bracket ? 'range of two runs' : 'no run matches') : 'declined';
     return ['Rules', from, 'Equations: ' + eq];
@@ -4764,7 +4812,7 @@ window.PECOS_WQ = {
       '<li><b>Equations</b> decide whether to answer, ask for what is missing, or say that no run matches. Off: it asks for anything missing and gives only an exact run.</li>' +
       '<li><b>Written sources (RAG)</b> look for passages close to your question: notes on these runs, forum findings, known errors and the PDF documents you add here or in the Ask page. They are shown under the answer; the figures of a reply never come from them.</li>' +
       '<li><b>AI wording</b> is a model on your computer (Ollama) that says the result in other words. It is not shown if it writes a number of its own. Nothing is sent to a server.</li></ul></details>' +
-      '<div class="pe-chips" id="peChips"></div>' +
+      '<details class="pe-exbox" id="peExBox" open><summary>Example questions</summary><div class="pe-chips" id="peChips"></div></details>' +
       '<div id="peVoiceBox" class="pe-voice" hidden></div>' +
       '<details class="pe-set"><summary>Voice and settings</summary><label class="pe-kap">κ = cost of asking ÷ cost of a wrong answer <output id="peKo">0.30</output><input type="range" id="peK" min="0.05" max="0.5" step="0.05" value="0.3" aria-label="kappa"></label><p class="muted" style="margin:6px 0 0;font-size:12.5px">Voice is optional and works on this computer: the audio is turned into text by a small speech model (Whisper) inside your browser and is never sent anywhere. Typed questions never leave the page either. <label>Voice language <select id="peVL" aria-label="Voice language"><option value="en">English</option><option value="es">Espa\u00f1ol</option></select></label> <label>Voice model <select id="peVM" aria-label="Voice model"><option value="tiny">Fast (tiny)</option><option value="base" selected>Better (base)</option><option value="small">Best for accents (small)</option></select></label></p></details></div>';
     var log = document.getElementById('peLog'), q = document.getElementById('peQ'), pend = null, lastVol = 10;
@@ -4798,7 +4846,7 @@ window.PECOS_WQ = {
       mInfo.textContent = 'Looking for the models on this computer…';
       B.models().then(function (r) {
         mSel.parentNode.hidden = !r.list.length;
-        if (!r.list.length) { mInfo.textContent = 'No local model found. Start Ollama and pull a model (see below)' + (/^https?:/.test(location.protocol) && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? '; Ollama must also allow this page: set OLLAMA_ORIGINS to ' + location.origin + ' and restart it.' : '.'); return; }
+        if (!r.list.length) { mBox.querySelector('.pe-sug').open = true; mInfo.textContent = 'No local model found. Start Ollama and pull a model (see below)' + (/^https?:/.test(location.protocol) && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? '; Ollama must also allow this page: set OLLAMA_ORIGINS to ' + location.origin + ' and restart it.' : '.'); return; }
         mSel.innerHTML = r.list.map(function (m) { return '<option value="' + esc(m.name) + '"' + (m.name === r.current ? ' selected' : '') + '>' + esc(m.name) + '</option>'; }).join('');
         var info = function () { var m = r.list.filter(function (x) { return x.name === mSel.value; })[0]; mInfo.textContent = [m.params, m.quant, m.gb + ' GB', 'version id ' + m.digest].filter(Boolean).join(' · ') + ' — ' + modelNote(m.name); };
         mSel.onchange = function () { B.use(mSel.value); info(); };
@@ -4809,9 +4857,10 @@ window.PECOS_WQ = {
     showModels();
     showDocs();
     function add(cls, html, isText) { var d = document.createElement('div'); d.className = 'pe-msg ' + cls; if (isText) d.textContent = html; else d.innerHTML = html; log.appendChild(d); log.scrollTop = log.scrollHeight; return d; }
-    function chips(list, into) { into.innerHTML = ''; list.forEach(function (x) { var b = document.createElement('button'); b.type = 'button'; b.textContent = x; b.onclick = function () { go(x); }; into.appendChild(b); }); }
+    function chips(list, into, ctx) { into.innerHTML = ''; list.forEach(function (x) { var b = document.createElement('button'); b.type = 'button'; b.textContent = x; b.onclick = function () { if (ctx) pend = ctx; go(x); }; into.appendChild(b); }); }
     function go(text) {
       text = String(text).trim(); if (!text) return;
+      var exBox = document.getElementById('peExBox'); if (exBox) exBox.open = false;
       add('me', looksSpanish(text) ? text + '  \u2192  ' + esToEn(text) : text, true); q.value = '';
       var p = parse(text), lone = /^(site\s*)?([abc])$/i.exec(text), vonly = /^\s*(\d+(?:\.\d+)?)\s*(mgd)?\s*$/i.exec(text), sonly = /^(all years|the dry year( 20\d\d)?|june to september)$/i.test(text.trim());
       if (pend && (lone || vonly || sonly || (p.intent === 'help' && (p.site || p.volume_mgd != null)))) {
@@ -4823,7 +4872,8 @@ window.PECOS_WQ = {
         if (p.period) m.period = p.period;
         if (p.era_said && p.era) m.era = p.era;
         p = parse(buildText(m));
-      }
+      } else if (vonly && vonly[2]) p = parse('release ' + text);
+      else if (lone && lone[1]) p = parse('release at ' + text);
       if (p.volume_mgd != null && p.units && p.units[1] === 'mgd') lastVol = p.volume_mgd;
       LAST = null;
       var how = { eq: HOW.eq, src: HOW.src, ai: HOW.ai }, a = answer(p, api, how); pend = a.keep ? { at: p.at && p.at.ch, site: p.site, sites: p.sites, volume_mgd: p.volume_mgd, period: p.assumed.some(function (a) { return /schedule/.test(a); }) ? null : p.period, era: p.era_said ? p.era : null, intent: ['compare', 'drydays', 'months', 'anywhere'].indexOf(p.intent) >= 0 ? p.intent : 'release', compare: p.compare } : null;
@@ -4844,7 +4894,7 @@ window.PECOS_WQ = {
         md.innerHTML = '<b>Made with</b> ' + madeSteps(p, how, LAST).map(function (s) { return '<span>' + esc(s) + '</span>'; }).join('') + '<span class="pe-made-src">RAG: off</span><span class="pe-made-ai">AI: off</span>';
         d.appendChild(md);
       }
-      if (a.ask && a.ask.length) { var c = document.createElement('div'); c.className = 'pe-chips'; d.appendChild(c); chips(a.ask, c); }
+      if (a.ask && a.ask.length) { var c = document.createElement('div'); c.className = 'pe-chips'; d.appendChild(c); chips(a.ask, c, a.keep ? pend : null); }
       var waits = a.keep || (LAST && (LAST.action === 'ask' || LAST.action === 'decline'));     // a question back to the person: a model would answer it by itself
       if (p.intent !== 'ask') addSourcesAndWording(d, text, forModel(a.html), waits && how.ai ? { eq: how.eq, src: how.src, ai: false, asked: true } : how);
       var prev = d.previousSibling; log.scrollTop = prev ? Math.max(0, prev.offsetTop - log.offsetTop - 6) : log.scrollHeight;       // the question stays on top, with the start of its answer below
@@ -5281,20 +5331,12 @@ window.PECOS_WQ = {
       '<p class="muted">For every pair of recent runs that differ in one word only, how far the figures of the reply move. A question is worth asking when the figures move. <b>Loss</b> is the cost of confusing the two runs (0 = same figures, 1 = a figure off by more than the tolerance below). The flow at Girvin is in proportion to the volume, so the volume matters for the flow but not for the shares.</p>' +
       '<div class="eq-scroll"><table><tr><th>word that differs</th><th>pairs of runs</th><th>share at Girvin moves by up to</th><th>share at the Rio Grande</th><th>flow at Girvin</th><th>largest loss</th><th>does it matter for the reply?</th></tr>' + sensRows + aq + '</table></div>' +
       '<div class="eq-h">2. Same requests, different ways of deciding</div>' +
-      '<p class="muted">A simulated person has one of the 28 runs in mind and says a random part of it (site, volume, schedule, years), 308 requests; 40 more ask for a combination that was never run. If the page asks, the person answers truthfully. Three versions of the page’s own rule are compared: the one it had this morning (a single verdict per run); one in which E1 sums over the words you matched, as E1 is written (a sum over the evidence); and the same with a loss that counts a wrong number instead of a wrong run. <b>Wrong figure</b>: a figure of the reply is off by more than 20 points of the release, or the flow by more than a factor 1.5. Cost J = κ per question + the loss of the reply (a decline costs 0.5). ' +
+      '<p class="muted">A simulated person has one of the 28 runs in mind and says a random part of it (site, volume, schedule, years), 308 requests; 40 more ask for a combination that was never run. If the page asks, the person answers truthfully. Three versions of the page’s own rule are compared: an earlier one (a single verdict per run); one in which E1 sums over the words you matched, as E1 is written (a sum over the evidence); and the same with a loss that counts a wrong number instead of a wrong run. <b>Wrong figure</b>: a figure of the reply is off by more than 20 points of the release, or the flow by more than a factor 1.5. Cost J = κ per question + the loss of the reply (a decline costs 0.5). ' +
       '<button type="button" class="eq-go" id="eqRun">Run the test</button> <span class="muted" id="eqSt"></span></p><div id="eqOut"></div>' +
-      '<div class="eq-h">3. The same decision, in the words of the expert study</div>' +
-      '<div class="eq-scroll"><table><tr><th>what the page does</th><th>equation</th><th>move of the group owner (57 replies coded)</th><th>cost rung</th></tr>' +
-      '<tr><td>Answers</td><td>E3, loss ≤ κ</td><td>EXP-* and RT-DOC: explains or points to the document (30 of 57 replies explain)</td><td>0, reading</td></tr>' +
-      '<tr><td>Answers and says what it assumed</td><td>E3 with loss in the figures</td><td>M-HEDGE (4), M-COND (4), EXP-PRECOND (4): a hedged answer with the condition</td><td>0, reading</td></tr>' +
-      '<tr><td>Asks one thing: the site, the volume or the schedule</td><td>E4</td><td>Q-QUANT (sizes and periods), Q-CLARIFY (what is meant): one request, one thing</td><td>3, answering one thing</td></tr>' +
-      '<tr><td>Says that no run matches and lists the runs that exist</td><td>E1, weight of “none”</td><td>EXP-LIMIT (11): says what the tool cannot say</td><td>0, reading</td></tr>' +
-      '<tr><td>Declines</td><td>E3</td><td>RT-DEFER and the abstention rules (R1)</td><td>none</td></tr></table></div>' +
-      '<p class="muted">The group owner answered directly in 72 % of 50 random answered threads and asked, alone or with a partial answer, in 26 %; he almost never asked in how-to, format, units or calibration questions (1 of 24). What best told his two behaviours apart was a judgement made after reading the reply, <b>J2: does the first message already hold what is needed to name an answer?</b> (answered 31 of 33 times when yes; asked or hedged 16 of 23 when no; 84 % of the 56 threads). Here that judgement is a number: the expected loss of the best reply compared with κ. <b>The correspondence is an argument, not a validation</b>: J2 was coded by hand, on a different problem, and the policy fitted to those threads has not been tested on others.</p>' +
-      '<div class="eq-h">4. How much of the space of requests the runs cover (E5)</div>' +
+      '<div class="eq-h">3. How much of the space of requests the runs cover (E5)</div>' +
       '<p class="muted">The recent runs, by site, volume (MGD) and schedule; a dot is a combination with no run. ' + cov.n + ' of ' + cov.total + ' combinations have a run. E5 says the weight of “no run matches” (γ in E1) should follow the share of requests that fall outside what is known. Here it stays at 0.5 because nobody knows which combinations people ask for; the page can only say which fall in a gap.</p>' +
       '<div class="eq-scroll"><table><tr><th></th>' + cov.vols.map(function (v) { return '<th>' + v + '</th>'; }).join('') + '</tr>' + covRows + '</table></div>' +
-      '<div class="eq-h">5. What has been run, and what a question is about</div>' +
+      '<div class="eq-h">4. What has been run, and what a question is about</div>' +
       '<p class="muted">Before it looks for a run, the page reads <b>which quantity</b> you ask about. A question about salts, crops or fish names something no run holds: E1 gives “none of the known” the probability, E3 says that it was not run instead of showing a flow as if it answered, and the table below (E5) is what the page knows about its own coverage. ' + sc.flagged + ' of ' + sc.n + ' questions of a hand-written bank about what was not run are recognised; before this check the page answered ' + sc.before + ' of them with a figure about something else, now it answers none that way. Of ' + sc.m + ' questions it can answer, ' + sc.false + ' were flagged by mistake' + (sc.falseList.length ? ' (' + esc(sc.falseList.join('; ')) + ')' : '') + '. The bank was written after seeing the failures: it tests the wording, not what people ask.</p>' +
       '<div class="eq-scroll"><table><tr><th>quantity</th><th>state</th><th>what exists</th><th>questions in the bank</th></tr>' + PC().core.ledger.map(function (l) { return '<tr><td>' + esc(l.label) + '</td><td><b>' + l.state + '</b></td><td style="text-align:left">' + esc(l.where) + '</td><td>' + (sc.perKind[l.k] || '') + '</td></tr>'; }).join('') + '</table></div>' +
       '<p class="muted">The last column is a rough guide to which missing run would answer the most questions (here: salts), counted on a bank we wrote, not on what people ask.</p>' +
@@ -5370,7 +5412,7 @@ window.PECOS_WQ = {
     '#pecosRoot .pe-proto{flex:1 1 380px;font-size:12.5px}#pecosRoot .pe-proto summary{cursor:pointer;list-style:none;background:var(--amber-bg);border:1px solid var(--amber);border-radius:9px;padding:5px 11px;color:var(--text)}' +
     '#pecosRoot .pe-proto summary::-webkit-details-marker{display:none}#pecosRoot .pe-proto summary u{color:var(--accent-text);white-space:nowrap}' +
     '#pecosRoot .pe-proto .pe-note{margin:6px 0 0}' +
-    '#pecosRoot .pe-split{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(360px,1fr);gap:16px;align-items:stretch;height:clamp(580px,calc(100vh - 150px),900px)}' +
+    '#pecosRoot .pe-split{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(360px,1fr);gap:16px;align-items:start}#pecosRoot .pe-left{height:clamp(580px,calc(100vh - 150px),900px)}#pecosRoot .pe-split>.pe-right{min-height:clamp(580px,calc(100vh - 150px),900px)}' +
     '#pecosRoot .pe-left,#pecosRoot .pe-right{display:flex;flex-direction:column;min-height:0;min-width:0}' +
     '#pecosRoot .pe-sites{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 6px}' +
     '#pecosRoot .pe-site{display:inline-flex;align-items:center;background:var(--surface-1);color:var(--text);border:1px solid var(--border);border-radius:999px;padding:3px 10px 3px 5px;font:inherit;font-size:12.5px;cursor:pointer;white-space:nowrap}' +
@@ -5394,7 +5436,7 @@ window.PECOS_WQ = {
     '#pecosRoot .pe-note{background:var(--amber-bg);border:1px solid var(--amber);border-radius:10px;padding:9px 12px;font-size:13.5px;margin:10px 0}' +
     '#peChat{display:flex;flex-direction:column;flex:1 1 auto;min-height:0}' +
     '#pecosRoot .pe-chat{display:flex;flex-direction:column;flex:1 1 auto;min-height:0;margin:0;padding:0}' +
-    '#pecosRoot .pe-log{flex:1 1 auto;min-height:140px;overflow-y:auto;margin:8px 0;display:flex;flex-direction:column;gap:6px;padding-right:2px}' +
+    '#pecosRoot .pe-exbox{margin-top:6px;font-size:12.5px}#pecosRoot .pe-exbox>summary{cursor:pointer;color:var(--muted)}#pecosRoot .pe-log{flex:1 1 320px;min-height:240px;overflow-y:auto;margin:8px 0;display:flex;flex-direction:column;gap:6px;padding-right:2px}' +
     '#pecosRoot .pe-msg{padding:7px 11px;border-radius:10px;font-size:13.5px;max-width:96%;line-height:1.45}' +
     '#pecosRoot .pe-msg.me{align-self:flex-end;background:var(--accent-bg);border:1px solid var(--accent)}' +
     '#pecosRoot .pe-msg.bot{align-self:flex-start;background:var(--surface-1);border:1px solid var(--border)}' +
@@ -5428,7 +5470,7 @@ window.PECOS_WQ = {
     '#pecosRoot .pe-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}' +
     '#pecosRoot .pe-chips button{background:var(--surface-1);color:var(--text);border:1px solid var(--border);border-radius:999px;padding:4px 11px;font:inherit;font-size:12.5px;cursor:pointer;text-align:left}' +
     '#pecosRoot .pe-chips button:hover{border-color:var(--accent)}' +
-    '@media (max-width:980px){#pecosRoot .pe-split{display:block;height:auto}#pecosRoot .pe-wrap{height:440px;flex:none}#pecosRoot .pe-right{margin-top:14px}#pecosRoot .pe-log{max-height:60vh}}' +
+    '@media (max-width:980px){#pecosRoot .pe-split{display:flex;flex-direction:column}#pecosRoot .pe-split>.pe-right{order:-1}#pecosRoot .pe-left{height:auto}#pecosRoot .pe-split>.pe-right{min-height:0}#pecosRoot .pe-wrap{height:440px;flex:none}#pecosRoot .pe-right{margin-bottom:14px}#pecosRoot .pe-log{max-height:60vh;flex:1 1 auto;min-height:140px}}' +
     '@media (max-width:640px){#pecosRoot .pe-wrap{height:400px}}';
 
   function build(rootEl) {
@@ -6045,7 +6087,10 @@ async function intake(fileArr){
   }
   CHAR = HDA.characterize(RAW);
   applySystem(0);
+  if(fileArr.length) showResults();
 }
+/* the person is taken to what was found, which starts with what the tool thinks the folder is */
+function showResults(){ const c = $("charCard"); (c && c.style.display !== "none" ? c : $("resultsCard")).scrollIntoView({behavior:"smooth", block:"start"}); }
 
 function belongsTo(dir, i){
   const sys = CHAR && CHAR.systems[i];
@@ -6144,7 +6189,7 @@ function loadDemo(key){
       FILENAMES.length + " synthetic files · " + demo.desc;
   buildFileBrowser();
   runChecks();
-  $("fileBrowserCard").scrollIntoView({behavior:"smooth", block:"start"});
+  showResults();
 }
 
 function buildDemoGallery(){
@@ -6411,6 +6456,7 @@ swat_plus: [
           "Enforce a minimum thickness (e.g. 5–10 m) on all active cells before running.", ATTR.swatplus,
           g, "^0\\.0(0+)?\\s"));
     }
+    if(FILES["gwflow.input"]==="") return;   /* an empty main input is reported by the empty-file check: no reassurance here */
     out.push(finding("ok","gwflow module detected — extra care", g,
       "gwflow issues concentrate at the SWAT+ complexity frontier (SW–GW exchange). If heads drift or the water balance leaks, check cell–LSU ordering and initial head cycling before touching K or Sy.",
       "", ATTR.swatplus, g, null));
@@ -6667,13 +6713,15 @@ generic: [
        name is looked up as a substring of the control text rather than as a whitespace-separated word. */
     const ctrlText = ctrl.map(n=>(FILES[n]||"").split(/\r?\n/).map(l=>(l.includes("|") ? l.split("|")[0] : l).toLowerCase()).join("\n")).join("\n");
     const MUST_READ = /\.(pcp|tmp|slr|hmd|wnd|wgn|sol|mgt|hru|sub|gw|rte|swq|chm|pnd|wus|bsn|dis|bas|upw|lpf|nwt|nam|mfn|pcg|oc|rch|riv|ghb|chd|drn|wel|sfr|evt|cli|con|sim|prt)$/i;
-    const bad = empt.filter(n=>MUST_READ.test(n) && ctrlText.includes(n));
-    /* measured: an empty time.sim made SWAT+ crash (floating divide by zero) and an empty .sol made SWAT2012 crash (end-of-file) */
-    const fatal = bad.some(n=>/^time\.sim$|^\d+\.sol$/.test(n));
+    /* gwflow.input is named by no control file: SWAT+ opens it when the gwflow module is on */
+    const bad = empt.filter(n=>n==="gwflow.input" || (MUST_READ.test(n) && ctrlText.includes(n)));
+    /* measured: an empty time.sim made SWAT+ crash (floating divide by zero), an empty .sol made SWAT2012 crash (end-of-file) and an empty
+       gwflow.input stopped SWAT+ while reading it (end-of-file, exit 24; rev. 61.0.2, a gwflow model that reads the intact file) */
+    const fatal = bad.some(n=>/^time\.sim$|^\d+\.sol$|^gwflow\.input$/.test(n));
     if(bad.length)
       out.push(finding(fatal?"error":"warning","Empty (0-byte) files that the model reads", bad.slice(0,8).join(", ")+(bad.length>8?" …":""),
-        "These files are named as inputs by the control files but contain nothing. An empty input file usually means an interrupted write by the GUI/editor and causes end-of-file crashes."
-          + (fatal ? " Checked by emptying time.sim in a working SWAT+ model and a .sol file in a working SWAT2012 model: both runs crashed." : ""),
+        "These are inputs that the model reads, but they contain nothing. An empty input file usually means an interrupted write by the GUI/editor and causes end-of-file crashes."
+          + (fatal ? " Checked by emptying each of these in a model and running it: time.sim and gwflow.input stop SWAT+, and a .sol file stops SWAT2012." : ""),
         "Re-write the affected inputs from the interface.", ATTR.doc));
   },
   function pathHygiene(out){
@@ -6831,15 +6879,14 @@ function renderFileCheckTable(){
   const el = $("fileCheckTable");
   let fw = $("fwSelect").value;
   if(fw==="auto") fw = detectFramework();
-  if(!fw){ el.innerHTML = '<span class="muted">Drop your files and the tool says what it found, then lists the checks that apply. Until then, the cards above show what each kind of model gets.</span>'; return; }
+  if(!fw){ el.innerHTML = '<span class="muted">Drop your files and the tool says what it found, then lists the checks that apply. Until then, the list below shows what each kind of model gets.</span>'; return; }
   const cov = COVERAGE_DATA[fw];
   let rows = (cov && cov.file_checks) || [];
   if(!rows.length && window.HDA && HDA.supported) rows = HDA.supported.forKey(fw);
   if(!rows.length){ el.innerHTML = '<span class="muted">No file checks documented for this framework yet.</span>'; return; }
-  el.innerHTML = `<table class="fchk-table"><tr><th>File</th><th>Category</th><th>What we look for</th></tr>` +
+  el.innerHTML = `<table class="fchk-table"><tr><th>File</th><th>What we look for</th></tr>` +
     rows.map(r=>`<tr>
         <td class="fchk-file">${esc(r.file)}</td>
-        <td class="fchk-cat">${esc(r.cat)}</td>
         <td>${esc(r.checks)}</td>
       </tr>`).join("") + `</table>`;
 }
@@ -7066,6 +7113,16 @@ function threadLinks(h){
    signatures only apply when the text reads like an error, so an ordinary question is not matched by a stray word. */
 const ERRORISH = /error|fail|crash|stop|exception|terminat|forrtl|severe|cannot|could not|not found|missing|invalid|abort|hang|stuck|exit code|violation|converge|discrepancy|keyerror|peewee|does not|not in\b|\bnan\b|unknown|required block|unsupported|no active|already|day 1|period 1/i;
 /* the most specific signature first: the specific ones were added after the general ones */
+/* the numbers that name an error: "severe (24)", "error 65", "exit code 157" */
+function errorCodes(txt){ return [...String(txt||'').matchAll(/(?:severe|exit code|error(?: code)?)\s*[:#]?\s*\(?\s*(\d{1,4})\b\)?/gi)].map(m=>m[1]); }
+/* the one reference answer that is not in the forum findings: published ratings, quoted with their source */
+function guideHtml(q){
+  if(!(/\b(nse|nash)\b/i.test(q) && /\b(accept\w*|good|satisfactory|value|threshold|considered|enough|rating\w*|range)\b/i.test(q))) return '';
+  return '<div class="rag-gen guide"><div class="lbl">Published guideline · streamflow, monthly time step, watershed scale</div>'
+    + '<b>NSE</b> over 0.75: very good · over 0.65 to 0.75: good · over 0.50 to 0.65: satisfactory · 0.50 or less: unsatisfactory.<br>'
+    + 'Read it together with PBIAS (within ±25 % to be satisfactory for flow) and RSR (0.70 or less).'
+    + '<div class="rag-cite" style="margin-top:8px;"><a href="https://swat.tamu.edu/media/1312/moriasimodeleval.pdf" target="_blank" rel="noopener">Moriasi et al. (2007), Transactions of the ASABE 50(3): 885–900, Table 4</a>. Moriasi et al. (2015) later revised these ratings: check which one your reviewers expect.</div></div>';
+}
 function knownErrorHits(txt){ return ERRORISH.test(txt) ? SIGNATURES.filter(s=>s.re.test(txt)).reverse() : []; }
 /* For the semantic search, a long pasted log is reduced to the line that carries the error. */
 function queryLine(q){
@@ -7295,6 +7352,8 @@ const EXPERT_CFG = (window.HDA && HDA.expertConfig) ? HDA.expertConfig(location.
     kw.hidden = !eq.checked; ko.textContent = EXPERT_CFG.kappa.toFixed(2);
     let srcOn = []; try{ srcOn = [SRC.community && 'forum findings', SRC.signatures && 'known errors', SRC.docs && 'your documents'].filter(Boolean); }catch(_){ srcOn = ['forum findings', 'known errors', 'your documents']; }
     mode.textContent = 'Now: rules; ' + (srcOn.length ? 'search of ' + srcOn.join(', ') : 'no sources on') + '; ' + (eq.checked ? 'equations decide whether to answer; ' : 'no equations; ') + (ai.checked ? (ollamaModel ? 'the AI (' + ollamaModel + ') writes the text.' : 'no local AI found on this computer, so you get the closest passages.') : 'AI off, you get the closest passages.');
+    const get = document.querySelector('#howBox .how-get'), got = document.querySelector('#howBox .how-ai-st');
+    if(get) get.hidden = !!ollamaModel; if(got) got.textContent = ollamaModel ? '(' + ollamaModel + ')' : '(no model found)';
     try{ localStorage.setItem('hdaModes', JSON.stringify({ ai: ai.checked, eq: eq.checked, k: EXPERT_CFG.kappa })); }catch(_){}
   };
   ai.onchange = eq.onchange = k.oninput = upd; upd(); window.HDA_modeRefresh = upd;
@@ -7394,12 +7453,12 @@ function renderEnvStatus(building){
   } else if(ollamaModel){
     lines.push(`<div><i class="ti ti-info-circle" aria-hidden="true"></i> Using manually set model <b>${esc(ollamaModel)}</b> — could not confirm it's reachable yet. If generation fails when you ask, see the CORS note below.</div>`);
   } else {
+    const hosted = /^https?:/.test(location.protocol) && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
     lines.push(`<div><i class="ti ti-info-circle" aria-hidden="true"></i> No local model detected — you still get cited passages.
-      <b>If Ollama is running</b>, this is almost always a CORS setting, not a missing install: browsers block a
-      page opened as a file from talking to Ollama unless it explicitly allows it. Fix: set the environment
-      variable <code>OLLAMA_ORIGINS=*</code> (PowerShell: <code>$env:OLLAMA_ORIGINS="*"</code> before
-      <code>ollama serve</code>; if Ollama runs as a background app, set it as a <i>system</i> environment
-      variable and restart Ollama), then click Retry below.</div>`);
+      <b>Not installed?</b> <a href="https://ollama.com/download" target="_blank" rel="noopener">Download Ollama</a>, then run <code>ollama pull qwen2.5:7b</code>.
+      <b>Already running?</b> ` + (hosted
+        ? `Ollama only answers pages it has been told to accept: set the environment variable <code>OLLAMA_ORIGINS</code> to <code>${esc(location.origin)}</code>, quit Ollama and start it again, then click Retry below.</div>`
+        : `A page opened as a file may be blocked by Ollama. Fix: set the environment variable <code>OLLAMA_ORIGINS=*</code> (PowerShell: <code>$env:OLLAMA_ORIGINS="*"</code> before <code>ollama serve</code>; if Ollama runs as a background app, set it as a <i>system</i> environment variable and restart Ollama), then click Retry below. It lets any web page use your Ollama, so remove it when you are done.</div>`));
   }
   const kb = window.__COMMUNITY_KB__ || {};
   lines.push(`<div><i class="ti ti-database" aria-hidden="true"></i> Community knowledge base: `
@@ -7702,7 +7761,10 @@ $('ragAskBtn').onclick = async ()=>{
     }
   }
   const hits = knownErrorHits(q);
-  const knownHtml = renderKnownErrors(hits);
+  const guide = guideHtml(q);
+  const knownHtml = renderKnownErrors(hits) + guide;
+  const codes = errorCodes(q);
+  const sigPool = () => codes.length ? SIG_CHUNKS.filter(c=>{ const own = errorCodes(c.title); return !own.length || own.some(x=>codes.includes(x)); }) : SIG_CHUNKS;
   el.innerHTML = knownHtml + '<span class="muted">Searching…</span>';
   let qv;
   try{
@@ -7725,7 +7787,7 @@ $('ragAskBtn').onclick = async ()=>{
   const communityRanked = rankPool(COMMUNITY_CHUNKS);   // full ranking, kept for the coverage panel
   const pick = f => {
     const sel = [...(f.docs ? topPool(CHUNKS, 3) : []), ...(f.community ? communityRanked.slice(0, 3) : []),
-                 ...(f.docs ? topPool(USER_CHUNKS, 2) : []), ...(f.signatures ? topPool(SIG_CHUNKS, 2) : [])];
+                 ...(f.docs ? topPool(USER_CHUNKS, 2) : []), ...(f.signatures ? topPool(sigPool(), 2) : [])];
     sel.sort((a,b)=>b.s-a.s);
     return { selected: sel, ranked: sel.slice(0, 6) };
   };
@@ -7767,11 +7829,16 @@ $('ragAskBtn').onclick = async ()=>{
       : '';
   }
   if(!answerBlock){
-    const top = (EQ && EQ.answer && EQ.topItems.length) ? EQ.topItems[0] : ranked[0];
+    /* under a known-error card or a published guideline, another known error is a different problem: it is not offered */
+    const answered = hits.length > 0 || !!guide;
+    const order = (EQ && EQ.answer && EQ.topItems.length) ? [...EQ.topItems, ...ranked] : ranked;
+    const top = answered ? order.find(r => srcOf(r.c) !== 'signatures' && r.s >= GROWTH_THRESHOLD) : order[0];
     const eqDecl = (EQ && !EQ.answer) ? `<div class="expert-card"><b>The equations decline to name a reading.</b> The largest probability is ${(EQ.pmax*100).toFixed(0)} %, below the ${(EQ.thr*100).toFixed(0)} % that κ = ${EQ.kappa.toFixed(2)} requires. The closest passage is shown as a lead.</div>` : '';
-    answerBlock = eqDecl + `<div class="rag-gen"><div class="lbl">Closest match</div>${esc(top.c.text.length > 700 ? top.c.text.slice(0, 700) + '…' : top.c.text)}`
+    const far = !top || top.s < GROWTH_THRESHOLD;
+    answerBlock = far ? eqDecl + (answered ? '' : `<div class="rag-gen"><div class="lbl">Nothing close enough</div>The search found no passage that is close to this question, so none is offered as an answer. What you can do: paste the exact error message, add the manual of your model as a PDF (Advanced settings), or draft a post for the community below. What it did look at is under "See evidence".</div>`)
+      : eqDecl + `<div class="rag-gen"><div class="lbl">${answered ? 'Also in the sources (not an answer)' : 'Closest match'}</div>${esc(top.c.text.length > 700 ? top.c.text.slice(0, 700) + '…' : top.c.text)}`
       + `<div class="rag-cite" style="margin-top:8px;"><i class="ti ${srcIcon(top.c)}" aria-hidden="true"></i> ${citeLine(top, 0)}</div></div>`
-      + `<p class="muted" style="font-size:12px;margin:4px 0 6px;">This is the closest passage, not a written answer. ${EXPERT_CFG.llm === 'off' ? 'The written answer is switched off (see the switch above the question).' : 'A written answer needs a local model (see Advanced settings).'}</p>`;
+      + (answered ? '' : `<p class="muted" style="font-size:12px;margin:4px 0 6px;">This is the closest passage, not a written answer. ${EXPERT_CFG.llm === 'off' ? 'The written answer is switched off (see the switch above the question).' : 'A written answer needs a local model (see Advanced settings).'}</p>`);
   }
 
   const evi = evidenceLevel(q, ranked, communityRanked, frontier);
@@ -7797,8 +7864,8 @@ $('ragAskBtn').onclick = async ()=>{
   const stuck = !hits.length || ['low','none','judg'].includes(evi.level);
   const noteShow = (EXPERT_CFG.lab && EXPERT_CFG.notes && !bypassed) ? (EXPERT_CFG.policy ? gateNote : (noteHits[0] || null)) : null;
   const usedAI = answerBlock.indexOf('Answer · written on this computer') >= 0;
-  const howMade = `<div class="how-made"><b>How this answer was made</b> · ${hits.length ? 'known-error rules matched ' + hits.length + ' · ' : ''}search of ${ranked.length} passages · ${usedAI ? 'a local AI (' + esc(ollamaModel) + ') wrote the text' : (EXPERT_CFG.llm === 'off' ? 'AI off: closest passage shown' : ollamaModel && EQ && !EQ.answer ? 'the equations declined, so no AI text: closest passage shown' : ollamaModel ? 'the local AI gave no text: closest passage shown' : 'no local AI found: closest passage shown')} · ${EQ ? 'equations on (κ = ' + EQ.kappa.toFixed(2) + ')' : 'equations off'} · <a href="https://github.com/dauresy/check/blob/main/docs/HOW_ANSWERS_ARE_MADE.md" target="_blank" rel="noopener">what these mean</a></div>`;
-  el.innerHTML = `<div class="ans-primary">${howMade}${bypassed ? '<div class="expert-card"><b>Not an answer.</b> The tool did not have enough to name a cause. These are the closest passages, shown because you asked; read them as leads.</div>' : ''}${noteShow ? HDA.expertNoteCardHTML(noteShow) : ''}${knownHtml}${hits.length ? '<p class="also-lbl">Also found in the documents and forum findings:</p>' : ''}${answerBlock}${EQflag ? '<p class="muted">Check: the written text cites a passage the equations did not select.</p>' : ''}${EQ ? HDA.eqTab1.html(EQ) : ''}${bypassed ? '' : confidenceSimple(evi)}`
+  const howMade = `<div class="how-made"><b>How this answer was made</b> · ${hits.length ? 'known-error rules matched ' + hits.length + ' · ' : ''}search of ${ranked.length} passages · ${usedAI ? 'a local AI (' + esc(ollamaModel) + ') wrote the text' : (EXPERT_CFG.llm === 'off' ? 'AI off: closest passage shown' : ollamaModel && EQ && !EQ.answer ? 'the equations declined, so no AI text: closest passage shown' : ollamaModel ? 'the local AI gave no text: closest passage shown' : (hits.length || guide) ? 'no local AI used' : 'no local AI found: closest passage shown')} · ${EQ ? 'equations on (κ = ' + EQ.kappa.toFixed(2) + ')' : 'equations off'} · <a href="https://github.com/dauresy/check/blob/main/docs/HOW_ANSWERS_ARE_MADE.md" target="_blank" rel="noopener">what these mean</a></div>`;
+  el.innerHTML = `<div class="ans-primary">${howMade}${bypassed ? '<div class="expert-card"><b>Not an answer.</b> The tool did not have enough to name a cause. These are the closest passages, shown because you asked; read them as leads.</div>' : ''}${noteShow ? HDA.expertNoteCardHTML(noteShow) : ''}${knownHtml}${hits.length && usedAI ? '<p class="also-lbl">Also found in the documents and forum findings:</p>' : ''}${answerBlock}${EQflag ? '<p class="muted">Check: the written text cites a passage the equations did not select.</p>' : ''}${EQ ? HDA.eqTab1.html(EQ) : ''}${bypassed || ((hits.length || guide) && !usedAI) ? '' : confidenceSimple(evi)}`
     + `<div class="ans-actions"><button type="button" class="action" id="evBtn">See evidence</button> <button type="button" class="action" id="advBtn">Advanced settings</button>`
     + (stuck ? ` <button type="button" class="action" id="stuckBtn">Still stuck? Draft a post</button>` : '') + `</div></div>`
     + `<div id="evPanel" class="ev-panel" hidden>${html}</div>`;
@@ -7823,7 +7890,7 @@ $('ragAskBtn').onclick = async ()=>{
     toggleBtn.textContent = toggleBtn.textContent.replace(showing?'▴':'▾', showing?'▾':'▴');
   };
 
-  renderGrowthLoop(bestScore, q);
+  if(!hits.length && !guide) renderGrowthLoop(bestScore, q);
 };
 
 /* Full transparency on the community-knowledge routing: every coded category is scored against
@@ -8115,7 +8182,7 @@ function renderEvidence(e){
 const HERO_EXAMPLES = [
   'forrtl: severe (24): end-of-file during read, unit 30020',
   'ERROR REPORT: 1. Model does not have any active nodes.',
-  'What are the steps to couple a SWAT+ model with MODFLOW?',
+  'Why does my MODFLOW solver not converge?',
   'What NSE value is considered acceptable for monthly streamflow calibration?'
 ];
 const CONF = {

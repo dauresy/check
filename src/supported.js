@@ -18,7 +18,7 @@
       no: 'gwflow beyond the basic files, calibration, decision tables.' },
     { key: 'swat_mf', name: 'SWAT-MODFLOW', sub: 'SWAT2012 coupled with MODFLOW', level: 'rules', lab: 'Rule set (4 groups)',
       look: 'Recognised as the coupling, with the link file and the MODFLOW version it points to.',
-      checks: ['modflow.mfn: low Fortran unit numbers (under 5000) that can stop the run', 'Stress periods (.dis) against the SWAT simulation period', 'Files named in the name file that are missing', 'swatmf_link.txt present'],
+      checks: ['modflow.mfn: low Fortran unit numbers (under 200) that can stop the run', 'Stress periods (.dis) against the SWAT simulation period', 'Files named in the name file that are missing', 'swatmf_link.txt present'],
       no: 'The exchange itself (recharge, river exchange), convergence, calibration.' },
     { key: 'swat_plus', name: 'SWAT+MODFLOW', sub: 'MODFLOW-NWT or older, MODFLOW 6, MF6SWATP', level: 'some', lab: 'SWAT+ side only',
       look: 'Recognised as one of three couplings (NWT/legacy, MODFLOW 6 API, MF6SWATP).',
@@ -42,7 +42,7 @@
       no: 'The exchange between APEX and MODFLOW beyond the link file.' }
   ];
 
-  var GENERIC = 'Every model also gets two generic checks: empty files and path hygiene (very long paths, spaces).';
+  var GENERIC = 'Every model also gets two generic checks: empty files that the model reads, and names with accents, double spaces, commas or semicolons.';
   var CAVEAT = 'How deep this is, honestly: in blind tests on models we broke on purpose, the cause was named for 5 of 98 faults (95 % interval 2 to 11 %), and the checks stayed quiet on working models. A clean report does not mean the model is fine. Text files are read in your browser; nothing is uploaded.';
 
   HDA.supported = {

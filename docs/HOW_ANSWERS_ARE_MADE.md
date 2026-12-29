@@ -48,6 +48,8 @@ Optional and experimental. Instead of always showing the closest passage, equati
 
 A language model that runs on your computer, through [Ollama](https://ollama.com), writes a short answer using only the selected passages and cites them as [1], [2]. Nothing is sent to a server. Without a local model, or with this switched off, you get the closest passage as it is.
 
+To use it: [download Ollama](https://ollama.com/download) and run `ollama pull qwen2.5:7b`. On the published page Ollama must also be told to accept it: set the environment variable `OLLAMA_ORIGINS` to `https://dauresy.github.io`, quit Ollama and start it again. By default Ollama only accepts pages from your own computer.
+
 **Limit.** A small model can word an answer badly or go beyond the passages. Read the cited passages. When the equations are on, they decide whether the page answers; the text is not allowed to change that decision, and a check flags a citation to a passage that was not selected.
 
 ## 5. Finished runs (the Pecos example)
