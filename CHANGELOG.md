@@ -8,6 +8,7 @@ Notable changes, newest first. Test results are in `docs/`; the dated record is 
 * **Ask or paste an error:** matches a pasted error message to known errors with documented causes, and answers questions from community findings and any PDFs you add, showing how much evidence stands behind the answer. A local model (Ollama) is optional.
 * **Example: Pecos:** a model on a map, with answers read from finished runs, "Not run" when no run holds the answer, and a test of whether the equations help.
 * **Known errors answer alone:** when a pasted error matches, its card is shown with no AI text and no match-strength label beside it.
+* **Pecos page tidied:** the charts and tests below the map are folded; an answer in the chat opens the chart it is about.
 * **Feedback mode** (`?study=1`): optional and off by default; nothing is sent anywhere.
 * **Fixed, December 2026:** the Pecos numbers were recomputed after correcting a program fault that removed channel-bed seepage from the river without giving it to the aquifer.
 * **Tested:** two blind rounds, cause named for 5 of 98 faults (95% interval 2 to 11%), 0 of 20 false alarms on harmless edits. The question-answering part has not been benchmarked.

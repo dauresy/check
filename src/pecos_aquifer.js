@@ -221,11 +221,11 @@
   root.PecosAquiferCard = {
     facts: facts, spec: spec, routes: routes, zoneName: ZN, zoneColor: ZC, fate: function (k) { return AQ().fate.sites[k]; },
     mount: function (host) { if (!AQ() || !host) return; build(host); },
-    focus: function (n, o) {
+    focus: function (n, o, quiet) {
       if (!built) return; o = o || {};
       if (o.site && o.site !== SITE) { SITE = o.site; var s = document.getElementById('aqSite'); if (s) { s.value = SITE; s.onchange(); } }
       var sec = document.getElementById('aqS' + n);
-      if (sec) { sec.scrollIntoView({ behavior: 'smooth', block: 'start' }); sec.classList.add('aq-hot'); setTimeout(function () { sec.classList.remove('aq-hot'); }, 1800); }
+      if (sec && !quiet) { if (root.PecosFold) root.PecosFold.open(sec.querySelector('details')); sec.scrollIntoView({ behavior: 'smooth', block: 'start' }); sec.classList.add('aq-hot'); setTimeout(function () { sec.classList.remove('aq-hot'); }, 1800); }
     }
   };
 })(typeof window !== 'undefined' ? window : this);

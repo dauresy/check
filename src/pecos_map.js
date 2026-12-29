@@ -99,6 +99,54 @@
     '@media (max-width:980px){#pecosRoot .pe-split{display:flex;flex-direction:column}#pecosRoot .pe-split>.pe-right{order:-1}#pecosRoot .pe-left{height:auto}#pecosRoot .pe-split>.pe-right{min-height:0}#pecosRoot .pe-wrap{height:440px;flex:none}#pecosRoot .pe-right{margin-bottom:14px}#pecosRoot .pe-log{max-height:60vh;flex:1 1 auto;min-height:140px}}' +
     '@media (max-width:640px){#pecosRoot .pe-wrap{height:400px}}';
 
+  /* Everything under the map and the chat is folded: each card shows its title, and in the two chart cards each chart shows its
+     title. An answer opens the chart it is about and closes what the previous answer had opened; what the person opened stays. */
+  function fold(box, head, hint) {
+    var det = document.createElement('details'), sum = document.createElement('summary');
+    det.className = 'pe-fold'; sum.appendChild(head);
+    if (hint) { var h = document.createElement('span'); h.className = 'pe-hint'; h.textContent = hint; sum.appendChild(h); }
+    det.appendChild(sum);
+    while (box.firstChild) det.appendChild(box.firstChild);
+    box.appendChild(det);
+    sum.addEventListener('click', function () { det.removeAttribute('data-auto'); });
+  }
+  function foldAll() {
+    if (!document.getElementById('peFoldCss')) {
+      var st = document.createElement('style'); st.id = 'peFoldCss';
+      var cards = ['#peEffects', '#peAquifer', '#peEq', '#peCutB'];
+      st.textContent = cards.map(function (c) { return c + ' details.pe-fold'; }).join(',') + '{margin:0;font-size:inherit}' +
+        cards.map(function (c) { return c + ' details.pe-fold>summary'; }).join(',') + '{cursor:pointer;color:var(--text);padding:4px 0}' +
+        cards.map(function (c) { return c + ' summary h2'; }).join(',') + '{display:inline;margin:0}' +
+        '#peEffects summary .ef-h,#peAquifer summary .aq-h{display:inline;margin:0}' +
+        '#peEffects .ef-two,#peAquifer .aq-two{display:block}' +
+        '.pe-hint{display:block;margin:2px 0 0 18px;font-size:12.5px;color:var(--muted)}' +
+        '.ef-sec details.pe-fold[data-auto]>summary::after,.aq-sec details.pe-fold[data-auto]>summary::after{content:"opened for your question";margin-left:10px;font-size:12px;color:var(--accent-text)}';
+      document.head.appendChild(st);
+    }
+    [['peEffects', 'Charts 1\u20135: how much of a release stays in the river, flow curves, months, the observed river'],
+     ['peAquifer', 'Charts 6\u201311: the water table if pumping stops, irrigation, where the discharged water goes'],
+     ['peEq', 'The same simulated questions answered in several ways'],
+     ['peCutB', 'A case where the cause of each fault is known']].forEach(function (c) {
+      var box = document.getElementById(c[0]), head = box && box.querySelector(':scope > h2');
+      if (head) fold(box, head, c[1]);
+    });
+    [].forEach.call(document.querySelectorAll('#peEffects .ef-sec, #peAquifer .aq-sec'), function (box) {
+      var head = box.querySelector(':scope > .ef-h, :scope > .aq-h'); if (!head) return;
+      var up = head.querySelector('button'); if (up) box.appendChild(up);
+      fold(box, head);
+    });
+  }
+  root.PecosFold = {
+    open: function (node) { for (; node; node = node.parentElement) if (node.tagName === 'DETAILS') node.open = true; },
+    show: function (ids) {                                                       // sections an answer points to
+      [].forEach.call(document.querySelectorAll('details.pe-fold[data-auto]'), function (det) { det.open = false; det.removeAttribute('data-auto'); });
+      ids.forEach(function (id) {
+        var box = document.getElementById(id), node = box && box.querySelector('details.pe-fold');
+        for (; node; node = node.parentElement) if (node.tagName === 'DETAILS' && !node.open) { node.open = true; node.setAttribute('data-auto', ''); }
+      });
+    }
+  };
+
   function build(rootEl) {
     var D = root.PECOS_EXAMPLE;
     var st = el('style'); st.textContent = CSS; document.head.appendChild(st);
@@ -118,7 +166,8 @@
       '<div class="pe-zoom"><button type="button" id="peIn" aria-label="Zoom in">+</button><button type="button" id="peOut" aria-label="Zoom out">−</button></div></div>' +
       '<div class="pe-leg" id="peLeg"></div><div class="pe-info" id="peInfo" aria-live="polite"></div></div>' +
       '<div class="pe-right"><div id="peChat"></div></div></div>' +
-      '<p class="muted" style="margin:10px 2px 0;font-size:12px"><b>Data.</b> River, sites and subbasins (the 309 of the model): the input files of the Pecos SWAT+ model. Sources, as the project lists them on the Model Info page of the TxPWC dashboard: terrain from the USGS 3D Elevation Program (3DEP), resampled to 30 m; land use from the USDA NASS Cropland Data Layer 2018, reclassified by the model; soil from USDA NRCS gSSURGO (FY2026); weather from NOAA NCEI stations, gaps filled with gridMET. The land-use and soil rasters of the model agree with those two files in about 95 % of the cells compared. Flows: USGS gauges 08412500 (Orla), 08437710 (Grandfalls), 08446500 (Girvin), 08447000 (Sheffield) and 08407500 (Pecos River at Red Bluff, the release of the dam). Satellite image, if you switch it on: USGS The National Map. The layers are drawn at 1 km from 30 m rasters; the numbers of a subbasin use a 120 m grid. The water table, stop-pumping and irrigation results come from runs of the model with groundwater pumping on (the project’s pumping file, 912 Mm³ per year, mostly New Mexico; the Roswell runs use a file with new pumping in New Mexico, 638 Mm³ per year): they are model results, not measurements of wells.</p></div>' +
+      '<details style="margin:10px 2px 0;font-size:12px"><summary class="muted" style="cursor:pointer">Data sources</summary><p class="muted" style="margin:6px 0 0"><b>Data.</b> River, sites and subbasins (the 309 of the model): the input files of the Pecos SWAT+ model. Sources, as the project lists them on the Model Info page of the TxPWC dashboard: terrain from the USGS 3D Elevation Program (3DEP), resampled to 30 m; land use from the USDA NASS Cropland Data Layer 2018, reclassified by the model; soil from USDA NRCS gSSURGO (FY2026); weather from NOAA NCEI stations, gaps filled with gridMET. The land-use and soil rasters of the model agree with those two files in about 95 % of the cells compared. Flows: USGS gauges 08412500 (Orla), 08437710 (Grandfalls), 08446500 (Girvin), 08447000 (Sheffield) and 08407500 (Pecos River at Red Bluff, the release of the dam). Satellite image, if you switch it on: USGS The National Map. The layers are drawn at 1 km from 30 m rasters; the numbers of a subbasin use a 120 m grid. The water table, stop-pumping and irrigation results come from runs of the model with groundwater pumping on (the project’s pumping file, 912 Mm³ per year, mostly New Mexico; the Roswell runs use a file with new pumping in New Mexico, 638 Mm³ per year): they are model results, not measurements of wells.</p></details></div>' +
+      '<p class="muted" style="margin:14px 2px 0;font-size:13px">More detail is folded below. A question opens the chart it is about.</p>' +
       '<div class="card" id="peEffects" style="margin-top:14px"></div>' +
       '<div class="card" id="peAquifer" style="margin-top:14px"></div>' +
       '<div class="card" id="peEq" style="margin-top:14px"></div>' +
@@ -200,6 +249,7 @@
     if (root.PecosAquiferCard) root.PecosAquiferCard.mount(document.getElementById('peAquifer'));
     if (root.PecosEqTest) root.PecosEqTest.mount(document.getElementById('peEq'));
     if (root.PecosCutB) root.PecosCutB.mount(document.getElementById('peCutB'));
+    foldAll();
     new (root.ResizeObserver || function () { return { observe: function () {} }; })(function () { size(); if (S.touched) draw(); else fit(false); }).observe(S.cv);
     if (root.MutationObserver) new MutationObserver(function () { draw(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });   // the map follows the page theme
     size(); fit(false); info();

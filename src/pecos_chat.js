@@ -1213,6 +1213,11 @@
       LAST = null;
       var how = { eq: HOW.eq, src: HOW.src, ai: HOW.ai }, a = answer(p, api, how); pend = a.keep ? { at: p.at && p.at.ch, site: p.site, sites: p.sites, volume_mgd: p.volume_mgd, period: p.assumed.some(function (a) { return /schedule/.test(a); }) ? null : p.period, era: p.era_said ? p.era : null, intent: ['compare', 'drydays', 'months', 'anywhere'].indexOf(p.intent) >= 0 ? p.intent : 'release', compare: p.compare } : null;
       var d = add('bot', a.html), act = a.map;
+      var charts = (a.links || []).filter(function (l) { return l.k !== 'map'; });
+      if (root.PecosFold) {                                                          // open the chart this answer is about, without leaving the chat
+        root.PecosFold.show(charts.map(function (l) { return (l.n >= 6 ? 'aqS' : 'efS') + l.n; }));
+        charts.slice().reverse().forEach(function (l) { var card = l.n >= 6 ? root.PecosAquiferCard : root.PecosEffects; if (card) card.focus(l.n, l, true); });
+      }
       if (a.links && a.links.length) {
         var lr = document.createElement('div'); lr.className = 'pe-links';
         a.links.forEach(function (l) {

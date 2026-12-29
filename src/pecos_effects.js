@@ -166,9 +166,9 @@
     return out.join(' · ');
   }
   function eraNote(era) {
-    if (era === 'recent') return '<div class="pe-note"><b>Years 2022–2025: a very low river.</b> The release starts on 1 January 2022 (the model ran from 2019 to settle). The gauges recorded little flow in these years (median flow, m³/s — ' + esc(observedNote('recent')) + '), ' +
-      'and the model’s own flows are far above them, so <b>read the changes in m³/s, not the model’s flows</b>. View 5 does not use the model’s flows: it adds the run’s change to the observed river day by day. ' +
-      'The release of Red Bluff dam is the flow of the USGS gauge 08407500 (Pecos River at Red Bluff), the same one the model uses up to 2020, extended to 2025. All the runs of these years have groundwater pumping on (912 Mm³ per year, mostly New Mexico), as the project now runs the model.</div>';
+    if (era === 'recent') return '<div class="pe-note"><b>Years 2022–2025: a very low river, so read the changes in m³/s, not the model’s flows.</b><details><summary>About these years</summary>The release starts on 1 January 2022 (the model ran from 2019 to settle). The gauges recorded little flow in these years (median flow, m³/s — ' + esc(observedNote('recent')) + '), ' +
+      'and the model’s own flows are far above them. View 5 does not use the model’s flows: it adds the run’s change to the observed river day by day. ' +
+      'The release of Red Bluff dam is the flow of the USGS gauge 08407500 (Pecos River at Red Bluff), the same one the model uses up to 2020, extended to 2025. All the runs of these years have groundwater pumping on (912 Mm³ per year, mostly New Mexico), as the project now runs the model.</details></div>';
     return '<div class="pe-note"><b>Read changes in m³/s, not in percent.</b> The model’s own flows are higher than the gauges’ in these years (median flow, m³/s — ' + esc(observedNote('early')) + '; Grandfalls and Sheffield gauges: 2007–2009 only). ' +
       'A percentage of the model’s flow would understate the effect on the real river; the shares of the observed river are in the chat answers.</div>';
   }
@@ -212,7 +212,7 @@
   root.PecosEffects = {
     mount: function (host) { E = root.PECOS_EFFECTS; R = root.PECOS_RESULTS && root.PECOS_RESULTS.runs; if (!E || !R || !host) return; build(host); },
     /* a link in a chat answer: set the run, point, gauge or volume the answer is about, then bring view n into sight and mark it for a moment */
-    focus: function (n, o) {
+    focus: function (n, o, quiet) {
       if (!built) return; o = o || {};
       var g = function (id) { return document.getElementById(id); };
       if (o.run) this.show(o.run);
@@ -220,7 +220,7 @@
       if (o.gauge && g('efGauge')) { g('efGauge').value = o.gauge; if (g('efGauge').value === o.gauge) g('efGauge').onchange(); }
       if (o.vol != null && g('efVol')) { g('efVol').value = String(o.vol); if (g('efVol').value === String(o.vol)) g('efVol').onchange(); }
       var s = g('efS' + n);
-      if (s) { s.scrollIntoView({ behavior: 'smooth', block: 'start' }); s.classList.add('ef-hot'); setTimeout(function () { s.classList.remove('ef-hot'); }, 1800); }
+      if (s && !quiet) { if (root.PecosFold) root.PecosFold.open(s.querySelector('details')); s.scrollIntoView({ behavior: 'smooth', block: 'start' }); s.classList.add('ef-hot'); setTimeout(function () { s.classList.remove('ef-hot'); }, 1800); }
     },
     show: function (id) {
       var s = document.getElementById('efRun'), r = runInfo(id), e = document.getElementById('efEra');
