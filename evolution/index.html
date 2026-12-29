@@ -410,6 +410,12 @@ footer { padding: 28px 0 48px; color: var(--muted); font-size: .85rem; }
     </details>
     <details class="fold card"><summary>Models used in the audit and the benchmark</summary>
       <p class="sub" id="modelsSub"></p>
+      <div class="card" style="margin-bottom:16px; overflow-x:auto">
+        <h3 style="margin-top:0">Error findings on working models, audit of 28 December 2026</h3>
+        <table class="side"><thead><tr><th>Folders</th><th>With an error finding</th></tr></thead>
+          <tbody><tr><td>Variants of the Pecos model</td><td>2 of 153</td></tr><tr><td>Other models</td><td>6 of 11</td></tr></tbody></table>
+        <p class="sub" style="margin:10px 0 0">The six: three tutorial folders whose station table names weather files that are not there, and three projects with unsorted station lists. SWAT+ finishes in both cases, and its own log reports files not found in all six. Checked in the files; not yet reviewed case by case by a modeller.</p>
+      </div>
       <div class="grid3" id="modelsGrid"></div>
     </details>
     <details class="fold card"><summary>Snapshots</summary>
