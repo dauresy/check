@@ -39,6 +39,10 @@ SUITES = [
     ("rules", "tests/run_rules_node.js"),
     ("table-rows rule", "tests/rule_tablerows.test.js"),
     ("automatic fixes", "tests/run_fix_node.js"),
+    ("known errors", "tests/signatures.test.js"),
+    ("evidence level", "tests/evidence.test.js"),
+    ("feedback mode", "tests/study.test.js"),
+    ("upload card checks", "tests/promises.test.js"),
 ]
 
 FAMILY_NAMES = {
@@ -120,6 +124,8 @@ def run_suite(node, rel):
     m = None
     for m in re.finditer(r"(\d+)\s*/\s*(\d+)\s+passed", out):
         pass
+    for m2 in re.finditer(r"(\d+) of (\d+) checks hold", out):
+        m = m2
     if not m:
         return {"status": "no result line", "detail": "the suite printed no 'N/N passed' line (exit code %s)" % r.returncode}
     passed, total = int(m.group(1)), int(m.group(2))

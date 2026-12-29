@@ -638,22 +638,23 @@
       <p>This tool does <b>not replace</b> the official Google Groups — it is a structured,
       instant, private front-end to the knowledge those communities have already produced.
       The groups remain the source of truth and the place for genuinely hard questions.
-      What this tool does is take the <i>documentable majority</i> of problems — the same
-      procedural and configuration errors that get asked hundreds of times — and answer them
-      in seconds, offline, while routing everything else back to the community with a
-      better-formed question.</p>
+      What this tool does is take a set of problems that come up again and again (procedural and
+      configuration errors) and answer them in seconds, while routing everything else back to the
+      community with a better-formed question. The file checks also work offline from a downloaded copy;
+      asking a question needs internet the first time, to fetch a small search model.</p>
       <div class="frontier"><i class="ti ti-compass" aria-hidden="true"></i><b>Design principle: never manufacture false confidence.</b>
       When a problem falls at a framework's <i>complexity frontier</i> (boundary-condition
       conceptualization, SW–GW exchange behavior, joint-calibration judgment), the correct
-      behavior is to scope the question and defer to a human expert — not to guess.</div>
+      behavior is to say so, show the evidence and point to a human expert, not to sound certain.</div>
     </div>
 
     <div class="card">
-      <h2>What gets resolved here — and what doesn't</h2>
+      <h2>What the forum threads are about &mdash; and how often they got solved</h2>
       <p class="muted" style="margin-bottom:10px;">Every category below is classified by its
       <b>nature</b> — the same procedural/theoretical axis the underlying taxonomy uses — with the
       real number of coded threads and, where extracted, the real community resolution rate
-      alongside it as supporting evidence.</p>
+      alongside it as supporting evidence. It describes the forum threads, <b>not how often this tool
+      is right</b>; APEX is not in this table.</p>
       <div class="cov-fw-tabs" id="covFwTabs"></div>
       <div id="covTable"></div>
     </div>
@@ -662,19 +663,21 @@
       <h2>What the tests show &mdash; and what they do not</h2>
       <div class="finding ok"><span class="head">Your files stay on your computer</span>
         <div class="fix">Model files and pasted text are analysed in your browser and are not uploaded. The first time you ask a question,
-        the search model (about 25 MB) and a few libraries are downloaded from a public content network; nothing you typed or dropped is sent with those requests.</div></div>
+        the search model (about 25 MB) and a few libraries are downloaded from a public content network; nothing you typed or dropped is sent with those requests.
+        Voice questions in the Pecos example are transcribed in your browser (the voice model is downloaded the first time), and a local AI, if you use one, runs on your computer.
+        The satellite layer of the map, only if you switch it on, loads its images from the USGS.</div></div>
       <div class="finding warning"><span class="head">Measured on injected faults: quiet, but it misses many</span>
         <div class="fix">We broke working models on purpose and ran the real programs to see what happened. On the 22 cases the rules were tuned on, the tool named the cause of all of
         them &mdash; that is a development result, not proof. On a blind test of 111 new cases, written without running the tool and scored with rules frozen beforehand, it named the cause
-        for <strong>5 of 60</strong> faults that stop the program and <strong>0 of 19</strong> that silently change the results, and it raised <strong>no false alarm on 20 harmless edits</strong>.
+        for <strong>5 of 60</strong> faults that stop the program and <strong>0 of 19</strong> that silently change the results, and it raised <strong>no false alarm on 20 harmless edits</strong>. A second blind test, on faults taken from forum threads, named none of 19; the two together give <strong>5 of 98</strong>.
         So a finding is usually worth reading, but a clean report does not mean the model is fine.
         <a href="evolution/" target="_blank" rel="noopener">Full record, numbers and limits</a>.</div></div>
       <div class="finding ok"><span class="head">Findings say where they come from</span>
-        <div class="fix">Rules and known-error entries are tied to coded community threads, official manuals or an engine&rsquo;s own messages, and an answer shows which kind of source supports it
-        (same error in a forum thread, same kind of error, our own bug log, engine source, or our own guess).</div></div>
+        <div class="fix">Rules and known errors come from coded community threads, official manuals, the engines&rsquo; own messages and runs we made. A known error shows where it was reported, with links to the threads when we have them;
+        advice on a file finding says whether it was measured here, read in the engine source, documented, reported by the community, or only inferred from your files.</div></div>
       <div class="finding ok"><span class="head">It tells you when it is guessing</span>
-        <div class="fix">Every answer carries an evidence level. It is a rule-based label, not a probability, and its thresholds have not been calibrated yet. Questions at the limits of what documentation can settle
-        (boundary conditions, SW&ndash;GW exchange, calibration judgement) are marked for an expert instead of answered.</div></div>
+        <div class="fix">Under &ldquo;See evidence&rdquo; each answer has an evidence level. It is a rule-based label, not a probability, and its thresholds have not been calibrated yet. Questions at the limits of what documentation can settle
+        (boundary conditions, SW&ndash;GW exchange, calibration judgement) get a warning: check the answer against the passages or with an expert.</div></div>
       <div class="finding ok"><span class="head">Community knowledge is attributed, never copied</span>
         <div class="fix">Recurring solutions are re-expressed in the authors&rsquo; own words and attributed at the community level. No verbatim posts are reproduced.</div></div>
     </div>
@@ -685,21 +688,28 @@
         <div class="tier-badge done"><i class="ti ti-check" aria-hidden="true"></i></div>
         <div>
           <p class="tier-title">Check my files and known errors &mdash; live</p>
-          <p class="tier-sub">Fixed rules per model family and a list of error messages with documented causes. Every finding names the file or the message that triggered it. No model is involved, so it cannot invent an answer.</p>
+          <p class="tier-sub">Fixed rules per model family and a list of error messages with documented causes. Every finding names the file or the message that triggered it. No language model writes them, so nothing is made up; a rule can still be wrong or miss a problem.</p>
         </div>
       </div>
       <div class="tier">
         <div class="tier-badge done"><i class="ti ti-check" aria-hidden="true"></i></div>
         <div>
           <p class="tier-title">Ask or paste an error &mdash; live, early version</p>
-          <p class="tier-sub">Searches the forum findings, the known errors, official manuals and any PDFs you add, and shows the evidence next to each answer. Its answers have <strong>not been benchmarked yet</strong>, so read the evidence before relying on one.</p>
+          <p class="tier-sub">Searches the forum findings, the known errors and any PDF manuals you add, with the evidence one click away. If you have Ollama, a model on your computer can write the answer from those passages. These answers have <strong>not been benchmarked yet</strong>, so read the evidence before relying on one.</p>
+        </div>
+      </div>
+      <div class="tier">
+        <div class="tier-badge done"><i class="ti ti-check" aria-hidden="true"></i></div>
+        <div>
+          <p class="tier-title">Example: Pecos &mdash; live, a demonstration</p>
+          <p class="tier-sub">Questions about one real river model, answered only from runs that were already made. Anything that was not run is answered &ldquo;Not run&rdquo;. It is not a forecast and not a tool for your own model.</p>
         </div>
       </div>
       <div class="tier">
         <div class="tier-badge"><i class="ti ti-clock" aria-hidden="true"></i></div>
         <div>
           <p class="tier-title">Next</p>
-          <p class="tier-sub">Scoring the tool on faults taken from real forum threads, more known errors, trials with students, and checking whether the evidence level matches how often answers are right.</p>
+          <p class="tier-sub">Broader checks and an independent blind test of them on faults nobody on the rule side chose, more known errors and published guidelines, trials with students, and checking whether the evidence level matches how often answers are right.</p>
         </div>
       </div>
     </div>
@@ -721,9 +731,8 @@
           <b>Software&nbsp;bug</b> — using explicit, auditable decision rules. The
           procedural↔theoretical axis is the one that decides whether documentation <i>can</i>
           resolve a problem.</li>
-        <li><b>Reliability.</b> A stratified gold-standard sample is coded by hand and used to
-          measure inter-/intra-coder agreement (Cohen's κ) and the accuracy of the automated
-          classifier — reliability is treated as a result, not an afterthought.</li>
+        <li><b>Reliability.</b> A stratified sample coded by hand is used to check the automated
+          classifier. Agreement between two human coders has not been measured yet.</li>
         <li><b>Taxonomy → rules.</b> The high-frequency <i>procedural/configuration</i> categories
           have deterministic <b>error signatures</b> — file patterns (null soil fields, low
           file-unit numbers, period mismatches) and log strings (error 65, forrtl 157, non-convergence).
@@ -733,22 +742,20 @@
     </div>
 
     <div class="card">
-      <h2>Reproduce this for another model community</h2>
-      <p>The pipeline is open and model-agnostic. To apply it to any technical forum
+      <h2>The same method for another model community</h2>
+      <p>The method is model-agnostic. To apply it to any technical forum
       (HEC-HMS, ParFlow, a private tool's issue tracker…):</p>
       <ol class="steps">
-        <li>Scrape thread metadata + first post (<code>scraper/scrape_groups.py</code>).</li>
-        <li>Keyword open-coding + axial voting (<code>scripts/02_code.py</code>).</li>
+        <li>Collect thread metadata and first post.</li>
+        <li>Keyword open-coding and axial voting.</li>
         <li>LLM fallback for the hard remainder, with few-shot examples and independent nature
-          judgment (<code>scripts/03_llm_code.py</code>).</li>
-        <li>Build a stratified gold sample and validate (<code>scripts/06…08</code>); report κ
-          and accuracy.</li>
+          judgment.</li>
+        <li>Build a stratified hand-coded sample and validate; report agreement and accuracy.</li>
         <li>Extract error signatures for the procedural/config majority; keep frontier categories
           as deferral, not automation.</li>
       </ol>
-      <p class="muted">Full coding scheme, decision rules and taxonomy definitions are released so
-      the scheme can be re-applied and audited. Part of the <i>SWAT Issue Atlas</i> — an open,
-      reproducible pipeline for longitudinal community-health monitoring.</p>
+      <p class="muted">The code of this page is public. The coding scheme, scripts and data of the forum study
+      (<i>SWAT Issue Atlas</i>) are <b>not public yet</b>: they are planned for release with the paper.</p>
     </div>
 
     <div class="card">
@@ -756,9 +763,9 @@
       <div class="finding warning"><span class="head">Reported difficulty ≠ total difficulty</span>
         <div class="fix">Forums over-represent problems users couldn't solve alone. Silent,
         self-resolved issues are under-represented.</div></div>
-      <div class="finding warning"><span class="head">Signatures cover the documentable majority, not everything</span>
-        <div class="fix">A clean result here means no <i>known</i> signature fired — not a guarantee
-        your model is correct.</div></div>
+      <div class="finding warning"><span class="head">The rules cover a limited set of problems</span>
+        <div class="fix">A clean result here means no <i>known</i> rule fired, not that your model is correct. In the blind tests
+        most planted faults were not flagged.</div></div>
       <div class="finding warning"><span class="head">Active platforms drift</span>
         <div class="fix">Issue profiles shift as software matures (e.g. SWAT+). The pipeline is
         designed to be periodically re-run so the knowledge base stays current.</div></div>
@@ -897,12 +904,12 @@
   </div>
 
   <footer class="site-footer">
-    Solutions are synthesized from recurring community guidance and official documentation; they are
-    attributed at the community level and never reproduce verbatim posts. Frontier-level questions
-    (boundary-condition conceptualization, SW–GW exchange behavior, joint-calibration judgment)
-    are flagged for expert consultation rather than answered automatically.<br>
-    Part of the <i>SWAT Issue Atlas</i> project — D. Serrano &amp; S. Park, Texas Tech University.<br>
-    <a href="https://github.com/dauresy/check/issues/new/choose" target="_blank" rel="noopener">Report a problem or a wrong answer</a>
+    Checks and known errors come from community threads, official documentation, the model programs&rsquo; own messages and our test runs.
+    Forum knowledge is summarized and credited to its community; posts are not copied.<br>
+    Questions of judgement (boundary conditions, SW–GW exchange, joint calibration) get a warning: confirm the answer with an expert.
+    A clean report does not mean a model is fine.<br>
+    Part of the <i>SWAT Issue Atlas</i> project — D. Serrano Suarez &amp; S. Park, Texas Tech University.<br>
+    <a href="https://github.com/dauresy/check/issues/new/choose" target="_blank" rel="noopener">Report a problem or a wrong answer</a> (needs a GitHub account)
   </footer>
 </div>
 
@@ -7865,7 +7872,7 @@ $('ragAskBtn').onclick = async ()=>{
   const noteShow = (EXPERT_CFG.lab && EXPERT_CFG.notes && !bypassed) ? (EXPERT_CFG.policy ? gateNote : (noteHits[0] || null)) : null;
   const usedAI = answerBlock.indexOf('Answer · written on this computer') >= 0;
   const howMade = `<div class="how-made"><b>How this answer was made</b> · ${hits.length ? 'known-error rules matched ' + hits.length + ' · ' : ''}search of ${ranked.length} passages · ${usedAI ? 'a local AI (' + esc(ollamaModel) + ') wrote the text' : (EXPERT_CFG.llm === 'off' ? 'AI off: closest passage shown' : ollamaModel && EQ && !EQ.answer ? 'the equations declined, so no AI text: closest passage shown' : ollamaModel ? 'the local AI gave no text: closest passage shown' : (hits.length || guide) ? 'no local AI used' : 'no local AI found: closest passage shown')} · ${EQ ? 'equations on (κ = ' + EQ.kappa.toFixed(2) + ')' : 'equations off'} · <a href="https://github.com/dauresy/check/blob/main/docs/HOW_ANSWERS_ARE_MADE.md" target="_blank" rel="noopener">what these mean</a></div>`;
-  el.innerHTML = `<div class="ans-primary">${howMade}${bypassed ? '<div class="expert-card"><b>Not an answer.</b> The tool did not have enough to name a cause. These are the closest passages, shown because you asked; read them as leads.</div>' : ''}${noteShow ? HDA.expertNoteCardHTML(noteShow) : ''}${knownHtml}${hits.length && usedAI ? '<p class="also-lbl">Also found in the documents and forum findings:</p>' : ''}${answerBlock}${EQflag ? '<p class="muted">Check: the written text cites a passage the equations did not select.</p>' : ''}${EQ ? HDA.eqTab1.html(EQ) : ''}${bypassed || ((hits.length || guide) && !usedAI) ? '' : confidenceSimple(evi)}`
+  el.innerHTML = `<div class="ans-primary">${howMade}${bypassed ? '<div class="expert-card"><b>Not an answer.</b> The tool did not have enough to name a cause. These are the closest passages, shown because you asked; read them as leads.</div>' : ''}${noteShow ? HDA.expertNoteCardHTML(noteShow) : ''}${knownHtml}${hits.length && usedAI ? '<p class="also-lbl">Also found in the documents and forum findings:</p>' : ''}${answerBlock}${EQflag ? '<p class="muted">Check: the written text cites a passage the equations did not select.</p>' : ''}${EQ ? HDA.eqTab1.html(EQ) : ''}${bypassed || (EQ && !EQ.answer) || ((hits.length || guide) && !usedAI) ? '' : confidenceSimple(evi)}`
     + `<div class="ans-actions"><button type="button" class="action" id="evBtn">See evidence</button> <button type="button" class="action" id="advBtn">Advanced settings</button>`
     + (stuck ? ` <button type="button" class="action" id="stuckBtn">Still stuck? Draft a post</button>` : '') + `</div></div>`
     + `<div id="evPanel" class="ev-panel" hidden>${html}</div>`;
@@ -8186,8 +8193,8 @@ const HERO_EXAMPLES = [
   'What NSE value is considered acceptable for monthly streamflow calibration?'
 ];
 const CONF = {
-  high: ['Strong match', 'Several sources agree.'],
-  med:  ['Partial match', 'One source matches closely. Check the evidence.'],
+  high: ['Close passages found', 'Their wording is close to yours. Check that the case is yours.'],
+  med:  ['One close passage', 'Check that the case it describes is yours.'],
   low:  ['Weak match', 'Nothing matches closely. Treat it as a lead, not an answer.'],
   judg: ['Judgement call', 'The sources are shown, but the decision depends on your case.'],
   none: ['Nothing close found', 'Try rephrasing the question, or add a manual under Advanced settings.']

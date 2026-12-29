@@ -1996,6 +1996,1122 @@ window.EVOLUTION_DATA = {
     "reconstructed_from_saved_files": [],
     "not_recorded": []
    }
+  },
+  {
+   "schema": 1,
+   "id": "2026-10-19T1254_round-3-blind",
+   "label": "round-3-blind",
+   "version": "",
+   "taken_at": "2026-10-19T12:54",
+   "kind": "live",
+   "note": "Round 3 scored once on 2026-10-19 with the frozen rules of round 2: 0 of 19 causes named (15 stop the engine, 4 change results), no finding raised on any of the 21 copies. Pooled blind sensitivity of rounds 2 and 3: 5 of 98. Rules unchanged. See docs/BLIND_TEST_ROUND3_RESULTS.md.",
+   "backfill_note": "",
+   "git": {
+    "commit": "27e6f0f",
+    "message": "Round 3 protocol, amendment 2: metric definitions and error classes fixed before the one scoring run",
+    "commit_date": "2026-10-19T12:38",
+    "branch": "multi-model",
+    "dirty": true,
+    "in_main": false,
+    "source": "HEAD of the main checkout when the snapshot was taken"
+   },
+   "rules": {
+    "status": "counted",
+    "source": "index.html in the working tree",
+    "families": {
+     "swat_plus": {
+      "rules": 8,
+      "error_calls": 5,
+      "warning_calls": 5,
+      "name": "SWAT+"
+     },
+     "swat2012": {
+      "rules": 3,
+      "error_calls": 4,
+      "warning_calls": 1,
+      "name": "SWAT2012"
+     },
+     "swat_mf": {
+      "rules": 4,
+      "error_calls": 2,
+      "warning_calls": 2,
+      "name": "SWAT-MODFLOW"
+     },
+     "modflow": {
+      "rules": 3,
+      "error_calls": 1,
+      "warning_calls": 3,
+      "name": "MODFLOW (NWT/2005)"
+     },
+     "generic": {
+      "rules": 2,
+      "error_calls": 0,
+      "warning_calls": 1,
+      "name": "Generic (any model)"
+     },
+     "modflow6": {
+      "rules": 4,
+      "error_calls": 3,
+      "warning_calls": 3,
+      "name": "MODFLOW 6"
+     },
+     "apex": {
+      "rules": 2,
+      "error_calls": 2,
+      "warning_calls": 0,
+      "name": "APEX / APEX-MODFLOW"
+     }
+    },
+    "total": 26,
+    "error_calls": 17,
+    "warning_calls": 15,
+    "note": "a rule is a function in a RULES array; error/warning calls are finding('error'|'warning', ...) calls with a literal severity, so a rule can hold several"
+   },
+   "tests": {
+    "suites": {
+     "characterization": {
+      "status": "run",
+      "passed": 37,
+      "total": 37,
+      "failed": 0,
+      "fail_lines": 0
+     },
+     "rules": {
+      "status": "run",
+      "passed": 61,
+      "total": 61,
+      "failed": 0,
+      "fail_lines": 0
+     },
+     "table-rows rule": {
+      "status": "run",
+      "passed": 6,
+      "total": 6,
+      "failed": 0,
+      "fail_lines": 0
+     },
+     "automatic fixes": {
+      "status": "run",
+      "passed": 67,
+      "total": 67,
+      "failed": 0,
+      "fail_lines": 0
+     }
+    },
+    "passed": 171,
+    "total": 171,
+    "suites_run": 4,
+    "status": "run"
+   },
+   "audit": {
+    "status": "read",
+    "result_file_time": "2026-10-09T10:12",
+    "how": "last saved result of tests/audit_fp.js, read not re-run",
+    "models_audited": 156,
+    "working": 141,
+    "no_success_marker": 15,
+    "working_with_error": 8,
+    "working_with_warning_or_error": 8,
+    "error_findings_on_working": 13,
+    "findings_on_working_by_rule": [
+     {
+      "severity": "error",
+      "title": "Station lists are not sorted",
+      "working_models": 5
+     },
+     {
+      "severity": "error",
+      "title": "The last run reported missing input files",
+      "working_models": 5
+     },
+     {
+      "severity": "error",
+      "title": "Weather files referenced but not found",
+      "working_models": 3
+     }
+    ],
+    "note": "raw count of error findings on models that ran; they are false-alarm candidates and were not re-adjudicated by this script"
+   },
+   "benchmark": {
+    "status": "read",
+    "source_file": "results_AFTER.json",
+    "tool_field": "tool_pre",
+    "source_file_time": "2026-10-09T10:29",
+    "rescored_now": false,
+    "answers_re_asked": 0,
+    "answers_from_saved_file": 28,
+    "effect_file": "effect.json",
+    "fault_cases": 22,
+    "controls": 6,
+    "control_false_alarms": 0,
+    "groups": {
+     "stop": {
+      "label": "faults that stop the engine",
+      "cases": 15,
+      "cause_named": 15,
+      "as_error": 12
+     },
+     "silent_damage": {
+      "label": "faults the run survives that change results",
+      "cases": 4,
+      "cause_named": 4,
+      "as_error": 4
+     },
+     "no_effect": {
+      "label": "faults the run survives with no effect on results",
+      "cases": 2,
+      "cause_named": 2,
+      "as_error": 0
+     }
+    },
+    "cases": [
+     {
+      "id": "A01_missing_soil",
+      "family": "apex",
+      "fault": "HOUSTON.SOL deleted",
+      "is_control": false,
+      "expected": "crash",
+      "engine": "OK",
+      "verdict": "SILENT",
+      "evidence": "Basic APEX checks only: empty control files (APEXCONT, APEXRUN, APEXFILE) and the APEX-MODFLOW link file. Nothing else in APEX is checked yet.",
+      "answer_from": "saved file",
+      "verdict_after_run": "SILENT"
+     },
+     {
+      "id": "A02_empty_apexcont",
+      "family": "apex",
+      "fault": "APEXCONT.DAT truncated to 0 bytes",
+      "is_control": false,
+      "expected": "crash",
+      "engine": "BROKE",
+      "verdict": "ERROR",
+      "evidence": "error: Empty APEX control files | APEXCONT.DAT | APEX reads its control and run-list files at start-up. An empty one stops the run with an end-of-file error (checked by emptying APEXCONT.DAT in a working model).",
+      "answer_from": "saved file",
+      "verdict_after_run": "ERROR"
+     },
+     {
+      "id": "AM01_link_missing",
+      "family": "apexmf",
+      "fault": "apexmf_link.txt deleted",
+      "is_control": false,
+      "expected": "crash",
+      "engine": "BROKE",
+      "verdict": "ERROR",
+      "evidence": "error: apexmf_link.txt not found | apexmf_link.txt | This folder has apexmf.con, so it is an APEX-MODFLOW model, and APEX-MODFLOW reads apexmf_link.txt at start-up. Without it the run crashes with an end-of-file error (checked by deleting it from…",
+      "answer_from": "saved file",
+      "verdict_after_run": "SILENT"
+     },
+     {
+      "id": "C_apex",
+      "family": "apex",
+      "fault": "unmodified base (control)",
+      "is_control": true,
+      "expected": "ok",
+      "engine": "OK",
+      "verdict": "SILENT",
+      "evidence": "Basic APEX checks only: empty control files (APEXCONT, APEXRUN, APEXFILE) and the APEX-MODFLOW link file. Nothing else in APEX is checked yet.",
+      "answer_from": "saved file",
+      "verdict_after_run": "SILENT"
+     },
+     {
+      "id": "C_apexmf",
+      "family": "apexmf",
+      "fault": "unmodified base (control)",
+      "is_control": true,
+      "expected": "ok",
+      "engine": "OK",
+      "verdict": "SILENT",
+      "evidence": "Basic APEX checks only: empty control files (APEXCONT, APEXRUN, APEXFILE) and the APEX-MODFLOW link file. Nothing else in APEX is checked yet. The exchange between APEX and MODFLOW is not checked bey…",
+      "answer_from": "saved file",
+      "verdict_after_run": "SILENT"
+     },
+     {
+      "id": "C_mf6",
+      "family": "mf6",
+      "fault": "unmodified base (control)",
+      "is_control": true,
+      "expected": "ok",
+      "engine": "OK",
+      "verdict": "SILENT",
+      "evidence": "Six MODFLOW 6 checks: that every file named in the name files exists, that NPER matches the stress periods defined, whether a listing in the folder (mfsim.lst) records a convergence failure, and thre…",
+      "answer_from": "saved file",
+      "verdict_after_run": "SILENT"
+     },
+     {
+      "id": "C_swat2012",
+      "family": "swat2012",
+      "fault": "unmodified base (control)",
+      "is_control": true,
+      "expected": "ok",
+      "engine": "OK",
+      "verdict": "SILENT",
+      "evidence": "SWAT2012 rule set.",
+      "answer_from": "saved file",
+      "verdict_after_run": "SILENT"
+     },
+     {
+      "id": "C_swatmf",
+      "family": "swatmf",
+      "fault": "unmodified base (control)",
+      "is_control": true,
+      "expected": "ok",
+      "engine": "OK",
+      "verdict": "SILENT",
+      "evidence": "SWAT-MODFLOW rule set (linkage, unit numbers, period alignment).",
+      "answer_from": "saved file",
+      "verdict_after_run": "SILENT"
+     },
+     {
+      "id": "C_swatplus_p29",
+      "family": "swatplus_p29",
+      "fault": "unmodified base (control)",
+      "is_control": true,
+      "expected": "ok",
+      "engine": "OK",
+      "verdict": "ELSEWHERE",
+      "evidence": "warning: gwflow input files exist but the module is switched off (codes.bsn has gwflow = 0).",
+      "answer_from": "saved file",
+      "verdict_after_run": "ELSEWHERE"
+     },
+     {
+      "id": "F01_tdis_nper_mismatch",
+      "family": "mf6",
+      "fault": "NPER says 6 periods but 5 are defined",
+      "is_control": false,
+      "expected": "crash",
+      "engine": "BROKE",
+      "verdict": "ERROR",
+      "evidence": "error: NPER does not match the stress periods defined | mf6swatp_spike.tdis | The dimensions block says NPER = 6 but the perioddata block defines 5 period(s). MODFLOW 6 stops when they disagree (checked by running MODFLOW 6 with NPER changed).",
+      "answer_from": "saved file",
+      "verdict_after_run": "ERROR"
+     },
+     {
+      "id": "F02_missing_npf",
+      "family": "mf6",
+      "fault": "gwf.npf deleted",
+      "is_control": false,
+      "expected": "crash",
+      "engine": "BROKE",
+      "verdict": "ERROR",
+      "evidence": "error: MODFLOW 6 name files reference files that are not in the folder | gwf.npf (named in gwf.nam) | MODFLOW 6 stops with an error report as soon as a package file listed in mfsim.nam or a model name file cannot be opened (checked by running MOD…",
+      "answer_from": "saved file",
+      "verdict_after_run": "ERROR"
+     },
+     {
+      "id": "F03_outer_maximum_one",
+      "family": "mf6",
+      "fault": "OUTER_MAXIMUM 1 and a tiny closure: cannot converge",
+      "is_control": false,
+      "expected": "unknown",
+      "engine": "BROKE",
+      "verdict": "WARN",
+      "evidence": "warning: IMS allows only 1 outer iteration (OUTER_MAXIMUM 1) | gwf.ims | With OUTER_MAXIMUM 1 the solver gets a single outer iteration per time step. In MODFLOW 6.7.0 test runs this stopped with “Simulation convergence failure” in every groundwater… (+1 more)",
+      "answer_from": "saved file",
+      "verdict_after_run": "ERROR"
+     },
+     {
+      "id": "M01_mfn_low_units",
+      "family": "swatmf",
+      "fault": "low Fortran unit numbers in modflow.mfn",
+      "is_control": false,
+      "expected": "crash",
+      "engine": "BROKE",
+      "verdict": "WARN",
+      "evidence": "warning: Low file-unit numbers in modflow.mfn | DIS → unit 12 (line 5) · BAS6 → unit 13 (line 6) | Low Fortran unit numbers can collide with files that SWAT keeps open. Measured on the Middle Bosque model: of 9 values below 5000, 3 stopped the run …",
+      "answer_from": "saved file",
+      "verdict_after_run": "WARN"
+     },
+     {
+      "id": "M02_dis_short_perlen",
+      "family": "swatmf",
+      "fault": "MODFLOW time (sum PERLEN) shorter than the SWAT period",
+      "is_control": false,
+      "expected": "crash",
+      "engine": "BROKE",
+      "verdict": "ERROR",
+      "evidence": "error: MODFLOW time is shorter than the SWAT period | mf_1000.dis | The stress periods in the DIS file add up to 100 days (1 period, PERLEN summed), but SWAT simulates ≈730 days. SWAT-MODFLOW advances MODFLOW one day at a time through the stress …",
+      "answer_from": "saved file",
+      "verdict_after_run": "ERROR"
+     },
+     {
+      "id": "M03_link_missing",
+      "family": "swatmf",
+      "fault": "swatmf_link.txt deleted",
+      "is_control": false,
+      "expected": "crash",
+      "engine": "BROKE",
+      "verdict": "ERROR",
+      "evidence": "error: swatmf_link.txt not found | swatmf_link.txt | SWAT-MODFLOW reads this link file at start-up; without it the run crashes with an end-of-file error (checked by deleting it from a working model).",
+      "answer_from": "saved file",
+      "verdict_after_run": "SILENT"
+     },
+     {
+      "id": "M04_package_missing",
+      "family": "swatmf",
+      "fault": "mf_1000.upw named in modflow.mfn is deleted",
+      "is_control": false,
+      "expected": "crash",
+      "engine": "BROKE",
+      "verdict": "ERROR",
+      "evidence": "error: Name file references files that are not in the folder | modflow.mfn → mf_1000.upw | The name file lists package files that are not in the folder. MODFLOW stops as soon as it cannot open one (checked by running SWAT-MODFLOW with a package f…",
+      "answer_from": "saved file",
+      "verdict_after_run": "ERROR"
+     },
+     {
+      "id": "P02_gwflow_flag_on",
+      "family": "swatplus_p29",
+      "fault": "codes.bsn gwflow=1 while file.cio connects aquifer.con (gwflow files present)",
+      "is_control": false,
+      "expected": "unknown",
+      "engine": "NO-EFFECT",
+      "verdict": "WARN",
+      "evidence": "warning: codes.bsn says gwflow = 1 but file.cio does not connect gwflow.con. The two disagree. (+1 more)",
+      "answer_from": "saved file",
+      "verdict_after_run": "WARN"
+     },
+     {
+      "id": "P03_end_before_start",
+      "family": "swatplus_p29",
+      "fault": "time.sim end year before start year",
+      "is_control": false,
+      "expected": "crash",
+      "engine": "BROKE",
+      "verdict": "ERROR",
+      "evidence": "error: Simulation end date is before the start date | time.sim | Parsed: start day 0, year 2020 → end day 0, year 1999. The model will stop on day 1.",
+      "answer_from": "saved file",
+      "verdict_after_run": "ERROR"
+     },
+     {
+      "id": "P04_missing_climate",
+      "family": "swatplus_p29",
+      "fault": "a precipitation file named in weather-sta.cli is deleted",
+      "is_control": false,
+      "expected": "crash",
+      "engine": "CHANGED",
+      "verdict": "ERROR",
+      "evidence": "error: Weather files referenced but not found | weather-sta.cli → GHCND_US1TXVV0014.pcp | The station file points to climate files that are not in the folder. SWAT+ does NOT stop: it writes \"file not found\" in diagnostics.out and carries on witho…",
+      "answer_from": "saved file",
+      "verdict_after_run": "WARN"
+     },
+     {
+      "id": "P05_soil_numeric_null",
+      "family": "swatplus_p29",
+      "fault": "null in a numeric soil column (bd)",
+      "is_control": false,
+      "expected": "crash",
+      "engine": "CHANGED",
+      "verdict": "ERROR",
+      "evidence": "error: Null/NaN fields inside soils.sol | soils.sol — line 4: bd = null | A numeric soil property holds null or NaN. Reported often in the community as the cause of the floating invalid (error 65) crash. In one test here (null in the bulk density…",
+      "answer_from": "saved file",
+      "verdict_after_run": "ERROR"
+     },
+     {
+      "id": "P06_empty_time_sim",
+      "family": "swatplus_p29",
+      "fault": "time.sim truncated to 0 bytes",
+      "is_control": false,
+      "expected": "crash",
+      "engine": "BROKE",
+      "verdict": "ERROR",
+      "evidence": "error: Empty (0-byte) files that the model reads | time.sim | These files are named as inputs by the control files but contain nothing. An empty input file usually means an interrupted write by the GUI/editor and causes end-of-file crashes. Check…",
+      "answer_from": "saved file",
+      "verdict_after_run": "ERROR"
+     },
+     {
+      "id": "P07_unsorted_pcp_cli",
+      "family": "swatplus_p29",
+      "fault": "stations in pcp.cli no longer sorted",
+      "is_control": false,
+      "expected": "silent",
+      "engine": "CHANGED",
+      "verdict": "ERROR",
+      "evidence": "error: Station lists are not sorted | pcp.cli: 128 of 129 entries out of order | SWAT+ looks each gage up by name assuming the list is sorted. With an unsorted list most stations are reported as \"file not found\" in diagnostics.out and are ignored…",
+      "answer_from": "saved file",
+      "verdict_after_run": "ERROR"
+     },
+     {
+      "id": "P08_hru_rows_short",
+      "family": "swatplus_p29",
+      "fault": "hru-data.hru rows lose their last field",
+      "is_control": false,
+      "expected": "unknown",
+      "engine": "CHANGED",
+      "verdict": "ERROR",
+      "evidence": "error: Rows with a different number of fields than the header | hru-data.hru: 29644 of 29644 rows (line 3 has 9 fields, the header has 10) | SWAT+ reads each row by position. A row with fewer or more fields than the header column list is read shi…",
+      "answer_from": "saved file",
+      "verdict_after_run": "ERROR"
+     },
+     {
+      "id": "P09_codes_rev62_layout",
+      "family": "swatplus_p29",
+      "fault": "rev-62 column layout in codes.bsn read by a rev-61 engine",
+      "is_control": false,
+      "expected": "unknown",
+      "engine": "NO-EFFECT",
+      "verdict": "WARN",
+      "evidence": "warning: gwflow input files exist but the module is switched off (codes.bsn has gwflow = 0). (+1 more)",
+      "answer_from": "saved file",
+      "verdict_after_run": "WARN"
+     },
+     {
+      "id": "W01_nbyr_exceeds_climate",
+      "family": "swat2012",
+      "fault": "NBYR=60 but the climate record is ~33 years",
+      "is_control": false,
+      "expected": "crash",
+      "engine": "BROKE",
+      "verdict": "WARN",
+      "evidence": "warning: Climate file may not cover the simulation period | pcp1.pcp | file.cio asks for 60 year(s) starting 1980; pcp1.pcp contains 33 year(s) [1980–2012]. A shorter climate record makes SWAT stop or fill with generator data.",
+      "answer_from": "saved file",
+      "verdict_after_run": "WARN"
+     },
+     {
+      "id": "W02_sol_null",
+      "family": "swat2012",
+      "fault": "null bulk density in a .sol file",
+      "is_control": false,
+      "expected": "crash",
+      "engine": "BROKE",
+      "verdict": "ERROR",
+      "evidence": "error: Null values in soil (.sol) files | 000010001.sol | Null soil properties are a classic cause of runtime crashes and of implausible water-balance output.",
+      "answer_from": "saved file",
+      "verdict_after_run": "ERROR"
+     },
+     {
+      "id": "W03_missing_sol",
+      "family": "swat2012",
+      "fault": "a .sol file named by .sub/.hru is deleted",
+      "is_control": false,
+      "expected": "crash",
+      "engine": "BROKE",
+      "verdict": "ERROR",
+      "evidence": "error: Input files named by the model are not in the folder | 000010001.sol (named in 000010000.sub) | SWAT2012 stops when it cannot open an input file that a .sub, .hru or fig.fig file names (checked by running SWAT2012 with a .sol file removed).",
+      "answer_from": "saved file",
+      "verdict_after_run": "ERROR"
+     },
+     {
+      "id": "W04_empty_sol",
+      "family": "swat2012",
+      "fault": "a .sol file truncated to 0 bytes",
+      "is_control": false,
+      "expected": "crash",
+      "engine": "BROKE",
+      "verdict": "ERROR",
+      "evidence": "error: Empty (0-byte) files that the model reads | 000010001.sol | These files are named as inputs by the control files but contain nothing. An empty input file usually means an interrupted write by the GUI/editor and causes end-of-file crashes. …",
+      "answer_from": "saved file",
+      "verdict_after_run": "ERROR"
+     }
+    ],
+    "possibly_stale": true,
+    "stale_note": "the saved benchmark answers are older than the current index.html; run bench/rescore.py or use --rescore to refresh them"
+   },
+   "inventory": {
+    "status": "read",
+    "folders_audited": 156,
+    "by_collection": {
+     "Pecos variants": 145,
+     "Tutorial": 3,
+     "Pekin": 3,
+     "Bailey (published)": 2,
+     "Park (reference)": 3
+    },
+    "by_family": {
+     "SWAT+": 153,
+     "SWAT-MODFLOW": 2,
+     "SWAT2012": 1
+    },
+    "by_coupling": {
+     "swatplus-lumped": 6,
+     "swatplus-gwflow": 145,
+     "swatplus-modflow-nwt": 2,
+     "swat-modflow": 2,
+     "swat2012-lumped": 1
+    },
+    "note": "folders are named by collection and family only; no folder names or paths are stored"
+   },
+   "provenance": {
+    "measured_when_taken": [
+     "benchmark matrix (from the saved result file)",
+     "git commit",
+     "model inventory",
+     "precision audit (last saved result)",
+     "rule counts",
+     "test results"
+    ],
+    "reconstructed_from_saved_files": [],
+    "not_recorded": []
+   }
+  },
+  {
+   "schema": 1,
+   "id": "2026-12-28T1830_readiness-fixes",
+   "label": "readiness fixes",
+   "version": "",
+   "taken_at": "2026-12-28T18:30",
+   "kind": "live",
+   "note": "Answers under a known error, suggested questions, empty inputs that the model reads, an early-version notice, one planted fault per upload-card check. Audit re-run on the same day. 180 browser checks of the Pecos questions are run separately.",
+   "backfill_note": "",
+   "git": {
+    "commit": "9f72853",
+    "message": "Readiness fixes: answers, file checks, layout and an early-version notice",
+    "commit_date": "2026-12-28T18:03",
+    "branch": "HEAD",
+    "dirty": false,
+    "in_main": false,
+    "source": "HEAD of the main checkout when the snapshot was taken"
+   },
+   "rules": {
+    "status": "counted",
+    "source": "index.html in the working tree",
+    "families": {
+     "swat_plus": {
+      "rules": 8,
+      "error_calls": 5,
+      "warning_calls": 5,
+      "name": "SWAT+"
+     },
+     "swat2012": {
+      "rules": 3,
+      "error_calls": 4,
+      "warning_calls": 1,
+      "name": "SWAT2012"
+     },
+     "swat_mf": {
+      "rules": 4,
+      "error_calls": 2,
+      "warning_calls": 2,
+      "name": "SWAT-MODFLOW"
+     },
+     "modflow": {
+      "rules": 3,
+      "error_calls": 1,
+      "warning_calls": 3,
+      "name": "MODFLOW (NWT/2005)"
+     },
+     "generic": {
+      "rules": 2,
+      "error_calls": 0,
+      "warning_calls": 1,
+      "name": "Generic (any model)"
+     },
+     "modflow6": {
+      "rules": 4,
+      "error_calls": 3,
+      "warning_calls": 3,
+      "name": "MODFLOW 6"
+     },
+     "apex": {
+      "rules": 2,
+      "error_calls": 2,
+      "warning_calls": 0,
+      "name": "APEX / APEX-MODFLOW"
+     }
+    },
+    "total": 26,
+    "error_calls": 17,
+    "warning_calls": 15,
+    "note": "a rule is a function in a RULES array; error/warning calls are finding('error'|'warning', ...) calls with a literal severity, so a rule can hold several"
+   },
+   "tests": {
+    "suites": {
+     "characterization": {
+      "status": "run",
+      "passed": 15,
+      "total": 15,
+      "failed": 0,
+      "fail_lines": 0
+     },
+     "rules": {
+      "status": "run",
+      "passed": 61,
+      "total": 61,
+      "failed": 0,
+      "fail_lines": 0
+     },
+     "table-rows rule": {
+      "status": "run",
+      "passed": 6,
+      "total": 6,
+      "failed": 0,
+      "fail_lines": 0
+     },
+     "automatic fixes": {
+      "status": "run",
+      "passed": 67,
+      "total": 67,
+      "failed": 0,
+      "fail_lines": 0
+     },
+     "known errors": {
+      "status": "run",
+      "passed": 43,
+      "total": 43,
+      "failed": 0,
+      "fail_lines": 0
+     },
+     "evidence level": {
+      "status": "run",
+      "passed": 9,
+      "total": 9,
+      "failed": 0,
+      "fail_lines": 0
+     },
+     "feedback mode": {
+      "status": "run",
+      "passed": 31,
+      "total": 31,
+      "failed": 0,
+      "fail_lines": 0
+     },
+     "upload card checks": {
+      "status": "run",
+      "passed": 75,
+      "total": 75,
+      "failed": 0,
+      "fail_lines": 0
+     }
+    },
+    "passed": 307,
+    "total": 307,
+    "suites_run": 8,
+    "status": "run"
+   },
+   "audit": {
+    "status": "read",
+    "result_file_time": "2026-12-28T18:20",
+    "how": "last saved result of tests/audit_fp.js, read not re-run",
+    "models_audited": 180,
+    "working": 164,
+    "no_success_marker": 16,
+    "working_with_error": 8,
+    "working_with_warning_or_error": 8,
+    "error_findings_on_working": 13,
+    "findings_on_working_by_rule": [
+     {
+      "severity": "error",
+      "title": "Station lists are not sorted",
+      "working_models": 5
+     },
+     {
+      "severity": "error",
+      "title": "The last run reported missing input files",
+      "working_models": 5
+     },
+     {
+      "severity": "error",
+      "title": "Weather files referenced but not found",
+      "working_models": 3
+     }
+    ],
+    "note": "raw count of error findings on models that ran; they are false-alarm candidates and were not re-adjudicated by this script"
+   },
+   "benchmark": {
+    "status": "read",
+    "source_file": "results_AFTER.json",
+    "tool_field": "tool_pre",
+    "source_file_time": "2026-10-09T10:29",
+    "rescored_now": true,
+    "answers_re_asked": 28,
+    "answers_from_saved_file": 0,
+    "effect_file": "effect.json",
+    "fault_cases": 22,
+    "controls": 6,
+    "control_false_alarms": 0,
+    "groups": {
+     "stop": {
+      "label": "faults that stop the engine",
+      "cases": 15,
+      "cause_named": 15,
+      "as_error": 12
+     },
+     "silent_damage": {
+      "label": "faults the run survives that change results",
+      "cases": 4,
+      "cause_named": 4,
+      "as_error": 4
+     },
+     "no_effect": {
+      "label": "faults the run survives with no effect on results",
+      "cases": 2,
+      "cause_named": 2,
+      "as_error": 0
+     }
+    },
+    "cases": [
+     {
+      "id": "A01_missing_soil",
+      "family": "apex",
+      "fault": "HOUSTON.SOL deleted",
+      "is_control": false,
+      "expected": "crash",
+      "engine": "OK",
+      "verdict": "SILENT",
+      "evidence": "Basic APEX checks only: empty control files (APEXCONT, APEXRUN, APEXFILE) and the APEX-MODFLOW link file. Nothing else in APEX is checked yet.",
+      "answer_from": "current rules, re-asked now",
+      "verdict_after_run": "SILENT"
+     },
+     {
+      "id": "A02_empty_apexcont",
+      "family": "apex",
+      "fault": "APEXCONT.DAT truncated to 0 bytes",
+      "is_control": false,
+      "expected": "crash",
+      "engine": "BROKE",
+      "verdict": "ERROR",
+      "evidence": "error: Empty APEX control files | APEXCONT.DAT | APEX reads its control and run-list files at start-up. An empty one stops the run with an end-of-file error (checked by emptying APEXCONT.DAT in a working model).",
+      "answer_from": "current rules, re-asked now",
+      "verdict_after_run": "ERROR"
+     },
+     {
+      "id": "AM01_link_missing",
+      "family": "apexmf",
+      "fault": "apexmf_link.txt deleted",
+      "is_control": false,
+      "expected": "crash",
+      "engine": "BROKE",
+      "verdict": "ERROR",
+      "evidence": "error: apexmf_link.txt not found | apexmf_link.txt | This folder has apexmf.con, so it is an APEX-MODFLOW model, and APEX-MODFLOW reads apexmf_link.txt at start-up. Without it the run crashes with an end-of-file error (checked by deleting it from…",
+      "answer_from": "current rules, re-asked now",
+      "verdict_after_run": "SILENT"
+     },
+     {
+      "id": "C_apex",
+      "family": "apex",
+      "fault": "unmodified base (control)",
+      "is_control": true,
+      "expected": "ok",
+      "engine": "OK",
+      "verdict": "SILENT",
+      "evidence": "Basic APEX checks only: empty control files (APEXCONT, APEXRUN, APEXFILE) and the APEX-MODFLOW link file. Nothing else in APEX is checked yet.",
+      "answer_from": "current rules, re-asked now",
+      "verdict_after_run": "SILENT"
+     },
+     {
+      "id": "C_apexmf",
+      "family": "apexmf",
+      "fault": "unmodified base (control)",
+      "is_control": true,
+      "expected": "ok",
+      "engine": "OK",
+      "verdict": "SILENT",
+      "evidence": "Basic APEX checks only: empty control files (APEXCONT, APEXRUN, APEXFILE) and the APEX-MODFLOW link file. Nothing else in APEX is checked yet. The exchange between APEX and MODFLOW is not checked bey…",
+      "answer_from": "current rules, re-asked now",
+      "verdict_after_run": "SILENT"
+     },
+     {
+      "id": "C_mf6",
+      "family": "mf6",
+      "fault": "unmodified base (control)",
+      "is_control": true,
+      "expected": "ok",
+      "engine": "OK",
+      "verdict": "SILENT",
+      "evidence": "Six MODFLOW 6 checks: that every file named in the name files exists, that NPER matches the stress periods defined, whether a listing in the folder (mfsim.lst) records a convergence failure, and thre…",
+      "answer_from": "current rules, re-asked now",
+      "verdict_after_run": "SILENT"
+     },
+     {
+      "id": "C_swat2012",
+      "family": "swat2012",
+      "fault": "unmodified base (control)",
+      "is_control": true,
+      "expected": "ok",
+      "engine": "OK",
+      "verdict": "SILENT",
+      "evidence": "SWAT2012 rule set.",
+      "answer_from": "current rules, re-asked now",
+      "verdict_after_run": "SILENT"
+     },
+     {
+      "id": "C_swatmf",
+      "family": "swatmf",
+      "fault": "unmodified base (control)",
+      "is_control": true,
+      "expected": "ok",
+      "engine": "OK",
+      "verdict": "SILENT",
+      "evidence": "SWAT-MODFLOW rule set (linkage, unit numbers, period alignment).",
+      "answer_from": "current rules, re-asked now",
+      "verdict_after_run": "SILENT"
+     },
+     {
+      "id": "C_swatplus_p29",
+      "family": "swatplus_p29",
+      "fault": "unmodified base (control)",
+      "is_control": true,
+      "expected": "ok",
+      "engine": "OK",
+      "verdict": "ELSEWHERE",
+      "evidence": "warning: gwflow input files exist but the module is switched off (codes.bsn has gwflow = 0).",
+      "answer_from": "current rules, re-asked now",
+      "verdict_after_run": "ELSEWHERE"
+     },
+     {
+      "id": "F01_tdis_nper_mismatch",
+      "family": "mf6",
+      "fault": "NPER says 6 periods but 5 are defined",
+      "is_control": false,
+      "expected": "crash",
+      "engine": "BROKE",
+      "verdict": "ERROR",
+      "evidence": "error: NPER does not match the stress periods defined | mf6swatp_spike.tdis | The dimensions block says NPER = 6 but the perioddata block defines 5 period(s). MODFLOW 6 stops when they disagree (checked by running MODFLOW 6 with NPER changed).",
+      "answer_from": "current rules, re-asked now",
+      "verdict_after_run": "ERROR"
+     },
+     {
+      "id": "F02_missing_npf",
+      "family": "mf6",
+      "fault": "gwf.npf deleted",
+      "is_control": false,
+      "expected": "crash",
+      "engine": "BROKE",
+      "verdict": "ERROR",
+      "evidence": "error: MODFLOW 6 name files reference files that are not in the folder | gwf.npf (named in gwf.nam) | MODFLOW 6 stops with an error report as soon as a package file listed in mfsim.nam or a model name file cannot be opened (checked by running MOD…",
+      "answer_from": "current rules, re-asked now",
+      "verdict_after_run": "ERROR"
+     },
+     {
+      "id": "F03_outer_maximum_one",
+      "family": "mf6",
+      "fault": "OUTER_MAXIMUM 1 and a tiny closure: cannot converge",
+      "is_control": false,
+      "expected": "unknown",
+      "engine": "BROKE",
+      "verdict": "WARN",
+      "evidence": "warning: IMS allows only 1 outer iteration (OUTER_MAXIMUM 1) | gwf.ims | With OUTER_MAXIMUM 1 the solver gets a single outer iteration per time step. In MODFLOW 6.7.0 test runs this stopped with “Simulation convergence failure” in every groundwater… (+1 more)",
+      "answer_from": "current rules, re-asked now",
+      "verdict_after_run": "ERROR"
+     },
+     {
+      "id": "M01_mfn_low_units",
+      "family": "swatmf",
+      "fault": "low Fortran unit numbers in modflow.mfn",
+      "is_control": false,
+      "expected": "crash",
+      "engine": "BROKE",
+      "verdict": "WARN",
+      "evidence": "warning: Low file-unit numbers in modflow.mfn | DIS → unit 12 (line 5) · BAS6 → unit 13 (line 6) | Low Fortran unit numbers can collide with files that SWAT keeps open. Measured on the Middle Bosque model: of 9 values below 5000, 3 stopped the run …",
+      "answer_from": "current rules, re-asked now",
+      "verdict_after_run": "WARN"
+     },
+     {
+      "id": "M02_dis_short_perlen",
+      "family": "swatmf",
+      "fault": "MODFLOW time (sum PERLEN) shorter than the SWAT period",
+      "is_control": false,
+      "expected": "crash",
+      "engine": "BROKE",
+      "verdict": "ERROR",
+      "evidence": "error: MODFLOW time is shorter than the SWAT period | mf_1000.dis | The stress periods in the DIS file add up to 100 days (1 period, PERLEN summed), but SWAT simulates ≈730 days. SWAT-MODFLOW advances MODFLOW one day at a time through the stress …",
+      "answer_from": "current rules, re-asked now",
+      "verdict_after_run": "ERROR"
+     },
+     {
+      "id": "M03_link_missing",
+      "family": "swatmf",
+      "fault": "swatmf_link.txt deleted",
+      "is_control": false,
+      "expected": "crash",
+      "engine": "BROKE",
+      "verdict": "ERROR",
+      "evidence": "error: swatmf_link.txt not found | swatmf_link.txt | SWAT-MODFLOW reads this link file at start-up; without it the run crashes with an end-of-file error (checked by deleting it from a working model).",
+      "answer_from": "current rules, re-asked now",
+      "verdict_after_run": "SILENT"
+     },
+     {
+      "id": "M04_package_missing",
+      "family": "swatmf",
+      "fault": "mf_1000.upw named in modflow.mfn is deleted",
+      "is_control": false,
+      "expected": "crash",
+      "engine": "BROKE",
+      "verdict": "ERROR",
+      "evidence": "error: Name file references files that are not in the folder | modflow.mfn → mf_1000.upw | The name file lists package files that are not in the folder. MODFLOW stops as soon as it cannot open one (checked by running SWAT-MODFLOW with a package f…",
+      "answer_from": "current rules, re-asked now",
+      "verdict_after_run": "ERROR"
+     },
+     {
+      "id": "P02_gwflow_flag_on",
+      "family": "swatplus_p29",
+      "fault": "codes.bsn gwflow=1 while file.cio connects aquifer.con (gwflow files present)",
+      "is_control": false,
+      "expected": "unknown",
+      "engine": "NO-EFFECT",
+      "verdict": "WARN",
+      "evidence": "warning: codes.bsn says gwflow = 1 but file.cio does not connect gwflow.con. The two disagree. (+1 more)",
+      "answer_from": "current rules, re-asked now",
+      "verdict_after_run": "WARN"
+     },
+     {
+      "id": "P03_end_before_start",
+      "family": "swatplus_p29",
+      "fault": "time.sim end year before start year",
+      "is_control": false,
+      "expected": "crash",
+      "engine": "BROKE",
+      "verdict": "ERROR",
+      "evidence": "error: Simulation end date is before the start date | time.sim | Parsed: start day 0, year 2020 → end day 0, year 1999. The model will stop on day 1.",
+      "answer_from": "current rules, re-asked now",
+      "verdict_after_run": "ERROR"
+     },
+     {
+      "id": "P04_missing_climate",
+      "family": "swatplus_p29",
+      "fault": "a precipitation file named in weather-sta.cli is deleted",
+      "is_control": false,
+      "expected": "crash",
+      "engine": "CHANGED",
+      "verdict": "ERROR",
+      "evidence": "error: Weather files referenced but not found | weather-sta.cli → GHCND_US1TXVV0014.pcp | The station file points to climate files that are not in the folder. SWAT+ does NOT stop: it writes \"file not found\" in diagnostics.out and carries on witho…",
+      "answer_from": "current rules, re-asked now",
+      "verdict_after_run": "WARN"
+     },
+     {
+      "id": "P05_soil_numeric_null",
+      "family": "swatplus_p29",
+      "fault": "null in a numeric soil column (bd)",
+      "is_control": false,
+      "expected": "crash",
+      "engine": "CHANGED",
+      "verdict": "ERROR",
+      "evidence": "error: Null/NaN fields inside soils.sol | soils.sol — line 4: bd = null | A numeric soil property holds null or NaN. Reported often in the community as the cause of the floating invalid (error 65) crash. In one test here (null in the bulk density…",
+      "answer_from": "current rules, re-asked now",
+      "verdict_after_run": "ERROR"
+     },
+     {
+      "id": "P06_empty_time_sim",
+      "family": "swatplus_p29",
+      "fault": "time.sim truncated to 0 bytes",
+      "is_control": false,
+      "expected": "crash",
+      "engine": "BROKE",
+      "verdict": "ERROR",
+      "evidence": "error: Empty (0-byte) files that the model reads | time.sim | These are inputs that the model reads, but they contain nothing. An empty input file usually means an interrupted write by the GUI/editor and causes end-of-file crashes. Checked by emp…",
+      "answer_from": "current rules, re-asked now",
+      "verdict_after_run": "ERROR"
+     },
+     {
+      "id": "P07_unsorted_pcp_cli",
+      "family": "swatplus_p29",
+      "fault": "stations in pcp.cli no longer sorted",
+      "is_control": false,
+      "expected": "silent",
+      "engine": "CHANGED",
+      "verdict": "ERROR",
+      "evidence": "error: Station lists are not sorted | pcp.cli: 128 of 129 entries out of order | SWAT+ looks each gage up by name assuming the list is sorted. With an unsorted list most stations are reported as \"file not found\" in diagnostics.out and are ignored…",
+      "answer_from": "current rules, re-asked now",
+      "verdict_after_run": "ERROR"
+     },
+     {
+      "id": "P08_hru_rows_short",
+      "family": "swatplus_p29",
+      "fault": "hru-data.hru rows lose their last field",
+      "is_control": false,
+      "expected": "unknown",
+      "engine": "CHANGED",
+      "verdict": "ERROR",
+      "evidence": "error: Rows with a different number of fields than the header | hru-data.hru: 29644 of 29644 rows (line 3 has 9 fields, the header has 10) | SWAT+ reads each row by position. A row with fewer or more fields than the header column list is read shi…",
+      "answer_from": "current rules, re-asked now",
+      "verdict_after_run": "ERROR"
+     },
+     {
+      "id": "P09_codes_rev62_layout",
+      "family": "swatplus_p29",
+      "fault": "rev-62 column layout in codes.bsn read by a rev-61 engine",
+      "is_control": false,
+      "expected": "unknown",
+      "engine": "NO-EFFECT",
+      "verdict": "WARN",
+      "evidence": "warning: gwflow input files exist but the module is switched off (codes.bsn has gwflow = 0). (+1 more)",
+      "answer_from": "current rules, re-asked now",
+      "verdict_after_run": "WARN"
+     },
+     {
+      "id": "W01_nbyr_exceeds_climate",
+      "family": "swat2012",
+      "fault": "NBYR=60 but the climate record is ~33 years",
+      "is_control": false,
+      "expected": "crash",
+      "engine": "BROKE",
+      "verdict": "WARN",
+      "evidence": "warning: Climate file may not cover the simulation period | pcp1.pcp | file.cio asks for 60 year(s) starting 1980; pcp1.pcp contains 33 year(s) [1980–2012]. A shorter climate record makes SWAT stop or fill with generator data.",
+      "answer_from": "current rules, re-asked now",
+      "verdict_after_run": "WARN"
+     },
+     {
+      "id": "W02_sol_null",
+      "family": "swat2012",
+      "fault": "null bulk density in a .sol file",
+      "is_control": false,
+      "expected": "crash",
+      "engine": "BROKE",
+      "verdict": "ERROR",
+      "evidence": "error: Null values in soil (.sol) files | 000010001.sol | Null soil properties are a classic cause of runtime crashes and of implausible water-balance output.",
+      "answer_from": "current rules, re-asked now",
+      "verdict_after_run": "ERROR"
+     },
+     {
+      "id": "W03_missing_sol",
+      "family": "swat2012",
+      "fault": "a .sol file named by .sub/.hru is deleted",
+      "is_control": false,
+      "expected": "crash",
+      "engine": "BROKE",
+      "verdict": "ERROR",
+      "evidence": "error: Input files named by the model are not in the folder | 000010001.sol (named in 000010000.sub) | SWAT2012 stops when it cannot open an input file that a .sub, .hru or fig.fig file names (checked by running SWAT2012 with a .sol file removed).",
+      "answer_from": "current rules, re-asked now",
+      "verdict_after_run": "ERROR"
+     },
+     {
+      "id": "W04_empty_sol",
+      "family": "swat2012",
+      "fault": "a .sol file truncated to 0 bytes",
+      "is_control": false,
+      "expected": "crash",
+      "engine": "BROKE",
+      "verdict": "ERROR",
+      "evidence": "error: Empty (0-byte) files that the model reads | 000010001.sol | These are inputs that the model reads, but they contain nothing. An empty input file usually means an interrupted write by the GUI/editor and causes end-of-file crashes. Checked b…",
+      "answer_from": "current rules, re-asked now",
+      "verdict_after_run": "ERROR"
+     }
+    ]
+   },
+   "inventory": {
+    "status": "read",
+    "folders_audited": 180,
+    "by_collection": {
+     "Pecos variants": 169,
+     "Tutorial": 3,
+     "Pekin": 3,
+     "Bailey (published)": 2,
+     "Park (reference)": 3
+    },
+    "by_family": {
+     "SWAT+": 177,
+     "SWAT-MODFLOW": 2,
+     "SWAT2012": 1
+    },
+    "by_coupling": {
+     "swatplus-gwflow": 169,
+     "swatplus-lumped": 6,
+     "swatplus-modflow-nwt": 2,
+     "swat-modflow": 2,
+     "swat2012-lumped": 1
+    },
+    "note": "folders are named by collection and family only; no folder names or paths are stored"
+   },
+   "provenance": {
+    "measured_when_taken": [
+     "benchmark matrix (from the saved result file)",
+     "git commit",
+     "model inventory",
+     "precision audit (last saved result)",
+     "rule counts",
+     "test results"
+    ],
+    "reconstructed_from_saved_files": [],
+    "not_recorded": []
+   }
   }
  ],
  "milestones": [
@@ -2013,10 +3129,11 @@ window.EVOLUTION_DATA = {
     "snapshot 2026-07-11T0142_initial-release (rule counts read from git history)"
    ],
    "source": "git commit e35bfd0",
+   "phase": "checks",
    "git_state": {
     "in_working_branch": true,
     "in_published_branch": true,
-    "checked": "2026-10-09T10:32"
+    "checked": "2026-12-28T18:32"
    }
   },
   {
@@ -2038,7 +3155,8 @@ window.EVOLUTION_DATA = {
     "stop_as_error": 3,
     "silent_named": 2,
     "silent_cases": 4
-   }
+   },
+   "phase": "testing"
   },
   {
    "id": "effect-probe",
@@ -2051,23 +3169,8 @@ window.EVOLUTION_DATA = {
     "snapshot 2026-10-08T1635_before-improvements (engine column: CHANGED / NO-EFFECT)",
     "effect.json"
    ],
-   "source": "saved result files (effect probe)"
-  },
-  {
-   "id": "audit-first",
-   "date": "2026-10-08",
-   "title": "First false-alarm audit: 138 false errors on 141 working models",
-   "description": "The rules were run on 141 real models that are known to work (they ran to completion, or are published reference models). A model that works should get no error, so every error there is a false alarm. The first audit found 138.",
-   "category": "audit",
-   "evidence": [
-    "tests/audit_fp.js",
-    "git commit message of d0358d2"
-   ],
-   "source": "git commit d0358d2 and author notes (the time of the first audit run was not recorded)",
-   "metrics": {
-    "audit_false_alarms": 138,
-    "audit_working_models": 141
-   }
+   "source": "saved result files (effect probe)",
+   "phase": "testing"
   },
   {
    "id": "characterization",
@@ -2085,10 +3188,11 @@ window.EVOLUTION_DATA = {
     "tests/run_node.js (characterization suite, see the latest snapshot for its count)"
    ],
    "source": "git commit d0358d2",
+   "phase": "checks",
    "git_state": {
     "in_working_branch": true,
     "in_published_branch": true,
-    "checked": "2026-10-09T10:32"
+    "checked": "2026-12-28T18:32"
    }
   },
   {
@@ -2114,10 +3218,11 @@ window.EVOLUTION_DATA = {
     "fixed": "Rules that raised an error on models that run fine.",
     "measured_reason": "Audit on 141 working models: false errors 138 before the fixes, 0 after (commit message of d0358d2)."
    },
+   "phase": "testing",
    "git_state": {
     "in_working_branch": true,
     "in_published_branch": true,
-    "checked": "2026-10-09T10:32"
+    "checked": "2026-12-28T18:32"
    }
   },
   {
@@ -2135,10 +3240,11 @@ window.EVOLUTION_DATA = {
     "snapshot 2026-10-08T1729_multi-model-merge"
    ],
    "source": "git commit 3145c5e",
+   "phase": "checks",
    "git_state": {
     "in_working_branch": true,
     "in_published_branch": true,
-    "checked": "2026-10-09T10:32"
+    "checked": "2026-12-28T18:32"
    }
   },
   {
@@ -2156,10 +3262,11 @@ window.EVOLUTION_DATA = {
     "git commits 26fb4e1 and e59885b"
    ],
    "source": "git commits 26fb4e1 (17:36) and e59885b (17:49)",
+   "phase": "checks",
    "git_state": {
     "in_working_branch": true,
     "in_published_branch": true,
-    "checked": "2026-10-09T10:32"
+    "checked": "2026-12-28T18:32"
    }
   },
   {
@@ -2177,10 +3284,11 @@ window.EVOLUTION_DATA = {
     "git commits 95d2fb3 (21:46) and 96b1891 (21:49)"
    ],
    "source": "git commits 95d2fb3 and 96b1891",
+   "phase": "checks",
    "git_state": {
     "in_working_branch": true,
     "in_published_branch": true,
-    "checked": "2026-10-09T10:32"
+    "checked": "2026-12-28T18:32"
    }
   },
   {
@@ -2205,7 +3313,8 @@ window.EVOLUTION_DATA = {
    "correction": {
     "fixed": "Cases that were SILENT or only mentioned elsewhere before: tdis NPER mismatch, gwf.npf deleted, mf_1000.upw deleted, .sol file deleted, unsorted pcp.cli.",
     "measured_reason": "Benchmark verdict changed from SILENT/ELSEWHERE to ERROR on those five cases (see the matrix, columns 1 and 2)."
-   }
+   },
+   "phase": "checks"
   },
   {
    "id": "rules-empty-sol-apex",
@@ -2233,10 +3342,11 @@ window.EVOLUTION_DATA = {
     "fixed": "Empty time.sim, empty .sol and missing swatmf_link.txt were only a warning or an abstention; APEX had no rules at all.",
     "measured_reason": "Benchmark verdict changed to ERROR on P06, W04, M03, A02 and AM01 (matrix, columns 2 and 3)."
    },
+   "phase": "checks",
    "git_state": {
     "in_working_branch": true,
     "in_published_branch": true,
-    "checked": "2026-10-09T10:32"
+    "checked": "2026-12-28T18:32"
    }
   },
   {
@@ -2257,7 +3367,25 @@ window.EVOLUTION_DATA = {
     "stop_as_error": 12,
     "silent_named": 3,
     "silent_cases": 4
-   }
+   },
+   "phase": "testing"
+  },
+  {
+   "id": "audit-first",
+   "date": "2026-10-08",
+   "title": "First false-alarm audit: 138 false errors on 141 working models",
+   "description": "The rules were run on 141 real models that are known to work (they ran to completion, or are published reference models). A model that works should get no error, so every error there is a false alarm. The first audit found 138.",
+   "category": "audit",
+   "evidence": [
+    "tests/audit_fp.js",
+    "git commit message of d0358d2"
+   ],
+   "source": "git commit d0358d2 and author notes (the time of the first audit run was not recorded)",
+   "metrics": {
+    "audit_false_alarms": 138,
+    "audit_working_models": 141
+   },
+   "phase": "testing"
   },
   {
    "id": "mf6-convergence",
@@ -2280,10 +3408,11 @@ window.EVOLUTION_DATA = {
     "fixed": "A fault that stops MODFLOW 6 (OUTER_MAXIMUM 1 with a tiny closure) and that the tool did not mention at all (F03).",
     "measured_reason": "Benchmark verdict changed from SILENT to WARN on F03_outer_maximum_one; the engine stops with a convergence failure on that case."
    },
+   "phase": "checks",
    "git_state": {
     "in_working_branch": true,
     "in_published_branch": true,
-    "checked": "2026-10-09T10:32"
+    "checked": "2026-12-28T18:32"
    }
   },
   {
@@ -2302,10 +3431,11 @@ window.EVOLUTION_DATA = {
     "tests/run_fix_node.js (see the latest snapshot for its count)"
    ],
    "source": "git commit 177c659",
+   "phase": "checks",
    "git_state": {
     "in_working_branch": true,
     "in_published_branch": true,
-    "checked": "2026-10-09T10:32"
+    "checked": "2026-12-28T18:32"
    }
   },
   {
@@ -2323,7 +3453,8 @@ window.EVOLUTION_DATA = {
    "correction": {
     "fixed": "The audit measured the new table-rows rule with a smaller file-size cap than the page uses, so one truncated file looked like a false alarm.",
     "measured_reason": "With the page's own 40 MB cap, 141 working models, 0 false alarms from that rule. A measurement artifact of the harness, not a rule fix."
-   }
+   },
+   "phase": "testing"
   },
   {
    "id": "rule-short-rows",
@@ -2345,10 +3476,11 @@ window.EVOLUTION_DATA = {
     "fixed": "A fault that changed the results without any error or warning about it (P08).",
     "measured_reason": "Benchmark verdict changed from ELSEWHERE to ERROR on P08_hru_rows_short; before it the engine finished and the basin water balance differed from the working model."
    },
+   "phase": "checks",
    "git_state": {
     "in_working_branch": true,
     "in_published_branch": true,
-    "checked": "2026-10-09T10:32"
+    "checked": "2026-12-28T18:32"
    }
   },
   {
@@ -2369,7 +3501,8 @@ window.EVOLUTION_DATA = {
     "stop_as_error": 12,
     "silent_named": 4,
     "silent_cases": 4
-   }
+   },
+   "phase": "testing"
   },
   {
    "id": "bench-harness",
@@ -2387,10 +3520,33 @@ window.EVOLUTION_DATA = {
     "fde6f73"
    ],
    "time": "10:30",
+   "phase": "testing",
    "git_state": {
     "in_working_branch": true,
     "in_published_branch": true,
-    "checked": "2026-10-09T10:32"
+    "checked": "2026-12-28T18:32"
+   }
+  },
+  {
+   "id": "blind-round-2",
+   "date": "2026-10-09",
+   "title": "Blind test, round 2: 111 new cases scored once with frozen rules",
+   "description": "Faults and benign decoys designed and run on the real engines without calling the tool, then scored once with the rules frozen at a git tag. The cause was named for 5 of 60 faults that stop the engine and 0 of 19 that silently change results; 0 of 20 confirmed-benign decoys raised a false alarm. The pilot numbers (15/15 and 4/4) came from rules tuned on the same faults and do not predict this.",
+   "category": "benchmark",
+   "evidence": [
+    "docs/BLIND_TEST_PROTOCOL.md",
+    "docs/BLIND_TEST_RESULTS.md"
+   ],
+   "source": "results_v2_scored_frozen.json in the work folder; rules frozen at tag blind-v2-rules-frozen (commit fde6f73)",
+   "commits": [
+    "fde6f73"
+   ],
+   "time": "15:46",
+   "phase": "testing",
+   "git_state": {
+    "in_working_branch": true,
+    "in_published_branch": true,
+    "checked": "2026-12-28T18:32"
    }
   },
   {
@@ -2403,14 +3559,229 @@ window.EVOLUTION_DATA = {
     "evolution/ledger/",
     "bench/snapshot.py"
    ],
-   "source": "this folder"
+   "source": "this folder",
+   "phase": "testing"
+  },
+  {
+   "id": "ask-box",
+   "date": "2026-10-13",
+   "time": "09:18",
+   "phase": "asking",
+   "category": "design",
+   "title": "One question box, known errors and an evidence level",
+   "description": "The first screen became one box for a question or a pasted error. Known error messages are matched by rules, forum findings are searched, and each answer says how much evidence stands behind it.",
+   "commits": [
+    "2997ae5",
+    "4d74b34"
+   ],
+   "evidence": [
+    "git commit 2997ae5",
+    "git commit 4d74b34"
+   ],
+   "source": "git commit messages",
+   "git_state": {
+    "in_working_branch": true,
+    "in_published_branch": true,
+    "checked": "2026-12-28T18:32"
+   }
+  },
+  {
+   "id": "trust-ci",
+   "date": "2026-10-13",
+   "time": "13:25",
+   "phase": "testing",
+   "category": "tooling",
+   "title": "Trust section, a way to report problems, and tests on every push",
+   "description": "The page states what was and was not measured, links an issue form for wrong answers, and the automatic tests run on every change.",
+   "commits": [
+    "a484935"
+   ],
+   "evidence": [
+    "git commit a484935"
+   ],
+   "source": "git commit messages",
+   "git_state": {
+    "in_working_branch": true,
+    "in_published_branch": true,
+    "checked": "2026-12-28T18:32"
+   }
+  },
+  {
+   "id": "study-mode",
+   "date": "2026-10-13",
+   "time": "13:43",
+   "phase": "asking",
+   "category": "tooling",
+   "title": "Optional feedback mode",
+   "description": "With ?study=1 a person can rate each answer and download the records. Nothing is sent without consent.",
+   "commits": [
+    "004ff7a"
+   ],
+   "evidence": [
+    "git commit 004ff7a"
+   ],
+   "source": "git commit messages",
+   "git_state": {
+    "in_working_branch": true,
+    "in_published_branch": true,
+    "checked": "2026-12-28T18:32"
+   }
+  },
+  {
+   "id": "rename-ihydro",
+   "date": "2026-10-13",
+   "time": "",
+   "phase": "checks",
+   "category": "design",
+   "title": "Renamed iHydro Check",
+   "description": "The tool, after a short time as iHydroLab Check, became iHydro Check, with one visual identity on the page, this record and the README.",
+   "commits": [
+    "6f2210a",
+    "ac99faf"
+   ],
+   "evidence": [
+    "git commit 6f2210a",
+    "git commit ac99faf"
+   ],
+   "source": "git commit messages",
+   "git_state": {
+    "in_working_branch": true,
+    "in_published_branch": true,
+    "checked": "2026-12-28T18:32"
+   }
+  },
+  {
+   "id": "blind-round-3",
+   "date": "2026-10-19",
+   "title": "Blind test, round 3: 21 faults from real forum threads, 0 of 19 causes named",
+   "description": "Faults taken from threads of the MODFLOW and EPIC/APEX forums, written after the round-2 score was known, run on the engines without the tool and scored once with the same frozen rules. The tool named the cause of none of the 19 faults that stop the engine or change results and raised no finding on any of the 21 copies, which agrees with the narrow coverage it states for MODFLOW 6, APEX and SWAT-MODFLOW. Pooled with round 2: 5 of 98 (95% interval 2 to 11%). Every class of error the rules were not written for scored zero, so the planned improvement is class-level validators derived from the input documentation, validated on an independent round 4.",
+   "category": "benchmark",
+   "evidence": [
+    "docs/BLIND_TEST_ROUND3_PROTOCOL.md",
+    "docs/BLIND_TEST_ROUND3_RESULTS.md",
+    "docs/EVALUATION_PLAN.md",
+    "docs/DIAGNOSTIC_IMPROVEMENT_PLAN.md"
+   ],
+   "source": "results_v3_scored_frozen.json in the work folder; protocol commits 42724c7 and 27e6f0f (metric definitions and error classes fixed before the run)",
+   "phase": "testing"
+  },
+  {
+   "id": "pecos-start",
+   "date": "2026-12-02",
+   "time": "",
+   "phase": "pecos",
+   "category": "design",
+   "title": "The Pecos example: a map and answers from model runs",
+   "description": "A map of a Pecos River SWAT+ model and a question box that answers only from finished runs of releases of treated water (flow only, developer build). Questions can be typed or spoken, in English or Spanish.",
+   "commits": [
+    "914470c",
+    "f996cbd",
+    "8bff748"
+   ],
+   "evidence": [
+    "git commit 914470c",
+    "git commit f996cbd",
+    "git commit 8bff748"
+   ],
+   "source": "git commit messages",
+   "git_state": {
+    "in_working_branch": false,
+    "in_published_branch": true,
+    "checked": "2026-12-28T18:32"
+   }
+  },
+  {
+   "id": "choose-answer",
+   "date": "2026-12-03",
+   "time": "18:41",
+   "phase": "asking",
+   "category": "design",
+   "title": "Choosing how an answer is made",
+   "description": "Switches for a written answer by a local AI and for equations that decide when to answer. Both are experimental and off by default on this tab.",
+   "commits": [
+    "f574617"
+   ],
+   "evidence": [
+    "git commit f574617"
+   ],
+   "source": "git commit messages",
+   "git_state": {
+    "in_working_branch": false,
+    "in_published_branch": true,
+    "checked": "2026-12-28T18:32"
+   }
+  },
+  {
+   "id": "pecos-limits",
+   "date": "2026-12-10",
+   "time": "",
+   "phase": "pecos",
+   "category": "design",
+   "title": "Saying what was not run",
+   "description": "The example gained a second route (treated water replacing pumping) and answers questions about salts, crops, fish or drinking water with \"Not run\", plus what was measured in pilot plants.",
+   "commits": [
+    "9257938",
+    "9661235"
+   ],
+   "evidence": [
+    "git commit 9257938",
+    "git commit 9661235"
+   ],
+   "source": "git commit messages",
+   "git_state": {
+    "in_working_branch": false,
+    "in_published_branch": true,
+    "checked": "2026-12-28T18:32"
+   }
+  },
+  {
+   "id": "pecos-corrected",
+   "date": "2026-12-28",
+   "time": "16:24",
+   "phase": "pecos",
+   "category": "benchmark",
+   "title": "Model fault found and all runs made again",
+   "description": "The model was losing the water that seeps through the river bed. Every run shown was made again with the fault fixed, and texts, charts and map follow the new runs.",
+   "commits": [
+    "2bcf649"
+   ],
+   "evidence": [
+    "git commit 2bcf649"
+   ],
+   "source": "git commit messages",
+   "git_state": {
+    "in_working_branch": false,
+    "in_published_branch": true,
+    "checked": "2026-12-28T18:32"
+   }
+  },
+  {
+   "id": "readiness",
+   "date": "2026-12-28",
+   "time": "",
+   "phase": "asking",
+   "category": "rules",
+   "title": "Answers, file checks and layout tightened",
+   "description": "Under a known error no other error is offered, suggested questions keep their context, an empty input that the model reads is reported (an empty gwflow.input as an error), and an \"Early version\" notice says what works and what does not. One planted fault was added for each check the upload cards announce.",
+   "commits": [
+    "9f72853"
+   ],
+   "evidence": [
+    "git commit 9f72853"
+   ],
+   "source": "git commit messages",
+   "git_state": {
+    "in_working_branch": false,
+    "in_published_branch": true,
+    "checked": "2026-12-28T18:32"
+   }
   }
  ],
  "milestones_meta": {
   "schema": 1,
   "note": "Hand-curated and chronological. Add new milestones at the end (or in date order); each one names where its numbers come from. Numbers are only those measured in a ledger snapshot, printed in a git commit message, or given by the author. 'commits' lets the dashboard check live whether a change is merged into the working branch and into main (the published branch).",
   "integration_branch": "multi-model",
-  "published_branch": "main",
+  "published_branch": "origin/main",
   "categories": {
    "characterization": "Model characterization",
    "rules": "Rules",
@@ -2419,6 +3790,109 @@ window.EVOLUTION_DATA = {
    "design": "Design",
    "publication": "Publication",
    "tooling": "Tooling"
+  },
+  "phases": [
+   {
+    "id": "checks",
+    "title": "Checking model files",
+    "line": "A page that reads the input files and says what looks wrong, before the run."
+   },
+   {
+    "id": "testing",
+    "title": "Testing the checks",
+    "line": "Faults injected on purpose, an audit on working models, then two blind tests."
+   },
+   {
+    "id": "asking",
+    "title": "Asking questions",
+    "line": "One box for questions and pasted errors, answered from known errors and forum findings."
+   },
+   {
+    "id": "pecos",
+    "title": "The Pecos example",
+    "line": "Questions answered from finished runs of a real river model."
+   }
+  ],
+  "blind": {
+   "note": "Scored once each, with the rules frozen before scoring (tag blind-v2-rules-frozen, 9 October 2026). The rules have changed since, so these are not scores for today's version. The next independent test (round 4) is drafted and has not been run.",
+   "tiles": [
+    {
+     "k": "Faults whose cause was named",
+     "n": 5,
+     "of": 98,
+     "d": "Rounds 2 and 3 pooled, faults that stop the program or change its results. 95 % interval 2 to 11 %."
+    },
+    {
+     "k": "Faults that stop the program",
+     "n": 5,
+     "of": 60,
+     "d": "Round 2: new cases written without running the tool."
+    },
+    {
+     "k": "Faults that silently change results",
+     "n": 0,
+     "of": 19,
+     "d": "Round 2."
+    },
+    {
+     "k": "Faults taken from forum threads",
+     "n": 0,
+     "of": 19,
+     "d": "Round 3: MODFLOW 6, APEX and SWAT-MODFLOW faults, where the checks are thinnest."
+    },
+    {
+     "k": "False alarms on harmless edits",
+     "n": 0,
+     "of": 20,
+     "d": "Round 2."
+    }
+   ],
+   "table": {
+    "head": [
+     "Test",
+     "Stops the program: cause named",
+     "Changes results silently: cause named",
+     "False alarms"
+    ],
+    "rows": [
+     [
+      "Development: 22 faults the rules were tuned on (9 Oct)",
+      "15 of 15",
+      "4 of 4",
+      "0 of 6 controls"
+     ],
+     [
+      "Blind round 2: 111 new cases",
+      "5 of 60",
+      "0 of 19",
+      "0 of 20 harmless edits"
+     ],
+     [
+      "Blind round 3: faults from forum threads",
+      "0 of 19 (stop or change results, together)",
+      "",
+      "not measured"
+     ]
+    ]
+   },
+   "documents": [
+    [
+     "Protocol, round 2",
+     "docs/BLIND_TEST_PROTOCOL.md"
+    ],
+    [
+     "Results, round 2",
+     "docs/BLIND_TEST_RESULTS.md"
+    ],
+    [
+     "Protocol, round 3",
+     "docs/BLIND_TEST_ROUND3_PROTOCOL.md"
+    ],
+    [
+     "Results, round 3",
+     "docs/BLIND_TEST_ROUND3_RESULTS.md"
+    ]
+   ]
   }
  }
 };
