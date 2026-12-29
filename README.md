@@ -2,22 +2,24 @@
 
 # iHydro Check
 
+[![tests](https://github.com/dauresy/check/actions/workflows/tests.yml/badge.svg)](https://github.com/dauresy/check/actions/workflows/tests.yml)
+[![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
+**[Try it in your browser](https://dauresy.github.io/check/)** &middot; [How it was built, in nine steps](https://dauresy.github.io/check/evolution/) &middot; [Report a problem](https://github.com/dauresy/check/issues/new/choose) &middot; Early version
+
 **iHydro Check** (formerly *Hydra Check*) — understand and validate existing hydrologic models. It is the first of a planned family from the iHydroLab research group: *iHydro Build* (construct models automatically from specifications) and *iHydro Hybrid* (combine physics-based and data-driven components).
 
 A free, private, in-browser pre-run checker. It first works out **what you gave it** (SWAT2012, SWAT+ rev 61/62 and older formats, SWAT-MODFLOW, SWAT+MODFLOW, MODFLOW 2005/NWT/USG/6, APEX, APEX-MODFLOW, and the groundwater module or coupling in use), then checks it. Full rule sets exist for SWAT2012, SWAT+, SWAT-MODFLOW and MODFLOW; MODFLOW 6 has six checks (name-file references, NPER, convergence failures recorded in a run's listing, and three IMS settings that made test models fail to converge); APEX has basic checks (empty control files, the APEX-MODFLOW link file).
 Ask a question or paste an error message, or drop your model folder, and get a diagnosis — no upload,
 no account, no server.
 
-**Live tool:** https://dauresy.github.io/check/
-
-**How it got here (tests, results, corrections, milestones):** https://dauresy.github.io/check/evolution/ ; benchmark method and limits in [`bench/README.md`](bench/README.md); blind-test protocol in [`docs/BLIND_TEST_PROTOCOL.md`](docs/BLIND_TEST_PROTOCOL.md).
+<p align="center"><a href="https://dauresy.github.io/check/"><img src="assets/screenshot.png" alt="The iHydro Check page: a box to ask or paste an error, a file check and a Pecos example" width="760"></a></p>
 
 ## What this is
 
-Two tiers, built from a taxonomy of thousands of user-reported implementation issues mined
-from the official SWAT, SWAT+, SWAT-MODFLOW, and MODFLOW communities (2009–2026):
-
-Two doors, one rule: if you type, everything goes in the same box; if you bring files, they go to the file check.
+Built from a taxonomy of thousands of user-reported implementation issues from the public SWAT, SWAT+,
+SWAT-MODFLOW and MODFLOW communities (2009–2026). If you type, everything goes in one box; if you bring files,
+they go to the file check; and there is one worked example of a model on a map.
 
 - **Ask or paste an error** — one box. A pasted error is first matched, instantly and
   without a model, against known error messages with a documented cause and fix (each links to the
@@ -27,10 +29,9 @@ Two doors, one rule: if you type, everything goes in the same box; if you bring 
   A written answer is generated only if you have a local model running (via
   [Ollama](https://ollama.com)), entirely on your machine. This door is a beta and has not been
   benchmarked yet.
-- **Check my files** — a deterministic, rule-based checker. Instant, offline, zero hallucination
-  risk: every finding names the exact file/line or pattern that triggered it. Answers the
-  **documentable majority** of setup, crash, and configuration questions, and tells you when a
-  question is *not* documentable so you don't get a false-confidence answer.
+- **Check my files** — a rule-based checker that runs in your browser before you run the model.
+  Every finding names the file or pattern that triggered it. The rules cover a limited set of problems:
+  a clean report does not mean the model is fine (see the numbers below).
 - **Example: Pecos** — a ready-made example of a model on a map (a SWAT+ model of the Pecos River
   with a groundwater module). Click the river, or ask in English or Spanish what a release of treated
   produced water would do (to the river, or to the water table if it replaces irrigation pumping); each
@@ -43,16 +44,28 @@ resolves the same procedural questions that get asked hundreds of times, and it 
 well-formed report (framework, version, error, files, what you already tried) for the
 genuinely hard questions, so human experts can answer in one round instead of three.
 
-See the in-app **"How this works & trust"** page for the full methodology, or the paper
-below for the underlying research.
+See the in-app **"How this works & trust"** page for the full method.
+
+## How well does it work? (measured)
+
+We break working models on purpose, run the real programs on the broken copies, and ask the tool what it sees **before** any run. The rules were frozen before each blind round was scored.
+
+| Test | Result |
+|---|---|
+| Blind round 2: 111 new cases (SWAT2012, SWAT+, SWAT-MODFLOW, MODFLOW 6, APEX, APEX-MODFLOW) | cause named for 5 of 60 faults that stop the program and 0 of 19 that silently change results |
+| Blind round 3: faults taken from real forum threads | cause named for 0 of 19; no finding raised on any copy |
+| Both rounds | **5 of 98 (95% interval 2 to 11%)** |
+| False alarms on harmless edits (round 2) | 0 of 20 |
+
+The checks are quiet on working models, but narrow: they catch the problems their rules were written for. Results: [round 2](docs/BLIND_TEST_RESULTS.md), [round 3](docs/BLIND_TEST_ROUND3_RESULTS.md); method and limits: [`bench/README.md`](bench/README.md). The question-answering part has not been benchmarked.
 
 ## Why you can trust it
 
-- **100% client-side.** All analysis, retrieval, and PDF indexing run in your browser. Written
-  answers (Tier 2) are generated only by a model running on *your* machine — nothing is ever
-  sent to a third-party API. Safe for proprietary or client basin models.
-- **Traceable.** Every finding names the file/line and the specific pattern that triggered it.
-  Nothing is a black-box guess.
+- **Your files stay on your computer.** Model files and pasted text are analysed in your browser. Written
+  answers, when you use them, come from a model running on *your* machine; nothing you type or drop is sent to
+  a third-party service. (The page downloads its search model and three pinned libraries from a public network.)
+- **Traceable.** Every finding names the file and the pattern that triggered it, and an answer says which kind
+  of source supports it. Nothing is a black-box guess.
 - **Attributed, not copied.** Recurring community solutions are re-expressed and attributed at
   the community level (e.g. "as commonly advised in the SWAT-MODFLOW group") — no verbatim
   forum posts are reproduced.
@@ -88,22 +101,20 @@ issue categories identified in the underlying taxonomy — the ones with a docum
 fix (null soil fields, inverted simulation dates, low MODFLOW file-unit numbers, missing
 name-file references, solver non-convergence signatures, and others). **Theoretical / frontier**
 categories (e.g. boundary-condition conceptualization, joint-calibration strategy) are
-deliberately excluded from automation by design — see the paper for the rationale
-(the "complexity frontier" concept).
+deliberately left out of automation: they need an expert's judgement.
 
 ## Citation
 
 If you use the tool, please cite the software:
 
-> Serrano, D., & Park, S. (2026). *iHydro Check* (version 0.1.0) [Computer software]. https://github.com/dauresy/check
+> Serrano Suarez, D., & Park, S. (2026). *iHydro Check* (version 0.1.0) [Computer software]. https://github.com/dauresy/check
 
 A DOI will be added here when the first release is archived. `CITATION.cff` is included for GitHub's "Cite this repository" button.
 
-For the study behind the rules (the taxonomy of failures built from community threads), please also cite:
+A related manuscript, on how experts answer in these communities and a design for choosing between answering, asking and declining:
 
-> Serrano, D., & Park, S. (2026). *A Cross-Model Taxonomy of Implementation
-> Failures in Hydrological Modeling Frameworks: Empirical Foundations for a Knowledge-Grounded
-> Diagnostic Assistant.* [Manuscript in preparation].
+> Serrano Suarez, D., & Park, S. (2026). *Answer, ask, or decline? A cost-aware design for supporting
+> hydrological modelling questions, learned from four expert communities.* [Manuscript in preparation].
 
 ## Reproducing this for another modeling community
 
@@ -111,7 +122,11 @@ The rule-extraction methodology is model-agnostic. In short: mine a technical fo
 apply grounded-theory coding to build a taxonomy, classify each issue's *nature* (procedural
 vs. theoretical vs. configuration vs. bug), extract deterministic signatures for the
 high-frequency procedural/configuration categories, and deliberately exclude the theoretical
-frontier from automation. Full methodology is described in the paper above.
+frontier from automation. The scripts, coding scheme and data of that study are not public yet.
+
+## Contributing
+
+Corrections to a rule, missing checks and real error messages are the most useful: see [`CONTRIBUTING.md`](CONTRIBUTING.md). What changed, by version: [`CHANGELOG.md`](CHANGELOG.md).
 
 ## License
 
@@ -122,5 +137,5 @@ upon peer-reviewed publication.
 
 ## Authors
 
-David Serrano¹, Seonggyu Park¹
+David Serrano Suarez¹, Seonggyu Park¹
 ¹ Dept. of Civil, Environmental, and Construction Engineering, Texas Tech University

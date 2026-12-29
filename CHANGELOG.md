@@ -1,0 +1,16 @@
+# Changelog
+
+Notable changes, newest first. Test results are in `docs/`; the dated record is in [`evolution/`](https://dauresy.github.io/check/evolution/).
+
+## 0.1.0 (not yet released)
+
+* **Check my files:** reads the input files of a SWAT, SWAT+, SWAT-MODFLOW, SWAT+MODFLOW, MODFLOW (2005, NWT, USG, 6), APEX or APEX-MODFLOW model before a run, identifies what it is, and reports findings with the file and the reason. Each family states what it does not check.
+* **Ask or paste an error:** matches a pasted error message to known errors with documented causes, and answers questions from community findings and any PDFs you add, showing how much evidence stands behind the answer. A local model (Ollama) is optional.
+* **Example: Pecos:** a model on a map, with answers read from finished runs, "Not run" when no run holds the answer, and a test of whether the equations help.
+* **Feedback mode** (`?study=1`): optional and off by default; nothing is sent anywhere.
+* **Fixed, December 2026:** the Pecos numbers were recomputed after correcting a program fault that removed channel-bed seepage from the river without giving it to the aquifer.
+* **Tested:** two blind rounds, cause named for 5 of 98 faults (95% interval 2 to 11%), 0 of 20 false alarms on harmless edits. The question-answering part has not been benchmarked.
+
+## Earlier
+
+* 2026-07-10: first public version, later renamed from *Hydra Check* to *iHydro Check*.
