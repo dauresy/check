@@ -2614,7 +2614,7 @@
     ai: {
       n: '4', name: 'AI writes', tag: 'wording only',
       what: 'A language model that runs on your computer (through Ollama) writes a short answer using only the passages, and cites them. Nothing is sent to a server.',
-      how: ['The passages are placed in the prompt with the question.', 'The model writes the text and cites the passages as [1], [2].', 'Off, or not installed: you get the closest passage as it is.'],
+      how: ['The passages are placed in the prompt with the question.', 'The model writes the text and cites the passages as [1], [2].', 'When a known error matches, its card is the answer and the model writes nothing.', 'Off, or not installed: you get the closest passage as it is.'],
       limit: 'A small model can word an answer badly or go beyond the passages. Read the cited passages; the equations never let the text change the decision.',
       anchor: '#4-the-ai-writer'
     }
@@ -7359,7 +7359,7 @@ const EXPERT_CFG = (window.HDA && HDA.expertConfig) ? HDA.expertConfig(location.
     EXPERT_CFG.llm = ai.checked ? 'auto' : 'off'; EXPERT_CFG.eq = eq.checked; EXPERT_CFG.kappa = parseFloat(k.value);
     kw.hidden = !eq.checked; ko.textContent = EXPERT_CFG.kappa.toFixed(2);
     let srcOn = []; try{ srcOn = [SRC.community && 'forum findings', SRC.signatures && 'known errors', SRC.docs && 'your documents'].filter(Boolean); }catch(_){ srcOn = ['forum findings', 'known errors', 'your documents']; }
-    mode.textContent = 'Now: rules; ' + (srcOn.length ? 'search of ' + srcOn.join(', ') : 'no sources on') + '; ' + (eq.checked ? 'equations decide whether to answer; ' : 'no equations; ') + (ai.checked ? (ollamaModel ? 'the AI (' + ollamaModel + ') writes the text.' : 'no local AI found on this computer, so you get the closest passages.') : 'AI off, you get the closest passages.');
+    mode.textContent = 'Now: rules; ' + (srcOn.length ? 'search of ' + srcOn.join(', ') : 'no sources on') + '; ' + (eq.checked ? 'equations decide whether to answer; ' : 'no equations; ') + (ai.checked ? (ollamaModel ? 'the AI (' + ollamaModel + ') writes the text, except for a known error, which its card answers.' : 'no local AI found on this computer, so you get the closest passages.') : 'AI off, you get the closest passages.');
     const get = document.querySelector('#howBox .how-get'), got = document.querySelector('#howBox .how-ai-st');
     if(get) get.hidden = !!ollamaModel; if(got) got.textContent = ollamaModel ? '(' + ollamaModel + ')' : '(no model found)';
     try{ localStorage.setItem('hdaModes', JSON.stringify({ ai: ai.checked, eq: eq.checked, k: EXPERT_CFG.kappa })); }catch(_){}
@@ -7806,6 +7806,7 @@ $('ragAskBtn').onclick = async ()=>{
   const EQ = (EXPERT_CFG.eq && !bypassed && HDA.eqTab1) ? HDA.eqTab1.evaluate(ranked, EXPERT_CFG.kappa) : null;   /* equations E1 to E3 on the passages: they decide, the model only words */
   let EQflag = false;
   const frontier = FRONTIER_RE.test(q);
+  const cardOnly = hits.length > 0 && !EXPERT_CFG.lab;   /* a known error answers alone: nothing next to the card that could say otherwise */
 
   let html = '';
   let answerBlock = '';
@@ -7820,7 +7821,7 @@ $('ragAskBtn').onclick = async ()=>{
       <i>${esc(suggested.cite)}</i></div>`;
   }
 
-  if(ollamaModel && llmAllowed && !bypassed && (!EQ || EQ.answer)){
+  if(!cardOnly && ollamaModel && llmAllowed && !bypassed && (!EQ || EQ.answer)){
     el.innerHTML = '<span class="muted">Writing an answer on this computer…</span>';
     const ctxItems = EQ ? EQ.topItems : ranked;                       /* with the equations on, the model sees only the passages of the reading they chose */
     const ctx = ctxItems.map(ctxLine).join('\n\n');
@@ -7836,7 +7837,7 @@ $('ragAskBtn').onclick = async ()=>{
       ? `<div class="rag-gen"><div class="lbl">Answer · written on this computer by ${esc(ollamaModel)} from the sources below</div>${esc(gen)}</div>`
       : '';
   }
-  if(!answerBlock){
+  if(!answerBlock && !cardOnly){
     /* under a known-error card or a published guideline, another known error is a different problem: it is not offered */
     const answered = hits.length > 0 || !!guide;
     const order = (EQ && EQ.answer && EQ.topItems.length) ? [...EQ.topItems, ...ranked] : ranked;
@@ -7872,14 +7873,14 @@ $('ragAskBtn').onclick = async ()=>{
   const stuck = !hits.length || ['low','none','judg'].includes(evi.level);
   const noteShow = (EXPERT_CFG.lab && EXPERT_CFG.notes && !bypassed) ? (EXPERT_CFG.policy ? gateNote : (noteHits[0] || null)) : null;
   const usedAI = answerBlock.indexOf('Answer · written on this computer') >= 0;
-  const howMade = `<div class="how-made"><b>How this answer was made</b> · ${hits.length ? 'known-error rules matched ' + hits.length + ' · ' : ''}search of ${ranked.length} passages · ${usedAI ? 'a local AI (' + esc(ollamaModel) + ') wrote the text' : (EXPERT_CFG.llm === 'off' ? 'AI off: closest passage shown' : ollamaModel && EQ && !EQ.answer ? 'the equations declined, so no AI text: closest passage shown' : ollamaModel ? 'the local AI gave no text: closest passage shown' : (hits.length || guide) ? 'no local AI used' : 'no local AI found: closest passage shown')} · ${EQ ? 'equations on (κ = ' + EQ.kappa.toFixed(2) + ')' : 'equations off'} · <a href="https://github.com/dauresy/check/blob/main/docs/HOW_ANSWERS_ARE_MADE.md" target="_blank" rel="noopener">what these mean</a></div>`;
-  el.innerHTML = `<div class="ans-primary">${howMade}${bypassed ? '<div class="expert-card"><b>Not an answer.</b> The tool did not have enough to name a cause. These are the closest passages, shown because you asked; read them as leads.</div>' : ''}${noteShow ? HDA.expertNoteCardHTML(noteShow) : ''}${knownHtml}${hits.length && usedAI ? '<p class="also-lbl">Also found in the documents and forum findings:</p>' : ''}${answerBlock}${EQflag ? '<p class="muted">Check: the written text cites a passage the equations did not select.</p>' : ''}${EQ ? HDA.eqTab1.html(EQ) : ''}${bypassed || (EQ && !EQ.answer) || ((hits.length || guide) && !usedAI) ? '' : confidenceSimple(evi)}`
+  const howMade = `<div class="how-made"><b>How this answer was made</b> · ${hits.length ? 'known-error rules matched ' + hits.length + ' · ' : ''}search of ${ranked.length} passages · ${usedAI ? 'a local AI (' + esc(ollamaModel) + ') wrote the text' : cardOnly ? 'a known error matched, so its card is the answer (no AI text)' : (EXPERT_CFG.llm === 'off' ? 'AI off: closest passage shown' : ollamaModel && EQ && !EQ.answer ? 'the equations declined, so no AI text: closest passage shown' : ollamaModel ? 'the local AI gave no text: closest passage shown' : (hits.length || guide) ? 'no local AI used' : 'no local AI found: closest passage shown')} · ${cardOnly && EQ ? 'equations not needed' : EQ ? 'equations on (κ = ' + EQ.kappa.toFixed(2) + ')' : 'equations off'} · <a href="https://github.com/dauresy/check/blob/main/docs/HOW_ANSWERS_ARE_MADE.md" target="_blank" rel="noopener">what these mean</a></div>`;
+  el.innerHTML = `<div class="ans-primary">${howMade}${bypassed ? '<div class="expert-card"><b>Not an answer.</b> The tool did not have enough to name a cause. These are the closest passages, shown because you asked; read them as leads.</div>' : ''}${noteShow ? HDA.expertNoteCardHTML(noteShow) : ''}${knownHtml}${hits.length && usedAI ? '<p class="also-lbl">Also found in the documents and forum findings:</p>' : ''}${answerBlock}${EQflag ? '<p class="muted">Check: the written text cites a passage the equations did not select.</p>' : ''}${EQ && !cardOnly ? HDA.eqTab1.html(EQ) : ''}${bypassed || cardOnly || (EQ && !EQ.answer) || ((hits.length || guide) && !usedAI) ? '' : confidenceSimple(evi)}`
     + `<div class="ans-actions"><button type="button" class="action" id="evBtn">See evidence</button> <button type="button" class="action" id="advBtn">Advanced settings</button>`
     + (stuck ? ` <button type="button" class="action" id="stuckBtn">Still stuck? Draft a post</button>` : '') + `</div></div>`
     + `<div id="evPanel" class="ev-panel" hidden>${html}</div>`;
   if(EXPERT_CFG.lab){
     el.dataset.config = cfgLabel; if(bypassed) el.dataset.expertRule = 'bypassed';
-    window.HDA_LAST = Object.assign(window.HDA_LAST || {}, { query:q, config:cfgLabel, shown:bypassed ? 'leads' : 'answer', note:noteShow ? noteShow.id : '', evidenceLevel:evi.level, written:!!(ollamaModel && llmAllowed && !bypassed && (!EQ || EQ.answer)), eq: EQ ? { pmax:EQ.pmax, answer:EQ.answer, top:EQ.topLabel, kappa:EQ.kappa, citesOutside:EQflag } : null });
+    window.HDA_LAST = Object.assign(window.HDA_LAST || {}, { query:q, config:cfgLabel, shown:bypassed ? 'leads' : 'answer', note:noteShow ? noteShow.id : '', evidenceLevel:evi.level, written:!!(!cardOnly && ollamaModel && llmAllowed && !bypassed && (!EQ || EQ.answer)), eq: EQ ? { pmax:EQ.pmax, answer:EQ.answer, top:EQ.topLabel, kappa:EQ.kappa, citesOutside:EQflag } : null });
   }
   $('evBtn').onclick = ()=>{ const pn = $('evPanel'); pn.hidden = !pn.hidden; $('evBtn').textContent = pn.hidden ? 'See evidence' : 'Hide evidence'; };
   $('advBtn').onclick = ()=>openAdvanced();

@@ -52,6 +52,8 @@ To use it: [download Ollama](https://ollama.com/download) and run `ollama pull q
 
 **Limit.** A small model can word an answer badly or go beyond the passages. Read the cited passages. When the equations are on, they decide whether the page answers; the text is not allowed to change that decision, and a check flags a citation to a passage that was not selected.
 
+When a pasted error matches a known error, the model is not asked: the card of that error is the whole answer, and the passages stay under "See evidence".
+
 ## 5. Finished runs (the Pecos example)
 
 Every figure of the Pecos example comes from runs that were made with the project model, and a ledger lists what was not run (salts, fish, crops). Two layers can be added under the question box; neither changes a figure.

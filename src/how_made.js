@@ -53,7 +53,7 @@
     ai: {
       n: '4', name: 'AI writes', tag: 'wording only',
       what: 'A language model that runs on your computer (through Ollama) writes a short answer using only the passages, and cites them. Nothing is sent to a server.',
-      how: ['The passages are placed in the prompt with the question.', 'The model writes the text and cites the passages as [1], [2].', 'Off, or not installed: you get the closest passage as it is.'],
+      how: ['The passages are placed in the prompt with the question.', 'The model writes the text and cites the passages as [1], [2].', 'When a known error matches, its card is the answer and the model writes nothing.', 'Off, or not installed: you get the closest passage as it is.'],
       limit: 'A small model can word an answer badly or go beyond the passages. Read the cited passages; the equations never let the text change the decision.',
       anchor: '#4-the-ai-writer'
     }
