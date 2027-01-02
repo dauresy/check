@@ -79,6 +79,13 @@ ok(label('SWAT crashes with no message').includes('stops'), 'a crash with no mes
 ok(label('forrtl: severe (24): end-of-file during read') === '', 'an exact message is not vague');
 ok(label('MODFLOW failed to converge') === '', 'a named problem is not vague');
 ok(label('error 65') === '', 'an error number is not vague');
+const P = eval('(function(){' + cut('function wholeSentences', 'function passageHtml') + cut('function joinPdfItems', 'async function ingest') + 'return { wholeSentences, joinPdfItems }; })()');
+const list = P.wholeSentences('Place these files in one folder: 1. SWAT input files 2. MODFLOW input files 3. The linking file.', 600, false);
+ok(list.length === 4 && list[1] === '1. SWAT input files' && list[3] === '3. The linking file.', 'list numbers stay with their item');
+ok(P.wholeSentences('The curve number was 5. Then the run stopped.', 600, false)[0] === 'The curve number was 5.', 'a sentence ending in a number is left alone');
+const it = (str, x, w) => ({ str, width: w, height: 10, transform: [1, 0, 0, 1, x, 100] });
+ok(P.joinPdfItems([it('R', 0, 6), it('UNNING', 6, 40), it('A', 52, 6)]) === 'RUNNING A', 'pieces of one word are joined, words stay apart');
+ok(P.joinPdfItems([it('M', 0, 8), it(' ', 8, 0), it('ODEL', 8, 30)]) === 'MODEL', 'a space of zero width inside a word is dropped');
 ok(label('How do I set ESCO in SWAT?') === '', 'no checklist for a parameter question');
 const shown = (q, fw) => F.sameFamily({ type:'signature', fw }, F.askedFamilies(q));
 ok(!shown('segmentation fault in SWAT', 'APEX / EPIC'), 'no APEX card for a SWAT question');

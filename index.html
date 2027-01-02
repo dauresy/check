@@ -8163,6 +8163,19 @@ dz.ondragleave = ()=>dz.classList.remove('over');
 dz.ondrop = e=>{ e.preventDefault(); dz.classList.remove('over'); ingest([...e.dataTransfer.files]); };
 fi.onchange = ()=>ingest([...fi.files]);
 
+/* A PDF gives a line in pieces. A space goes between two only if there is a gap: without this, small capitals read "R UNNING". */
+function joinPdfItems(items){
+  let out = '', prev = null;
+  for(const it of items){
+    if(prev && !it.str.trim() && it.width < 0.05 * (prev.height || 10)) continue;   /* a space with no width is not a space */
+    const touching = prev && !prev.hasEOL && it.transform && prev.transform
+      && Math.abs(it.transform[5] - prev.transform[5]) < 2
+      && it.transform[4] - (prev.transform[4] + prev.width) < 0.15 * (prev.height || it.height || 10);
+    out += (prev && !touching ? ' ' : '') + it.str;
+    prev = it;
+  }
+  return out;
+}
 async function ingest(files){
   const pdfs = files.filter(f=>/\.pdf$/i.test(f.name));
   if(!pdfs.length){ return; }
@@ -8207,7 +8220,7 @@ async function ingest(files){
       let text = '';
       try{
         const tc = await (await pdf.getPage(p)).getTextContent();
-        text = tc.items.map(i=>i.str).join(' ').replace(/\s+/g,' ').trim();
+        text = joinPdfItems(tc.items).replace(/\s+/g,' ').trim();
       }catch(_){ /* unreadable page — skip, keep going */ }
       for(const ch of chunkText(text)){
         if(ch.trim().length < 40) continue;
@@ -8236,6 +8249,15 @@ function wholeSentences(t, max, cut){
   const parts = (s.match(/(?:[^.!?]|[.!?](?!\s|$))+(?:[.!?]+|$)/g) || [s]).map(x => x.trim()).filter(Boolean);
   /* "e.g.", "Fig.", "et al." do not end a sentence */
   for(let i = parts.length - 2; i >= 0; i--) if(/(?:\b(?:e\.g|i\.e|et al|vs|approx|Fig|Eq|No|Dr)\.)$/.test(parts[i])) parts.splice(i, 2, parts[i] + ' ' + parts[i + 1]);
+  /* a numbered list: the split leaves each number at the end of the line before, so hand it to the line it belongs to */
+  const tail = parts.map(p=>{ const m = p.match(/(?:^|[\s:])(\d{1,2})\.$/); return m ? +m[1] : null; });
+  for(let i = parts.length - 2; i >= 0; i--){
+    const n = tail[i]; if(n === null || !tail.some((m, j)=>j !== i && m !== null && Math.abs(m - n) === 1 && Math.abs(j - i) <= 2)) continue;
+    parts[i + 1] = n + '. ' + parts[i + 1];
+    parts[i] = parts[i].replace(/\s*\d{1,2}\.$/, '');
+  }
+  for(let i = parts.length - 1; i >= 0; i--) if(!parts[i]) parts.splice(i, 1);
+  if(cut && parts.length > 1 && /^[\d.\s]+$/.test(parts[0])) parts.shift();   /* page and section numbers from a PDF header */
   if(cut && parts.length > 2){
     if(!/^[A-Z0-9"'(\[]/.test(parts[0]) || /^[a-z]*[)\]]/.test(parts[0])) parts.shift();
     if(parts.length > 1 && !/[.!?]$/.test(parts[parts.length - 1])) parts.pop();
