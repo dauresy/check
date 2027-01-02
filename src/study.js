@@ -198,6 +198,8 @@
       '<div class="row"><span class="study-note" id="studyStatus">Nothing leaves this page until you tick the first box and press Send.</span>' +
       '<details><summary>Preview what would be sent</summary><pre id="studyPreview"></pre></details></div>';
     document.body.insertBefore(bar, document.body.firstChild);
+    var theme = document.getElementById('themeBtn');          /* it floats in the top right corner: on the bar it would cover "Send results" */
+    if (theme) { theme.style.position = 'static'; bar.querySelector('.row').appendChild(theme); }
 
     function payload() { return toExportPayload(log, consent); }
     function refresh() {

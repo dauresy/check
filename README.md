@@ -10,9 +10,21 @@
 <img src="https://img.shields.io/badge/status-early_version-orange.svg" alt="status: early version">
 </p>
 
-<p align="center"><a href="https://dauresy.github.io/check/"><b>&#9654; Try it now</b></a> &nbsp;&middot;&nbsp; <a href="https://dauresy.github.io/check/video/iHydro_Check_tour.mp4">2-minute tour (video)</a> &nbsp;&middot;&nbsp; <a href="https://dauresy.github.io/check/evolution/">How it was built, in nine steps</a> &nbsp;&middot;&nbsp; <a href="https://github.com/dauresy/check/issues/new/choose">Report a problem</a></p>
+<p align="center"><a href="https://dauresy.github.io/check/"><b>&#9654; Try it now</b></a> &nbsp;&middot;&nbsp; <a href="#videos">Five short videos</a> &nbsp;&middot;&nbsp; <a href="https://dauresy.github.io/check/evolution/">How it was built, in nine steps</a> &nbsp;&middot;&nbsp; <a href="https://github.com/dauresy/check/issues/new/choose">Report a problem</a></p>
 
 <p align="center"><a href="https://dauresy.github.io/check/"><img src="assets/demo.gif" alt="An error message is typed into the box, Ask is pressed, and the page shows the known cause and the recommended action" width="700"></a></p>
+
+## Videos
+
+Text on screen, no sound. Also on the [home page](https://dauresy.github.io/check/).
+
+| | Watch | For | What you see | Length |
+|---|---|---|---|---|
+| <a href="https://dauresy.github.io/check/video/iHydro_Check_1_why.mp4"><img src="video/thumb_1.jpg" width="150" alt="Video 1"></a> | [**1 · Why iHydro Check**](https://dauresy.github.io/check/video/iHydro_Check_1_why.mp4) | Everyone, start here | Why the tool exists, what it does, how it got here | 2:42 |
+| <a href="https://dauresy.github.io/check/video/iHydro_Check_2_ask.mp4"><img src="video/thumb_2.jpg" width="150" alt="Video 2"></a> | [**2 · Ask a question**](https://dauresy.github.io/check/video/iHydro_Check_2_ask.mp4) | Modellers | A known error, a symptom, your PDF manual, a local AI, and when it says no | 2:34 |
+| <a href="https://dauresy.github.io/check/video/iHydro_Check_3_files.mp4"><img src="video/thumb_3.jpg" width="150" alt="Video 3"></a> | [**3 · Check your files**](https://dauresy.github.io/check/video/iHydro_Check_3_files.mp4) | Modellers | Your model folder: which file, which line, what to fix, and how it is tested | 3:03 |
+| <a href="https://dauresy.github.io/check/video/iHydro_Check_4_pecos.mp4"><img src="video/thumb_4.jpg" width="150" alt="Video 4"></a> | [**4 · Pecos: ask a river model**](https://dauresy.github.io/check/video/iHydro_Check_4_pecos.mp4) | Stakeholders | Where released treated water would go in the Pecos River, and what is not known | 2:02 |
+| <a href="https://dauresy.github.io/check/video/iHydro_Check_5_help.mp4"><img src="video/thumb_5.jpg" width="150" alt="Video 5"></a> | [**5 · Help us improve it**](https://dauresy.github.io/check/video/iHydro_Check_5_help.mp4) | Anyone who tries it | Send a note, or rate answers in Feedback mode | 1:14 |
 
 ## Three ways in
 
