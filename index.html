@@ -342,6 +342,13 @@
   .conf-low .conf-dot, .conf-judg .conf-dot { background:var(--amber); }
   .conf-none .conf-dot { background:var(--red); }
   .ans-actions { display:flex; flex-wrap:wrap; gap:8px; margin:8px 0 2px; }
+  .pas-h { margin:0 0 6px; } ul.pas { margin:0; padding-left:18px; } ul.pas li { margin:0 0 6px; }
+  .rep { margin:10px 0 2px; } .rep-panel { border:1px solid var(--accent); border-radius:10px; padding:10px 12px; margin-top:8px; text-align:left; }
+  .rep-lab { display:block; font-weight:600; } .rep-text { display:block; width:100%; box-sizing:border-box; margin-top:6px; font:inherit; font-weight:400; }
+  .rep-opt { display:flex; gap:8px; align-items:center; margin:8px 0; } .rep-h { font-size:12px; margin-top:6px; }
+  .rep-pre { white-space:pre-wrap; word-break:break-word; font:12px/1.45 ui-monospace, monospace; border:1px dashed var(--muted); border-radius:8px; padding:8px; margin:4px 0 8px; max-height:160px; overflow:auto; }
+  .rep-act { display:flex; flex-wrap:wrap; gap:8px; } .rep-act a.action { text-decoration:none; display:inline-flex; align-items:center; cursor:pointer; padding:8px 14px; border-radius:8px; border:1px solid var(--muted); } .footer .rep, footer .rep { text-align:left; } .rep-act a.rep-post { background:var(--accent); border:1px solid var(--accent); color:#fff; font-weight:500; } .rep-note { font-size:12px; margin:8px 0 0; } .rep-state { margin:6px 0 0; font-size:13px; } .rep-state:empty { margin:0; }
+  .phone-note { display:none; }
   .ev-panel { margin-top:12px; padding-top:6px; border-top:0.5px solid var(--border); }
   .adv > summary { cursor:pointer; list-style:none; display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
   .adv > summary::-webkit-details-marker { display:none; }
@@ -479,6 +486,14 @@
   .theme-btn { position:absolute; top:10px; right:12px; z-index:50; background:var(--surface); color:var(--text); border:1px solid var(--border-strong); border-radius:999px; padding:5px 13px; font:inherit; font-size:12.5px; cursor:pointer; }
   .theme-btn:hover { border-color:var(--accent); }
   @media print { .theme-btn { display:none; } }
+  /* phones: the examples sit right under Ask, and nothing asks to install a program that cannot run there */
+  @media (max-width:700px) {
+    .ask-hero { display:flex; flex-direction:column; }
+    .ask-hero > .how-box { order:1; } .ask-hero > #heroSources { order:2; }
+    .ask-hero > #heroExamples { margin-top:10px; }
+    #howBox .how-get { display:none; }
+    .phone-note { display:block; margin:8px 0 0; }
+  }
 </style>
 </head>
 <body>
@@ -550,7 +565,7 @@
         <li>More known errors and published guidelines.</li>
         <li>Clearer answers, from what users report.</li></ul></div>
     </div>
-    <p>Answers may change between versions. <a href="https://github.com/dauresy/check/issues/new/choose" target="_blank" rel="noopener">Report a wrong answer or ask for a check</a> (needs a free GitHub account).</p>
+    <p>Answers may change between versions. <a href="#" data-report>Report a wrong answer or ask for a check</a> (a short comment box).</p>
   </details>
   </header>
 
@@ -586,6 +601,7 @@
         <div class="muted" style="margin-top:6px;">Text inputs are scanned (.cio, .sim, .sol, .mfn, .dis, .nam, .lst, .pcp, …). Large binaries are skipped.</div>
         <input type="file" id="fileInput" webkitdirectory multiple>
       </label>
+      <p class="phone-note"><b>On a phone?</b> Your model folder is on a computer, so open this page there. The demo model below works here.</p>
       <div class="filelist" id="fileList"></div>
       <div class="fw-row"><label for="fwSelect">Which model is it?</label>
       <select id="fwSelect">
@@ -666,7 +682,8 @@
         <div class="fix">Model files and pasted text are analysed in your browser and are not uploaded. The first time you ask a question,
         the search model (about 25 MB) and a few libraries are downloaded from a public content network; nothing you typed or dropped is sent with those requests.
         Voice questions in the Pecos example are transcribed in your browser (the voice model is downloaded the first time), and a local AI, if you use one, runs on your computer.
-        The satellite layer of the map, only if you switch it on, loads its images from the USGS.</div></div>
+        The satellite layer of the map, only if you switch it on, loads its images from the USGS.
+        A comment or a rating goes to the authors' private sheet only when you press Send; the box shows the text first, and no file is attached.</div></div>
       <div class="finding warning"><span class="head">Measured on injected faults: quiet, but it misses many</span>
         <div class="fix">We broke working models on purpose and ran the real programs to see what happened. On the 22 cases the rules were tuned on, the tool named the cause of all of
         them &mdash; that is a development result, not proof. On a blind test of 111 new cases, written without running the tool and scored with rules frozen beforehand, it named the cause
@@ -910,7 +927,7 @@
     Questions of judgement (boundary conditions, SW–GW exchange, joint calibration) get a warning: confirm the answer with an expert.
     A clean report does not mean a model is fine.<br>
     Part of the <i>SWAT Issue Atlas</i> project — D. Serrano Suarez &amp; S. Park, Texas Tech University.<br>
-    <a href="https://github.com/dauresy/check/issues/new/choose" target="_blank" rel="noopener">Report a problem or a wrong answer</a> (needs a GitHub account) &middot; <a href="evolution/" target="_blank" rel="noopener">How it was built</a>
+    <a href="#" data-report>Report a problem or a wrong answer</a> (a short comment box) &middot; <a href="evolution/" target="_blank" rel="noopener">How it was built</a>
   </footer>
 </div>
 
@@ -2557,6 +2574,204 @@
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount); else mount();
   }
 })(typeof globalThis !== 'undefined' ? globalThis : (typeof window !== 'undefined' ? window : this));
+
+/* ---- src/report.js ---- */
+/* "Wrong or missed something?": a comment box.
+ * Nothing leaves the page until the person presses a button, and the box shows the exact text first.
+ * "Send" (shown when ENDPOINT is set) adds the text to the project's private spreadsheet: no account is needed.
+ * "Open it on GitHub" opens the matching issue form with the text filled in (a free account; issues are public). "Copy the text" always works.
+ * It is offered under every answer of the Ask page, under the results of Check my files, and from the links marked data-report.
+ * What was asked, or which findings were shown, goes into the text only if the person ticks the box; paths and e-mail addresses are taken out. */
+(function (root) {
+  'use strict';
+  var HDA = root.HDA = root.HDA || {};
+  if (typeof document === 'undefined' || !document.addEventListener || !document.querySelector) return;
+
+  var ISSUES = 'https://github.com/dauresy/check/issues/new';
+  var ENDPOINT = 'https://script.google.com/macros/s/AKfycbwqyFh_17r7VnurIXoeoe4KeS5cq0TcNWX996qx-nkxCbT6ClWKPXUCF_sZQdktIXRDQQ/exec';
+                               /* the /exec address of docs/feedback_sheet/Code.gs; "Send" is shown when it is set */
+  var MAX = 1500;              /* per field: very long addresses are refused */
+
+  function clean(t) { var s = root.HDAStudy; return s && s.redact ? s.redact(t) : ''; }
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+
+  function build(ctx) {
+    var wrap = el('div', 'rep');
+    var open = el('button', 'action rep-open', 'Wrong or missed something?');
+    open.type = 'button';
+    open.setAttribute('aria-expanded', 'false');
+    var panel = el('div', 'rep-panel');
+    panel.hidden = true;
+
+    var lab = el('label', 'rep-lab', 'What was wrong, or what did it miss?');
+    var ta = el('textarea', 'rep-text');
+    ta.rows = 3;
+    ta.placeholder = 'For example: my model stops with this message and no finding names it.';
+    lab.appendChild(ta);
+
+    var opt = null, box = null;
+    if (ctx.label) {
+      opt = el('label', 'rep-opt');
+      box = el('input');
+      box.type = 'checkbox';
+      opt.appendChild(box);
+      opt.appendChild(el('span', null, 'Add ' + ctx.label));
+    }
+
+    var pre = el('pre', 'rep-pre');
+    var act = el('div', 'rep-act');
+    var send = null;
+    if (ENDPOINT) {
+      send = el('button', 'action primary', 'Send');
+      send.type = 'button';
+      act.appendChild(send);
+    }
+    var post = el('a', ENDPOINT ? 'action' : 'action primary rep-post', ENDPOINT ? 'Post it on GitHub (public)' : 'Open it on GitHub');
+    post.target = '_blank'; post.rel = 'noopener';
+    var copy = el('button', 'action', 'Copy the text');
+    copy.type = 'button';
+    act.appendChild(post);
+    act.appendChild(copy);
+    var state = el('p', 'rep-state');
+    state.setAttribute('role', 'status');
+
+    var note = el('p', 'muted rep-note', ENDPOINT
+      ? 'Nothing leaves this page until you press a button. "Send" gives the text above, with the date, to the authors\' private sheet; no account and no name. ' +
+        'GitHub posts are public. No model file is attached. Do not paste private data.'
+      : 'This page sends nothing by itself. The button opens GitHub with this text filled in: check it there and press Create. ' +
+        'It needs a free GitHub account, and what you post there is public, so do not paste private data. No model file is attached.');
+
+    /* one [field of the issue form, label, text] per part; empty parts are left out */
+    function parts() {
+      return ctx.parts(ta.value.trim(), !!(box && box.checked)).map(function (p) {
+        var v = clean(p[2]);
+        return [p[0], p[1], v.length > MAX ? v.slice(0, MAX - 1) + '…' : v];
+      }).filter(function (p) { return p[2]; });
+    }
+    function text(list) {
+      return list.length ? list.map(function (p) { return p[1] + ': ' + p[2]; }).join('\n') : '(write here what was wrong or missing)';
+    }
+    function update() {
+      var list = parts();
+      var q = ['title=' + encodeURIComponent('Feedback: ' + ctx.where)];
+      if (ctx.template) q.push('template=' + ctx.template);
+      list.forEach(function (p) { q.push(p[0] + '=' + encodeURIComponent(p[2])); });
+      pre.textContent = text(list);
+      post.href = ISSUES + '?' + q.join('&');
+      if (send && ta.value.trim() !== sent) { send.disabled = false; state.textContent = ''; }
+    }
+    ta.oninput = update;
+    var sent = null;
+    if (send) send.onclick = function () {
+      if (!ta.value.trim()) { state.textContent = 'Write a line first: what was wrong or missing?'; ta.focus(); return; }
+      var body = JSON.stringify({ kind: 'comment', where: ctx.where, version: (root.HDAStudy && root.HDAStudy.CHECK_VERSION) || '', text: text(parts()) });
+      send.disabled = true;
+      state.textContent = 'Sending…';
+      root.fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=UTF-8' }, body: body })
+        .then(function (r) { return r.text(); })
+        .then(function (t) {
+          if (t.trim() !== 'ok') throw new Error(t);
+          sent = ta.value.trim(); state.textContent = 'Sent. Thank you: this is how the checks get better.';
+        })
+        .catch(function () { send.disabled = false; state.textContent = 'It could not be sent. Use "Copy the text" or GitHub.'; });
+    };
+    if (box) box.onchange = update;
+    copy.onclick = function () {
+      var t = 'iHydro Check, ' + ctx.where + '\n' + text(parts());
+      function done() { copy.textContent = 'Copied'; }
+      function byHand() { pre.textContent = t; var r = document.createRange(); r.selectNodeContents(pre); var s = root.getSelection(); s.removeAllRanges(); s.addRange(r); copy.textContent = 'Selected: press Ctrl+C'; }
+      if (root.navigator && root.navigator.clipboard) root.navigator.clipboard.writeText(t).then(done, byHand); else byHand();
+    };
+    open.onclick = function () {
+      panel.hidden = !panel.hidden;
+      open.setAttribute('aria-expanded', String(!panel.hidden));
+      if (!panel.hidden) { update(); ta.focus(); }
+    };
+
+    panel.appendChild(lab);
+    if (opt) panel.appendChild(opt);
+    panel.appendChild(el('div', 'muted rep-h', 'The text that goes out:'));
+    panel.appendChild(pre);
+    panel.appendChild(act);
+    panel.appendChild(state);
+    panel.appendChild(note);
+    wrap.appendChild(open);
+    wrap.appendChild(panel);
+    wrap.openPanel = function () { if (panel.hidden) open.onclick(); };
+    return wrap;
+  }
+
+  /* under an answer of the Ask page */
+  document.addEventListener('hda:answer', function (ev) {
+    var host = document.querySelector('.ans-primary');
+    if (!host || host.querySelector('.rep')) return;
+    var d = ev.detail || {};
+    host.appendChild(build({
+      where: 'Ask a question',
+      template: 'wrong-answer.yml',
+      label: 'my question',
+      parts: function (comment, add) {
+        return [['asked', 'What I asked', add ? String(d.query || '').slice(0, 600) : ''],
+                ['got', 'What the tool answered', add ? (d.knownError ? 'known error, ' + d.knownError : 'search of the sources') : ''],
+                ['expected', 'What was wrong or missing', comment]];
+      }
+    }));
+  });
+
+  /* under the results of Check my files */
+  function titles(sel) { return Array.prototype.map.call(document.querySelectorAll(sel), function (n) { return n.textContent.trim(); }); }
+  function watchFiles() {
+    var res = document.getElementById('results');
+    if (!res || !root.MutationObserver) return;
+    var mine = null;
+    function sync() {
+      var has = !!res.querySelector('.finding');
+      if (has && !mine) {
+        mine = build({
+          where: 'Check my files',
+          template: 'missing-error.yml',
+          label: 'the model type and the titles of the findings',
+          parts: function (comment, add) {
+            var m = titles('#charOut .finding.ok .head')[0], f = titles('#results .finding .head').slice(0, 12);
+            return [['message', 'What was wrong or missing', [comment, add ? 'Findings shown: ' + (f.join(' | ') || 'none') : ''].filter(Boolean).join('\n')],
+                    ['model', 'Model', add ? m || 'not identified' : '']];
+          }
+        });
+        res.parentNode.appendChild(mine);
+      }
+      if (mine) mine.hidden = !has;
+    }
+    new root.MutationObserver(sync).observe(res, { childList: true, subtree: true });
+    sync();
+  }
+
+  /* links in the page text */
+  function watchLinks() {
+    document.addEventListener('click', function (ev) {
+      var a = ev.target && ev.target.closest ? ev.target.closest('[data-report]') : null;
+      if (!a) return;
+      ev.preventDefault();
+      var host = a.closest('p, footer, div') || a.parentNode;
+      var box = host.querySelector('.rep');
+      if (!box) { box = build({ where: 'general comment', parts: function (comment) { return [['body', 'Comment', comment]]; } }); host.appendChild(box); }
+      box.openPanel();
+    });
+  }
+
+  /* the study mode (?study=1) sends to the same address */
+  function connect() { if (ENDPOINT && root.HDAStudy && root.HDAStudy.configure) root.HDAStudy.configure({ endpoint: ENDPOINT }); }
+  connect();
+
+  function init() { watchFiles(); watchLinks(); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+
+  HDA.report = { build: build, configure: function (o) { if (o && 'endpoint' in o) { ENDPOINT = o.endpoint || ''; connect(); } } };
+})(typeof window !== 'undefined' ? window : this);
 
 /* ---- src/how_made.js ---- */
 /* How an answer is made: the four layers (rules, sources, equations, AI writer), shown on each of the three pages with their state,
@@ -7414,9 +7629,9 @@ const EXPERT_CFG = (window.HDA && HDA.expertConfig) ? HDA.expertConfig(location.
     EXPERT_CFG.llm = ai.checked ? 'auto' : 'off'; EXPERT_CFG.eq = eq.checked; EXPERT_CFG.kappa = parseFloat(k.value);
     kw.hidden = !eq.checked; ko.textContent = EXPERT_CFG.kappa.toFixed(2);
     let srcOn = []; try{ srcOn = [SRC.community && 'forum findings', SRC.signatures && 'known errors', SRC.docs && 'your documents'].filter(Boolean); }catch(_){ srcOn = ['forum findings', 'known errors', 'your documents']; }
-    mode.textContent = 'Now: rules; ' + (srcOn.length ? 'search of ' + srcOn.join(', ') : 'no sources on') + '; ' + (eq.checked ? 'equations decide whether to answer; ' : 'no equations; ') + (ai.checked ? (ollamaModel ? 'the AI (' + ollamaModel + ') writes the text, except for a known error, which its card answers.' : 'no local AI found on this computer, so you get the closest passages.') : 'AI off, you get the closest passages.');
+    mode.textContent = 'Now: rules; ' + (srcOn.length ? 'search of ' + srcOn.join(', ') : 'no sources on') + '; ' + (eq.checked ? 'equations decide whether to answer; ' : 'no equations; ') + (ai.checked ? (ollamaModel ? 'the AI (' + ollamaModel + ') writes the text, except for a known error, which its card answers.' : window.HDA_probed ? 'no local AI found on this computer, so you get the closest passages.' : 'a local AI writes the text if Ollama runs on this computer; otherwise you get the closest passages.') : 'AI off, you get the closest passages.');
     const get = document.querySelector('#howBox .how-get'), got = document.querySelector('#howBox .how-ai-st');
-    if(get) get.hidden = !!ollamaModel; if(got) got.textContent = ollamaModel ? '(' + ollamaModel + ')' : '(no model found)';
+    if(get) get.hidden = !!ollamaModel; if(got) got.textContent = ollamaModel ? '(' + ollamaModel + ')' : (window.HDA_probed ? '(no model found)' : '(needs Ollama)');
     try{ localStorage.setItem('hdaModes', JSON.stringify({ ai: ai.checked, eq: eq.checked, k: EXPERT_CFG.kappa })); }catch(_){}
   };
   ai.onchange = eq.onchange = k.oninput = upd; upd(); window.HDA_modeRefresh = upd;
@@ -7602,7 +7817,7 @@ async function ensureCommunityCorpus(){
         + `${d.resolution_pct}% resolved overall. Approaches the community proposed: ${solText}.`;
       COMMUNITY_CHUNKS.push({
         type: 'community', model, cat: catId, category: d.category, fwLabel,
-        n_threads: d.n_threads, resolution_pct: d.resolution_pct,
+        n_threads: d.n_threads, resolution_pct: d.resolution_pct, items: top,
         text, vec: await embed(text),
       });
     }
@@ -7727,6 +7942,42 @@ async function ingest(files){
   $('ragAskBtn').textContent = 'Ask';
 }
 
+/* The closest passage as short lines. Only whole sentences are shown; the full passage stays under "See evidence". */
+function wholeSentences(t, max, cut){
+  const s = String(t).replace(/\s+/g, ' ').trim();
+  const parts = (s.match(/(?:[^.!?]|[.!?](?!\s|$))+(?:[.!?]+|$)/g) || [s]).map(x => x.trim()).filter(Boolean);
+  /* "e.g.", "Fig.", "et al." do not end a sentence */
+  for(let i = parts.length - 2; i >= 0; i--) if(/(?:\b(?:e\.g|i\.e|et al|vs|approx|Fig|Eq|No|Dr)\.)$/.test(parts[i])) parts.splice(i, 2, parts[i] + ' ' + parts[i + 1]);
+  if(cut && parts.length > 2){
+    if(!/^[A-Z0-9"'(\[]/.test(parts[0]) || /^[a-z]*[)\]]/.test(parts[0])) parts.shift();
+    if(parts.length > 1 && !/[.!?]$/.test(parts[parts.length - 1])) parts.pop();
+  }
+  const out = []; let n = 0;
+  for(const raw of parts){
+    const x = raw.trim(); if(!x) continue;
+    if(out.length && n + x.length > max) break;
+    out.push(x); n += x.length;
+  }
+  if(out.length === 1 && out[0].length > max) return [out[0].slice(0, out[0].lastIndexOf(' ', max)) + ' …'];
+  return out;
+}
+function passageHtml(c){
+  if(c.type === 'community' && c.items){
+    const one = x => `${x} thread${x === 1 ? '' : 's'}`;
+    return `<p class="pas-h">What people tried for <b>${esc(c.category)}</b> (${esc(c.fwLabel)}): ${one(c.n_threads)} read, ${c.resolution_pct}% marked resolved.</p>`
+      + `<ul class="pas">` + c.items.map(x => {
+          const ex = String(x.example || '').trim();
+          return `<li><b>${esc(x.label)}</b> <span class="muted">${one(x.support)}, ${x.resolved_pct}% resolved</span>`
+            + (/[.!?]$/.test(ex) ? `<br>${esc(ex)}` : '') + `</li>`;
+        }).join('') + `</ul>`;
+  }
+  if(c.type === 'signature'){
+    const m = String(c.text).match(/Likely cause: ([\s\S]*?) Recommended action: ([\s\S]*)$/);
+    if(m) return `<p class="pas-h"><b>${esc(c.title)}</b></p><p><b>Likely cause:</b> ${esc(m[1])}</p><p><b>What to do:</b> ${esc(m[2])}</p>`;
+  }
+  const lines = wholeSentences(c.text, 600, c.type === 'pdf');
+  return lines.length > 1 ? `<ul class="pas">${lines.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : esc(lines[0] || '');
+}
 function citeLine(r, i){
   const c = r.c;
   if(c.type==='pdf')
@@ -7799,6 +8050,7 @@ $('ragAskBtn').onclick = async ()=>{
   $('ragAnswerCard').style.display = '';
   if(!q){ el.innerHTML='<span class="muted">Type a question, or paste an error message.</span>'; return; }
   document.dispatchEvent(new CustomEvent('hda:ask'));
+  if(!probed && EXPERT_CFG.llm !== 'off' && !window.matchMedia('(pointer:coarse) and (max-width:700px)').matches){ probed = true; el.innerHTML = '<span class="muted">Looking for a local AI on this computer…</span>'; await boot(); }
   /* Laboratory configuration: all of this is skipped unless the address has ?lab=1 (see EXPERT_CFG). */
   const bypassed = window.__hdaBypassGate === true; window.__hdaBypassGate = false;
   const cfgLabel = EXPERT_CFG.lab ? HDA.expertConfigLabel(EXPERT_CFG, SRC) : '';
@@ -7900,7 +8152,7 @@ $('ragAskBtn').onclick = async ()=>{
     const eqDecl = (EQ && !EQ.answer) ? `<div class="expert-card"><b>The equations decline to name a reading.</b> The largest probability is ${(EQ.pmax*100).toFixed(0)} %, below the ${(EQ.thr*100).toFixed(0)} % that κ = ${EQ.kappa.toFixed(2)} requires. The closest passage is shown as a lead.</div>` : '';
     const far = !top || top.s < GROWTH_THRESHOLD;
     answerBlock = far ? eqDecl + (answered ? '' : `<div class="rag-gen"><div class="lbl">Nothing close enough</div>The search found no passage that is close to this question, so none is offered as an answer. What you can do: paste the exact error message, add the manual of your model as a PDF (Advanced settings), or draft a post for the community below. What it did look at is under "See evidence".</div>`)
-      : eqDecl + `<div class="rag-gen"><div class="lbl">${answered ? 'Also in the sources (not an answer)' : 'Closest match'}</div>${esc(top.c.text.length > 700 ? top.c.text.slice(0, 700) + '…' : top.c.text)}`
+      : eqDecl + `<div class="rag-gen"><div class="lbl">${answered ? 'Also in the sources (not an answer)' : 'Closest match'}</div>${passageHtml(top.c)}`
       + `<div class="rag-cite" style="margin-top:8px;"><i class="ti ${srcIcon(top.c)}" aria-hidden="true"></i> ${citeLine(top, 0)}</div></div>`
       + (answered ? '' : `<p class="muted" style="font-size:12px;margin:4px 0 6px;">This is the closest passage, not a written answer. ${EXPERT_CFG.llm === 'off' ? 'The written answer is switched off (see the switch above the question).' : 'A written answer needs a local model (see Advanced settings).'}</p>`);
   }
@@ -8013,6 +8265,7 @@ let savedManualModel = null;
 try{ savedManualModel = localStorage.getItem('ragModelChoice'); }catch(_){}
 
 async function boot(){
+  window.HDA_probed = true;
   $('ragStatus').innerHTML = '<div><i class="ti ti-loader-2" aria-hidden="true"></i> Checking environment…</div>';
   const res = await detectOllama();
   ollamaReachable = res.reachable;

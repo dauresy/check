@@ -50,7 +50,7 @@ The cases in `bench/` and the rules frozen at the tags `blind-v2-rules-frozen` a
 
 ## Privacy
 
-The tool must keep working without uploading anything. Changes that send user data anywhere will not be accepted. Feedback mode records nothing unless the address contains `?study=1`, and exports only the fields in `toExportPayload` (`src/study.js`).
+The tool must keep working without uploading anything. The only things that may leave the page are a comment or a rating that the person chooses to send, after seeing what it holds; model files never do. Feedback mode records nothing unless the address contains `?study=1`, and exports only the fields in `toExportPayload` (`src/study.js`).
 
 ## Conduct
 

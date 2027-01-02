@@ -125,7 +125,9 @@ A thin bar offers **Download results** (JSON, or CSV) and **Send results**, and 
 
 Each answer adds one record: a random participant ID, the tool version, a timestamp, the task or a label of the question, the kind of answer, the evidence level shown, the rating and the comment.
 The text of a question is included only if the participant ticks a separate box, and files, logs and paths are never recorded. Records stay in the tab and disappear when it is closed.
-**Send results** is disabled until the participant ticks the consent box and an endpoint has been configured (`HDAStudy.configure({endpoint: ...})` in `src/study.js`); until then the results are shared by downloading the file.
+**Send results** is disabled until the participant ticks the consent box; it adds the rows to the authors' private sheet (the address is `ENDPOINT` in `src/report.js`). Results can also be downloaded.
+
+Outside this mode, every answer and file check has a **Wrong or missed something?** box: the text is shown first and leaves only when the person presses Send, or opens it as a GitHub issue.
 Tests: `node tests/study.test.js`.
 
 </details>
