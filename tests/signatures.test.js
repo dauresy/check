@@ -55,5 +55,38 @@ const g0 = html.indexOf('const EXAMPLE_ERRORS = [');
 const EXAMPLE_ERRORS = eval(html.slice(g0 + 'const EXAMPLE_ERRORS = '.length, html.indexOf('\n];', g0) + 3));
 EXAMPLE_ERRORS.forEach(x => ok(hitsFor(x.text).length > 0, 'gallery example "' + x.title + '" is matched by some known error'));
 
+/* SWAT messages that had no card and showed an unrelated closest match (2027-01-01) */
+expect('forrtl: severe (174): SIGSEGV, segmentation fault occurred', 'Memory access', 'severe 174 is a memory access crash');
+expect('forrtl: severe (157): Program Exception - access violation', 'Memory access', 'severe 157 still matches');
+expect('forrtl: severe (29): file not found, unit 101, file C:\\p\\TxtInOut\\file.cio', 'was not found', 'severe 29 file not found');
+expect('swatmf_link.txt not found', 'swatmf_link.txt is missing', 'missing linking file');
+expect('SWAT-MODFLOW stops: cannot find swatmf_link.txt', 'swatmf_link.txt is missing', 'missing linking file, other order');
+expect('null values in the soil table', 'null', 'null soil values');
+expectNot('How do I prepare swatmf_link.txt?', 'swatmf_link.txt is missing', 'a how-to about the linking file is not an error');
+expectNot('forrtl: severe (24): end-of-file during read, unit 30020', 'was not found', 'end of file is not file-not-found');
+
+/* checklists and the model filter */
+const cut = (from, to) => html.slice(html.indexOf(from), html.indexOf(to, html.indexOf(from)));
+const F = eval('(function(){' + cut('/* the families a question names', 'function guideHtml') + 'return { askedFamilies, sameFamily, symptomHtml }; })()');
+const label = q => (F.symptomHtml(q).match(/Things to check · ([^<]+)/) || [])[1] || '';
+ok(label('No baseflow, streamflow is all surface runoff').includes('baseflow'), 'baseflow checklist');
+ok(label('ET is too high and streamflow is underestimated').includes('ET too high'), 'ET checklist');
+ok(label('My SWAT+ run finishes but outputs are all zero').includes('all zero'), 'zero outputs checklist');
+ok(label('No baseflow in my MODFLOW model') === '', 'no SWAT checklist for a MODFLOW question');
+ok(label('How is baseflow computed?') === '', 'a plain question gets no checklist');
+ok(label("my SWAT model stops with an error and I don't know why").includes('stops'), 'a vague crash gets the "what to send" list');
+ok(label('SWAT crashes with no message').includes('stops'), 'a crash with no message gets the same list');
+ok(label('forrtl: severe (24): end-of-file during read') === '', 'an exact message is not vague');
+ok(label('MODFLOW failed to converge') === '', 'a named problem is not vague');
+ok(label('error 65') === '', 'an error number is not vague');
+ok(label('How do I set ESCO in SWAT?') === '', 'no checklist for a parameter question');
+const shown = (q, fw) => F.sameFamily({ type:'signature', fw }, F.askedFamilies(q));
+ok(!shown('segmentation fault in SWAT', 'APEX / EPIC'), 'no APEX card for a SWAT question');
+ok(!shown('No baseflow in SWAT', 'MODFLOW 6 (transport)'), 'no MODFLOW 6 card for a SWAT question');
+ok(shown('SWAT-MODFLOW stops', 'MODFLOW 6'), 'a coupled question keeps MODFLOW cards');
+ok(shown('it crashes at start', 'APEX / EPIC'), 'a question that names no model keeps every card');
+ok(!F.sameFamily({ type:'community', model:'modflow' }, F.askedFamilies('SWAT+ water yield')), 'no MODFLOW forum summary for SWAT+');
+ok(F.sameFamily({ type:'pdf' }, F.askedFamilies('SWAT water yield')), 'the manuals of the user always pass');
+
 console.log(pass + '/' + (pass + fail) + ' passed' + ' (' + SIGNATURES.length + ' signatures)');
 process.exit(fail ? 1 : 0);

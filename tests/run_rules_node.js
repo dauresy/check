@@ -29,6 +29,14 @@ const mf6r = files => runRules(files, 'modflow6', Object.keys(files));
 
 const cases = [
   /* ---- soilNulls: only numeric columns are judged ---- */
+  { name: 'soils.sol with a capital header and one line per layer (Ames layout): null in BD is found', fw: 'swat_plus',
+    files: { 'soils.sol': ['soils.sol Ames', 'name NLY HYD_GRP ZMX ANION_EXCL CRK TEXTURE DEPTH BD AWC K CBN CLAY SILT SAND ROCK ALB USLE_K EC CAL PH',
+      'soil_01 2 B 2000.0 0.5 0.5 L- L- L- L', '50.0 null 0.21 33.0 1.98 21 34 45 8 0.16 0.24 0 0 5.67', '150.0 1.42 0.18 33.0 1.33 21 34 45 8 0.16 0.28 0 0 5.66'].join(NL) },
+    expect: r => has(r, /Null\/NaN fields inside soils\.sol/) },
+  { name: 'soils.sol with a capital header and good values is not flagged', fw: 'swat_plus',
+    files: { 'soils.sol': ['soils.sol Ames', 'name NLY HYD_GRP ZMX ANION_EXCL CRK TEXTURE DEPTH BD AWC K CBN CLAY SILT SAND ROCK ALB USLE_K EC CAL PH',
+      'soil_01 1 B 2000.0 0.5 0.5 L- L- L- L', '50.0 1.26 0.21 33.0 1.98 21 34 45 8 0.16 0.24 0 0 5.67'].join(NL) },
+    expect: r => !has(r, /soils\.sol/) },
   { name: 'soils.sol: "null" in the texture column is normal and is not flagged', fw: 'swat_plus',
     files: { 'soils.sol': soils(soil1('S1', 'null', '1.4'), soil2, soil1('S2', 'Loam', '1.3'), soil2) },
     expect: r => !has(r, /soils\.sol/) },

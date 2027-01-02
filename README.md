@@ -10,7 +10,7 @@
 <img src="https://img.shields.io/badge/status-early_version-orange.svg" alt="status: early version">
 </p>
 
-<p align="center"><a href="https://dauresy.github.io/check/"><b>&#9654; Try it now</b></a> &nbsp;&middot;&nbsp; <a href="https://dauresy.github.io/check/evolution/">How it was built, in nine steps</a> &nbsp;&middot;&nbsp; <a href="https://github.com/dauresy/check/issues/new/choose">Report a problem</a></p>
+<p align="center"><a href="https://dauresy.github.io/check/"><b>&#9654; Try it now</b></a> &nbsp;&middot;&nbsp; <a href="https://dauresy.github.io/check/video/iHydro_Check_tour.mp4">2-minute tour (video)</a> &nbsp;&middot;&nbsp; <a href="https://dauresy.github.io/check/evolution/">How it was built, in nine steps</a> &nbsp;&middot;&nbsp; <a href="https://github.com/dauresy/check/issues/new/choose">Report a problem</a></p>
 
 <p align="center"><a href="https://dauresy.github.io/check/"><img src="assets/demo.gif" alt="An error message is typed into the box, Ask is pressed, and the page shows the known cause and the recommended action" width="700"></a></p>
 
