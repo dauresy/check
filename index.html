@@ -121,6 +121,7 @@
              padding:6px 12px; border-radius:7px; font-size:12px; cursor:pointer; margin-top:8px; }
   .viewbtn:hover { background:var(--accent-bg); }
   .viewer-wrap { margin-top:10px; }
+  .viewer mark { background:#F394B9; color:#0B1620; font-weight:700; padding:0 3px; border-radius:3px; }
   .autofix { margin-top:10px; padding:10px 12px; border:0.5px solid var(--border); border-radius:8px; background:var(--surface); }
   .autofix .afhead { font-size:13px; font-weight:500; color:var(--green); margin-bottom:4px; }
   .autofix .afrow { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; font-size:13px; margin:4px 0; }
@@ -6384,7 +6385,7 @@ function fileSnippetHTML(fileKey, patternSrc){
   const rows = lines.map((line,i)=>{
     const isHit = re ? re.test(line) : false;
     if(isHit && firstHit===-1) firstHit = i;
-    return `<div class="vline ${isHit?'hit':''}" ${isHit?'data-firsthit="1"':''}><span class="vno">${i+1}</span><span class="vtxt">${esc(line||" ")}</span></div>`;
+    return `<div class="vline ${isHit?'hit':''}" ${isHit?'data-firsthit="1"':''}><span class="vno">${i+1}</span><span class="vtxt">${isHit ? esc(line||" ").replace(/\b(null|nan)\b/gi,"<mark>$1</mark>") : esc(line||" ")}</span></div>`;
   }).join("");
   return `<div class="viewer" id="viewer_${Math.random().toString(36).slice(2)}">${rows}</div>`;
 }
@@ -6480,7 +6481,8 @@ document.addEventListener("click", e=>{
   wrap.style.display = "";
   btn.textContent = "Hide file";
   const hit = wrap.querySelector('[data-firsthit="1"]');
-  if(hit) setTimeout(()=>hit.scrollIntoView({block:"center"}), 30);
+  /* a long line: bring the bad value itself into view, not only the start of its line */
+  if(hit) setTimeout(()=>(hit.querySelector("mark") || hit).scrollIntoView({block:"center", inline:"nearest"}), 30);
 });
 
 /* ═════════════════════ mode switching (picker cards + method link) ═════════════════════ */
@@ -6921,7 +6923,7 @@ swat_plus: [
       out.push(finding("error","Null/NaN fields inside soils.sol","soils.sol — "+bad.slice(0,6).join(" · ")+(bad.length>6?" …":""),
         "A numeric soil property holds null or NaN. Reported often in the community as the cause of the <code>floating invalid</code> (error 65) crash. In one test here (null in the bulk density of one layer) SWAT+ did NOT stop: it finished and the basin water balance changed by up to 4.5%, so the damage can be silent. (A <code>null</code> in the text column <code>texture</code> is normal and is not flagged.)",
         "Fill every numeric soil property with a physical value (check bulk density, awc, k, carbon). Re-import the soil table and rewrite inputs.", ATTR.swatplus,
-        "soils.sol", "^\\s*"+(raw[badLines[0]-1].trim().split(/\s+/)[0]||"").replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"\\s"));
+        "soils.sol", badLines.slice(0,20).map(n=>"^"+raw[n-1].replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"$").join("|")));   /* the bad lines themselves, not every line that starts alike */
     if(zero.length)
       out.push(finding("warning","Zero or negative bulk density / layer depth in soils.sol","soils.sol — lines "+zero.slice(0,8).join(", ")+(zero.length>8?" …":""),
         "A layer has bd or dp equal to zero or below. Zero thickness or density produces NaN during initialization.",

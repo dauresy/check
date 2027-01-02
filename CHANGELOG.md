@@ -4,7 +4,7 @@ Notable changes, newest first. Test results are in `docs/`; the dated record is 
 
 ## 0.1.0 (not yet released)
 
-* **2027-01-01, fixes found by loading real model folders:** a folder dragged onto the page is now read (before, only its name arrived and the page reported no errors); choosing the same folder again re-checks it; a `null` in `soils.sol` is now found when the file header is written in capitals (it was missed).
+* **2027-01-01, fixes found by loading real model folders:** a folder dragged onto the page is now read (before, only its name arrived and the page reported no errors); choosing the same folder again re-checks it; "Show me in the file" marks only the soil line with the bad value and scrolls to it; a `null` in `soils.sol` is now found when the file header is written in capitals (it was missed).
 * **2027-01-01, answers:** new known-error cards (forrtl severe 29, empty soil values, missing `swatmf_link.txt`, forrtl 157/174); checklists for little baseflow, high ET, empty outputs and a crash with no message; cards are no longer offered for the wrong model or for questions that are not errors; a how-to gets told that the tool is not a manual.
 * **2027-01-01, drawings and tour:** simple drawings next to some answers and findings, forum counts for the type of problem, and a 2-minute video on the page.
 * **Check my files:** reads the input files of a SWAT, SWAT+, SWAT-MODFLOW, SWAT+MODFLOW, MODFLOW (2005, NWT, USG, 6), APEX or APEX-MODFLOW model before a run, identifies what it is, and reports findings with the file and the reason. Each family states what it does not check.
